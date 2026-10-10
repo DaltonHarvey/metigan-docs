@@ -391,6 +391,19 @@ export default function RestApiPage() {
   }'`}
         />
 
+        <Callout variant="info" title="Transactional or marketing">
+          <p>
+            Set <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">&quot;type&quot;: &quot;transactional&quot;</code> for
+            receipts, resets and notifications, or <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">&quot;marketing&quot;</code> for
+            newsletters and campaigns. Without it, one recipient is transactional and several are marketing.
+          </p>
+          <p className="mt-2">
+            Transactional mail is delivered first and without an unsubscribe link, so it accepts at most 5 recipients per request
+            (more returns <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">400</code>). Each account&apos;s first 500
+            transactional emails a day skip the sending-IP warm-up; beyond that they are paced like marketing.
+          </p>
+        </Callout>
+
         <h3 className="text-xl font-semibold flex items-center gap-2 mt-8">
           <ShieldCheck className="w-5 h-5 text-primary" />
           Send OTP (Verification Code)
