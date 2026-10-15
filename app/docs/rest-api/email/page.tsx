@@ -170,6 +170,11 @@ export default function EmailEndpointsPage() {
   }'`}
         />
 
+        <p className="text-sm text-muted-foreground leading-relaxed">
+          To show an image inside the HTML instead of as a download, give the attachment a <code>contentId</code> and
+          reference it with <code>{'<img src="cid:logo@yourcompany">'}</code>: it is sent inline (<code>multipart/related</code>).
+        </p>
+
         <h3 className="text-xl font-semibold mt-6">Response</h3>
         <CodeBlock
           language="json"

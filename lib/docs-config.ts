@@ -205,6 +205,13 @@ export const docsConfig: DocSection[] = [
         badge: "New",
       },
       {
+        title: "SMTP Relay",
+        href: "/docs/guides/smtp",
+        description: "Send from any app that speaks SMTP",
+        icon: Server,
+        badge: "New",
+      },
+      {
         title: "Contact Management",
         href: "/docs/guides/contact-management",
         description: "Best practices for managing contacts",
