@@ -55,11 +55,11 @@ async function sendEmail() {
 
   // Check result with type guard
   if (isEmailSuccess(result)) {
-    console.log('âœ… Email sent successfully!');
+    console.log('Email sent successfully!');
     console.log('Tracking ID:', result.successfulEmails[0]?.trackingId);
     console.log('Emails remaining:', result.emailsRemaining);
   } else {
-    console.error('âŒ Failed to send:', result.message || result.error);
+    console.error('Failed to send:', result.message || result.error);
   }
 }
 
@@ -315,10 +315,10 @@ async function sendWelcomeEmail(userEmail: string, userName: string) {
     });
 
     if (isEmailSuccess(result)) {
-      console.log('âœ… Welcome email sent!');
+      console.log('Welcome email sent!');
       return result;
     } else {
-      console.error('âŒ Failed to send:', result.message || result.error);
+      console.error('Failed to send:', result.message || result.error);
       return null;
     }
   } catch (error) {
@@ -626,10 +626,10 @@ async function sendWelcomeEmail() {
     });
 
     if (isEmailSuccess(result)) {
-      console.log('âœ… Welcome email sent successfully!');
+      console.log('Welcome email sent successfully!');
       console.log('Tracking ID:', result.successfulEmails[0]?.trackingId);
     } else {
-      console.error('âŒ Failed to send email:', result.message || result.error);
+      console.error('Failed to send email:', result.message || result.error);
     }
   } catch (error) {
     console.error('Error sending email:', error);

@@ -9,7 +9,7 @@ export default function ConceptsOverviewPage() {
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Core Concepts</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Understand the core concepts and architecture behind Metigan. This section covers the fundamental 
-          principles that make Metigan a powerful email infrastructure platform.
+          principles behind the Metigan email platform.
         </p>
       </div>
 
@@ -49,7 +49,7 @@ export default function ConceptsOverviewPage() {
           <div className="p-6 rounded-lg border bg-muted">
             <h3 className="text-xl font-semibold mb-3">Developer Experience</h3>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Simple, intuitive API design with comprehensive documentation, examples, and tooling to 
+              A simple API design with documentation, examples, and tooling to 
               make integration as smooth as possible.
             </p>
           </div>
@@ -74,7 +74,7 @@ export default function ConceptsOverviewPage() {
                 and advanced features like tracking and analytics.
               </p>
               <Link href="/docs/api/email" className="text-sm text-primary hover:underline font-medium">
-                View Email API â†’
+                View Email API →
               </Link>
             </div>
           </div>
@@ -90,7 +90,7 @@ export default function ConceptsOverviewPage() {
                 and segmentation capabilities.
               </p>
               <Link href="/docs/api/contacts" className="text-sm text-primary hover:underline font-medium">
-                View Contacts API â†’
+                View Contacts API →
               </Link>
             </div>
           </div>
@@ -106,7 +106,7 @@ export default function ConceptsOverviewPage() {
                 for collecting leads and subscriptions.
               </p>
               <Link href="/docs/api/templates" className="text-sm text-primary hover:underline font-medium">
-                View Templates API â†’
+                View Templates API →
               </Link>
             </div>
           </div>
@@ -122,7 +122,7 @@ export default function ConceptsOverviewPage() {
                 through webhooks.
               </p>
               <Link href="/docs/api/webhooks" className="text-sm text-primary hover:underline font-medium">
-                View Webhooks API â†’
+                View Webhooks API →
               </Link>
             </div>
           </div>

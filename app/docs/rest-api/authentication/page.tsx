@@ -283,7 +283,7 @@ METIGAN_API_KEY=mtg_test_xxxxxxxxxxxxxxxxxxxxxxxxxxxx`}
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Security Best Practices</h2>
         <div className="grid gap-4 md:grid-cols-2">
           <div className="p-4 border rounded-lg">
-            <h4 className="font-semibold mb-2">✅ Do</h4>
+            <h4 className="font-semibold mb-2">Do</h4>
             <ul className="text-sm text-muted-foreground space-y-2">
               <li>• Store API keys in environment variables</li>
               <li>• Use test keys during development</li>
@@ -293,7 +293,7 @@ METIGAN_API_KEY=mtg_test_xxxxxxxxxxxxxxxxxxxxxxxxxxxx`}
             </ul>
           </div>
           <div className="p-4 border rounded-lg">
-            <h4 className="font-semibold mb-2">❌ Don't</h4>
+            <h4 className="font-semibold mb-2">Don't</h4>
             <ul className="text-sm text-muted-foreground space-y-2">
               <li>• Commit API keys to version control</li>
               <li>• Expose keys in client-side JavaScript</li>

@@ -8,7 +8,7 @@ export default function InstallationPage() {
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Installation</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Install the Metigan SDK in your project using npm, yarn, or pnpm. 
-          The SDK is lightweight, type-safe, and works seamlessly with TypeScript and JavaScript.
+          The SDK is lightweight, type-safe, and works with TypeScript and JavaScript.
         </p>
       </div>
 
@@ -102,7 +102,7 @@ const metigan = new Metigan({
   apiKey: 'your_api_key'
 });
 
-console.log('âœ… Metigan SDK installed successfully!');`}
+console.log('Metigan SDK installed successfully!');`}
           />
         </section>
 

@@ -9,7 +9,7 @@ export default function ErrorHandlingPage() {
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Error Handling</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Learn how to handle errors effectively when working with the Metigan API. This guide covers 
-          error types, response formats, and best practices for robust error handling.
+          error types, response formats, and best practices for handling errors.
         </p>
       </div>
 
@@ -114,7 +114,7 @@ async function sendEmailWithErrorHandling() {
 
     // Check if the response indicates success
     if ('success' in result && result.success === true) {
-      console.log('âœ… Email sent successfully!');
+      console.log('Email sent successfully!');
       console.log('Tracking ID:', result.successfulEmails[0]?.trackingId);
       return result;
     } else {
@@ -136,16 +136,16 @@ function handleApiError(error: EmailApiResponse) {
 
   switch (error.error) {
     case 'invalid_api_key':
-      console.error('âŒ Authentication failed. Check your API key.');
+      console.error('Authentication failed. Check your API key.');
       break;
     
     case 'rate_limit_exceeded':
-      console.error('âŒ Rate limit exceeded. Please wait before retrying.');
+      console.error('Rate limit exceeded. Please wait before retrying.');
       // Implement retry logic with exponential backoff
       break;
     
     case 'validation_error':
-      console.error('âŒ Validation error:', error.message);
+      console.error('Validation error:', error.message);
       if ('validationErrors' in error && error.validationErrors) {
         error.validationErrors.forEach(err => {
           console.error(\`  - \${err.field}: \${err.message}\`);
@@ -154,17 +154,17 @@ function handleApiError(error: EmailApiResponse) {
       break;
     
     case 'insufficient_quota':
-      console.error('âŒ Insufficient quota. Please upgrade your plan.');
+      console.error('Insufficient quota. Please upgrade your plan.');
       break;
     
     default:
-      console.error('âŒ API Error:', error.error, error.message);
+      console.error('API Error:', error.error, error.message);
   }
 }
 
 function handleException(error: unknown) {
   if (error instanceof Error) {
-    console.error('âŒ Exception:', error.message);
+    console.error('Exception:', error.message);
     
     // Check for network errors
     if (error.message.includes('network') || error.message.includes('fetch')) {
@@ -176,7 +176,7 @@ function handleException(error: unknown) {
       console.error('Request timeout. The server may be overloaded.');
     }
   } else {
-    console.error('âŒ Unknown error:', error);
+    console.error('Unknown error:', error);
   }
 }`}
         />

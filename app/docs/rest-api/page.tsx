@@ -491,16 +491,16 @@ export default function RestApiPage() {
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Need Help?</h2>
         <div className="grid gap-4 md:grid-cols-2">
           <div className="p-6 border rounded-lg">
-            <h3 className="font-semibold mb-2">📚 Documentation</h3>
+            <h3 className="font-semibold mb-2">Documentation</h3>
             <p className="text-sm text-muted-foreground">
-              Explore our comprehensive guides and examples.
+              Read the guides and examples.
             </p>
             <Link href="/docs" className="text-sm text-primary hover:underline mt-2 inline-block">
               Browse Docs →
             </Link>
           </div>
           <div className="p-6 border rounded-lg">
-            <h3 className="font-semibold mb-2">💬 Support</h3>
+            <h3 className="font-semibold mb-2">Support</h3>
             <p className="text-sm text-muted-foreground">
               Contact our support team for assistance.
             </p>

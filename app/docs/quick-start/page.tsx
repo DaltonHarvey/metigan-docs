@@ -25,7 +25,7 @@ export default function QuickStartPage() {
         </div>
         <div className="ml-14 space-y-4">
           <p className="text-muted-foreground leading-relaxed">
-            First, you'll need an API key. You can create one in your <Link href="https://app.metigan.io/api-keys" target="_blank" className="text-primary hover:underline font-medium">Metigan Dashboard</Link> under Settings â†’ API Keys.
+            First, you'll need an API key. You can create one in your <Link href="https://app.metigan.io/api-keys" target="_blank" className="text-primary hover:underline font-medium">Metigan Dashboard</Link> under Settings → API Keys.
           </p>
           <Callout variant="warning" title="Security Best Practice">
             <p>
@@ -121,9 +121,9 @@ const metigan = new Metigan({
     });
 
     if ('success' in result && result.success) {
-      console.log('âœ… Email sent successfully!', result);
+      console.log('Email sent successfully!', result);
     } else {
-      console.error('âŒ Failed to send email:', result);
+      console.error('Failed to send email:', result);
     }
   } catch (error) {
     console.error('Error:', error);
@@ -152,9 +152,9 @@ sendWelcomeEmail();`}
     });
 
     if ('success' in result && result.success) {
-      console.log('âœ… Email sent successfully using template!', result);
+      console.log('Email sent successfully using template!', result);
     } else {
-      console.error('âŒ Failed to send email:', result);
+      console.error('Failed to send email:', result);
     }
   } catch (error) {
     console.error('Error:', error);
@@ -221,14 +221,14 @@ async function sendEmail() {
     });
 
     if (isEmailSuccess(result)) {
-      console.log('âœ… Email sent successfully!');
+      console.log('Email sent successfully!');
       console.log('Tracking ID:', result.successfulEmails[0]?.trackingId);
       console.log('Emails remaining:', result.emailsRemaining);
     } else {
-      console.error('âŒ Failed to send email:', result.message || result.error);
+      console.error('Failed to send email:', result.message || result.error);
     }
   } catch (error) {
-    console.error('âŒ Error sending email:', error);
+    console.error('Error sending email:', error);
   }
 }
 

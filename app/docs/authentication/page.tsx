@@ -29,7 +29,7 @@ export default function AuthenticationPage() {
           <div className="space-y-4">
             {[
               { step: 1, title: "Log in to Dashboard", description: "Log in to your Metigan Dashboard", link: "https://app.metigan.io" },
-              { step: 2, title: "Navigate to API Keys", description: "Go to Settings â†’ API Keys section" },
+              { step: 2, title: "Navigate to API Keys", description: "Go to Settings → API Keys section" },
               { step: 3, title: "Create API Key", description: "Click the 'Create API Key' button" },
               { step: 4, title: "Copy Your Key", description: "Copy your API key immediately (you'll only see it once!)" },
             ].map((item) => (
@@ -117,7 +117,7 @@ if (!process.env.METIGAN_API_KEY) {
   throw new Error('METIGAN_API_KEY environment variable is not set');
 }
 
-console.log('âœ… Metigan client initialized successfully');`}
+console.log('Metigan client initialized successfully');`}
               />
             </div>
           </div>
@@ -200,13 +200,13 @@ try {
 } catch (error) {
   if (error instanceof MetiganError) {
     if (error.message.includes('API key') || error.message.includes('authentication')) {
-      console.error('âŒ Authentication failed. Please check your API key.');
+      console.error('Authentication failed. Please check your API key.');
       console.error('Make sure METIGAN_API_KEY environment variable is set correctly.');
     } else {
-      console.error('âŒ Metigan error:', error.message);
+      console.error('Metigan error:', error.message);
     }
   } else {
-    console.error('âŒ Unexpected error:', error);
+    console.error('Unexpected error:', error);
   }
   throw error;
 }`}

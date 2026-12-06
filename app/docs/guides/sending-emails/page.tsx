@@ -19,7 +19,6 @@ export default function SendingEmailsGuidePage() {
         <div className="grid gap-4 md:grid-cols-2">
           <Link href="/docs/guides/otp-emails" className="block p-5 rounded-lg border transition-colors bg-muted/30">
             <div className="flex items-center gap-2 mb-2">
-              <span className="text-2xl">🔐</span>
               <h3 className="font-semibold">OTP Emails</h3>
               <span className="px-1.5 py-0.5 text-xs font-medium rounded bg-primary/10 text-primary">New</span>
             </div>
@@ -27,7 +26,6 @@ export default function SendingEmailsGuidePage() {
           </Link>
           <Link href="/docs/guides/transactional-emails" className="block p-5 rounded-lg border transition-colors bg-muted/30">
             <div className="flex items-center gap-2 mb-2">
-              <span className="text-2xl">⚡</span>
               <h3 className="font-semibold">Transactional Emails</h3>
               <span className="px-1.5 py-0.5 text-xs font-medium rounded bg-primary/10 text-primary">New</span>
             </div>

@@ -402,15 +402,15 @@ async function sendBrandedOtp(userEmail: string) {
     code: code,
     appName: 'MyApp',
     expiresInMinutes: 10,
-    templateId: BRANDED_OTP_TEMPLATE_ID // 🎨 Use custom template
+    templateId: BRANDED_OTP_TEMPLATE_ID // Use custom template
   });
 
   if (result.success) {
-    console.log('✅ Branded OTP sent!');
+    console.log('Branded OTP sent!');
     console.log('Tracking ID:', result.trackingId);
     return { success: true, code };
   } else {
-    console.error('❌ Failed:', result.error);
+    console.error('Failed:', result.error);
     return { success: false };
   }
 }
@@ -574,7 +574,7 @@ sendBrandedOtp('user@example.com');`}
         
         <div className="grid gap-4 md:grid-cols-2">
           <div className="p-6 rounded-lg border bg-muted/30">
-            <h3 className="text-lg font-semibold mb-3">✅ Do</h3>
+            <h3 className="text-lg font-semibold mb-3">Do</h3>
             <ul className="text-sm text-muted-foreground space-y-2">
               <li>• Use 6-8 digit numeric codes</li>
               <li>• Set short expiration (5-10 minutes)</li>
@@ -586,7 +586,7 @@ sendBrandedOtp('user@example.com');`}
           </div>
           
           <div className="p-6 rounded-lg border bg-muted/30">
-            <h3 className="text-lg font-semibold mb-3">❌ Don't</h3>
+            <h3 className="text-lg font-semibold mb-3">Don't</h3>
             <ul className="text-sm text-muted-foreground space-y-2">
               <li>• Never return the OTP code in API responses</li>
               <li>• Don't use predictable codes</li>

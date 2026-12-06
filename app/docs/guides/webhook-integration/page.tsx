@@ -127,7 +127,7 @@ app.listen(3000, () => console.log('Webhook server running on port 3000'));`}
         
         <div className="space-y-4">
           <div className="p-4 rounded-lg border">
-            <h3 className="font-semibold mb-2">📊 Track Email Engagement</h3>
+            <h3 className="font-semibold mb-2">Track Email Engagement</h3>
             <p className="text-sm text-muted-foreground mb-3">
               Use <code>email.opened</code> and <code>email.clicked</code> events to track user engagement 
               and update your analytics.
@@ -148,7 +148,7 @@ switch (event.event) {
           </div>
 
           <div className="p-4 rounded-lg border">
-            <h3 className="font-semibold mb-2">🚫 Handle Bounces</h3>
+            <h3 className="font-semibold mb-2">Handle Bounces</h3>
             <p className="text-sm text-muted-foreground mb-3">
               Automatically clean your mailing list when emails bounce.
             </p>
@@ -170,7 +170,7 @@ switch (event.event) {
           </div>
 
           <div className="p-4 rounded-lg border">
-            <h3 className="font-semibold mb-2">⚠️ Monitor Spam Complaints</h3>
+            <h3 className="font-semibold mb-2">Monitor Spam Complaints</h3>
             <p className="text-sm text-muted-foreground mb-3">
               Handle spam complaints to maintain sender reputation.
             </p>
@@ -184,7 +184,7 @@ switch (event.event) {
   await db.contacts.unsubscribe(recipient, 'spam_complaint');
   
   // Alert your team
-  await slack.notify(\`⚠️ Spam complaint from \${recipient}\`);
+  await slack.notify(\`Spam complaint from \${recipient}\`);
 }`}
             />
           </div>
@@ -195,7 +195,6 @@ switch (event.event) {
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Best Practices</h2>
         <div className="space-y-4">
           <div className="flex gap-3 p-4 rounded-lg border">
-            <span className="text-2xl">✅</span>
             <div>
               <h3 className="font-semibold">Always verify signatures</h3>
               <p className="text-sm text-muted-foreground">
@@ -204,7 +203,6 @@ switch (event.event) {
             </div>
           </div>
           <div className="flex gap-3 p-4 rounded-lg border">
-            <span className="text-2xl">⚡</span>
             <div>
               <h3 className="font-semibold">Respond quickly</h3>
               <p className="text-sm text-muted-foreground">
@@ -213,7 +211,6 @@ switch (event.event) {
             </div>
           </div>
           <div className="flex gap-3 p-4 rounded-lg border">
-            <span className="text-2xl">🔒</span>
             <div>
               <h3 className="font-semibold">Use HTTPS only</h3>
               <p className="text-sm text-muted-foreground">
@@ -222,7 +219,6 @@ switch (event.event) {
             </div>
           </div>
           <div className="flex gap-3 p-4 rounded-lg border">
-            <span className="text-2xl">🔄</span>
             <div>
               <h3 className="font-semibold">Handle idempotency</h3>
               <p className="text-sm text-muted-foreground">

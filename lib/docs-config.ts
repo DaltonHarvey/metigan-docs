@@ -74,7 +74,7 @@ export const docsConfig: DocSection[] = [
       {
         title: "Error Handling",
         href: "/docs/concepts/error-handling",
-        description: "Comprehensive error handling guide",
+        description: "Error types, responses and retries",
         icon: Code,
       },
       {

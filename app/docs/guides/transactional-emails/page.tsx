@@ -23,19 +23,19 @@ export default function TransactionalEmailsGuidePage() {
         </p>
         <div className="grid gap-4 md:grid-cols-3 mt-6">
           <div className="p-6 rounded-lg border bg-muted/30">
-            <h3 className="text-lg font-semibold mb-2">🎯 Triggered</h3>
+            <h3 className="text-lg font-semibold mb-2">Triggered</h3>
             <p className="text-sm text-muted-foreground">
               Sent automatically based on user actions like signing up, making a purchase, or resetting a password.
             </p>
           </div>
           <div className="p-6 rounded-lg border bg-muted/30">
-            <h3 className="text-lg font-semibold mb-2">👤 Personalized</h3>
+            <h3 className="text-lg font-semibold mb-2">Personalized</h3>
             <p className="text-sm text-muted-foreground">
               Contain information specific to the recipient like their name, order details, or account information.
             </p>
           </div>
           <div className="p-6 rounded-lg border bg-muted/30">
-            <h3 className="text-lg font-semibold mb-2">⚡ Time-Sensitive</h3>
+            <h3 className="text-lg font-semibold mb-2">Time-Sensitive</h3>
             <p className="text-sm text-muted-foreground">
               Expected immediately after the action. Delivery speed is critical for user experience.
             </p>
@@ -125,13 +125,13 @@ async function sendWelcomeEmail(user: { email: string; name: string }) {
   const result = await metigan.email.sendEmail({
     from: 'Welcome Team <welcome@myapp.com>',
     recipients: [user.email],
-    subject: \`Welcome to MyApp, \${user.name}! 🎉\`,
+    subject: \`Welcome to MyApp, \${user.name}! \`,
     content: \`
       <!DOCTYPE html>
       <html>
         <body style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
           <div style="text-align: center; padding: 40px 0;">
-            <h1 style="color: #2563eb; margin: 0;">Welcome, \${user.name}! 👋</h1>
+            <h1 style="color: #2563eb; margin: 0;">Welcome, \${user.name}! </h1>
           </div>
           
           <p style="font-size: 16px; line-height: 1.6; color: #374151;">
@@ -199,7 +199,7 @@ async function sendPasswordResetEmail(user: { email: string; name: string }) {
       <html>
         <body style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
           <div style="border-bottom: 3px solid #ef4444; padding-bottom: 20px;">
-            <h1 style="color: #1f2937; margin: 0;">🔐 Password Reset</h1>
+            <h1 style="color: #1f2937; margin: 0;">Password Reset</h1>
           </div>
           
           <p style="font-size: 16px; line-height: 1.6; color: #374151; margin-top: 20px;">
@@ -220,7 +220,7 @@ async function sendPasswordResetEmail(user: { email: string; name: string }) {
           
           <div style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; padding: 15px; margin: 20px 0;">
             <p style="margin: 0; color: #991b1b; font-size: 14px;">
-              ⚠️ This link expires in <strong>1 hour</strong>. If you didn't request this, 
+              This link expires in <strong>1 hour</strong>. If you didn't request this, 
               please ignore this email or contact support immediately.
             </p>
           </div>
@@ -287,7 +287,7 @@ async function sendOrderConfirmation(order: Order) {
           <div style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
             <!-- Header -->
             <div style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); padding: 30px; text-align: center;">
-              <h1 style="color: white; margin: 0; font-size: 28px;">✅ Order Confirmed!</h1>
+              <h1 style="color: white; margin: 0; font-size: 28px;">Order Confirmed!</h1>
               <p style="color: rgba(255,255,255,0.9); margin: 10px 0 0 0;">Order #\${order.id}</p>
             </div>
             
@@ -321,7 +321,7 @@ async function sendOrderConfirmation(order: Order) {
               
               <!-- Shipping Address -->
               <div style="background: #f3f4f6; border-radius: 8px; padding: 15px; margin-top: 20px;">
-                <h3 style="margin: 0 0 10px 0; font-size: 14px; color: #6b7280;">📦 Shipping to:</h3>
+                <h3 style="margin: 0 0 10px 0; font-size: 14px; color: #6b7280;">Shipping to:</h3>
                 <p style="margin: 0; color: #374151;">\${order.shippingAddress}</p>
               </div>
               
@@ -446,7 +446,7 @@ async function sendPaymentReceipt(payment: Payment) {
             <a href="https://myservice.com/receipts/\${payment.id}/download" 
                style="display: inline-block; padding: 12px 24px; background: #374151; color: white; 
                       text-decoration: none; border-radius: 8px; font-weight: 500;">
-              📄 Download PDF Receipt
+              Download PDF Receipt
             </a>
           </div>
           
@@ -500,12 +500,12 @@ const metigan = new Metigan({
 // Create a welcome email template with variables
 const template = await metigan.templates.create({
   name: 'Welcome Email',
-  subject: 'Welcome to {{appName}}, {{firstName}}! 🎉',
+  subject: 'Welcome to {{appName}}, {{firstName}}! ',
   content: \`
     <!DOCTYPE html>
     <html>
       <body style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
-        <h1>Welcome, {{firstName}} {{lastName}}! 👋</h1>
+        <h1>Welcome, {{firstName}} {{lastName}}! </h1>
         
         <p>Thank you for joining {{appName}}!</p>
         
@@ -596,7 +596,7 @@ sendWelcomeEmail({
         
         <div className="grid gap-6 md:grid-cols-2">
           <div className="p-6 rounded-lg border bg-muted/30 space-y-4">
-            <h3 className="text-lg font-semibold">📧 Email Design</h3>
+            <h3 className="text-lg font-semibold">Email Design</h3>
             <ul className="text-sm text-muted-foreground space-y-2">
               <li>• Keep emails simple and focused</li>
               <li>• Use inline CSS for compatibility</li>
@@ -608,7 +608,7 @@ sendWelcomeEmail({
           </div>
           
           <div className="p-6 rounded-lg border bg-muted/30 space-y-4">
-            <h3 className="text-lg font-semibold">⚡ Delivery</h3>
+            <h3 className="text-lg font-semibold">Delivery</h3>
             <ul className="text-sm text-muted-foreground space-y-2">
               <li>• Send immediately after trigger event</li>
               <li>• Use verified sender domains</li>
@@ -620,7 +620,7 @@ sendWelcomeEmail({
           </div>
           
           <div className="p-6 rounded-lg border bg-muted/30 space-y-4">
-            <h3 className="text-lg font-semibold">🔒 Security</h3>
+            <h3 className="text-lg font-semibold">Security</h3>
             <ul className="text-sm text-muted-foreground space-y-2">
               <li>• Never include passwords in emails</li>
               <li>• Use short expiry for sensitive links</li>
@@ -632,7 +632,7 @@ sendWelcomeEmail({
           </div>
           
           <div className="p-6 rounded-lg border bg-muted/30 space-y-4">
-            <h3 className="text-lg font-semibold">📊 Tracking</h3>
+            <h3 className="text-lg font-semibold">Tracking</h3>
             <ul className="text-sm text-muted-foreground space-y-2">
               <li>• Use tracking IDs for each email</li>
               <li>• Set up webhooks for open/click events</li>

@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Bot, Send, Sparkles, User, Loader2, Copy, Check, Trash2 } from "lucide-react"
+import { MessageSquareText, Send, User, Loader2, Copy, Check, Trash2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -475,9 +475,9 @@ export function AskAI() {
         <Button
           variant="outline"
           size="sm"
-          className="gap-1.5 sm:gap-2 bg-gradient-to-r from-purple-500/10 to-blue-500/10 border-purple-500/20 hover:border-purple-500/40 hover:bg-gradient-to-r hover:from-purple-500/20 hover:to-blue-500/20 px-2 sm:px-3"
+          className="h-9 gap-1.5 rounded-full border-0 bg-transparent px-3 shadow-[inset_0_0_0_1px_var(--gl)] hover:bg-[rgba(255,255,255,0.04)] sm:gap-2"
         >
-          <Sparkles className="h-4 w-4 text-purple-400" />
+          <MessageSquareText className="h-4 w-4 text-[#b9a4ff]" />
           <span className="hidden sm:inline text-xs sm:text-sm">Ask AI</span>
           <kbd className="hidden lg:inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium">
             <span className="text-xs">⌘</span>I
@@ -488,8 +488,8 @@ export function AskAI() {
         <DialogHeader className="px-4 sm:px-6 py-3 sm:py-4 border-b border-border bg-background shrink-0">
           <div className="flex items-center justify-between">
             <DialogTitle className="flex items-center gap-2 sm:gap-3">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center shadow-lg shadow-purple-500/20">
-                <Bot className="h-4 w-4 sm:h-5 sm:w-5 text-white" />
+              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[rgba(159,103,255,0.14)] flex items-center justify-center">
+                <MessageSquareText className="h-4 w-4 sm:h-5 sm:w-5 text-[#d2c0ff]" />
               </div>
               <div>
                 <span className="text-base sm:text-lg font-semibold text-foreground">Metigan AI</span>
@@ -515,26 +515,22 @@ export function AskAI() {
           <div className="px-4 sm:px-6 py-4 space-y-4 sm:space-y-6">
             {messages.length === 0 ? (
               <div className="flex flex-col items-center justify-center min-h-[300px] sm:min-h-[400px] text-center py-8">
-                <div className="w-14 h-14 sm:w-20 sm:h-20 rounded-xl sm:rounded-2xl bg-gradient-to-br from-purple-500/20 to-blue-500/20 flex items-center justify-center mb-4 sm:mb-6 shadow-lg shadow-purple-500/10">
-                  <Sparkles className="h-7 w-7 sm:h-10 sm:w-10 text-purple-400" />
-                </div>
                 <h3 className="font-semibold text-lg sm:text-xl mb-2 text-foreground">How can I help you?</h3>
                 <p className="text-xs sm:text-sm text-muted-foreground max-w-sm mb-6 sm:mb-8 px-4">
                   Ask me anything about Metigan - API endpoints, SDKs, code examples, and more.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 w-full max-w-md px-2">
                   {[
-                    { text: "How do I send an email?", icon: "📧" },
-                    { text: "Show me a Python example", icon: "🐍" },
-                    { text: "What are the rate limits?", icon: "⚡" },
-                    { text: "How do I authenticate?", icon: "🔐" },
+                    { text: "How do I send an email?" },
+                    { text: "Show me a Python example" },
+                    { text: "What are the rate limits?" },
+                    { text: "How do I authenticate?" },
                   ].map((suggestion) => (
                     <button
                       key={suggestion.text}
                       onClick={() => handleSuggestionClick(suggestion.text)}
-                      className="flex items-center gap-2 px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm rounded-lg sm:rounded-xl border border-border bg-muted/30 hover:border-purple-500/40 hover:bg-purple-500/10 transition-all text-left group"
+                      className="flex items-center gap-2 px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm rounded-lg sm:rounded-xl border border-border bg-muted/30 text-left group"
                     >
-                      <span className="text-base sm:text-lg">{suggestion.icon}</span>
                       <span className="text-muted-foreground group-hover:text-foreground transition-colors line-clamp-1">
                         {suggestion.text}
                       </span>
@@ -552,15 +548,15 @@ export function AskAI() {
                   )}
                 >
                   {message.role === "assistant" && (
-                    <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-md sm:rounded-lg bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center shrink-0 shadow-lg shadow-purple-500/20">
-                      <Bot className="h-3 w-3 sm:h-4 sm:w-4 text-white" />
+                    <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-[rgba(159,103,255,0.14)] flex items-center justify-center shrink-0">
+                      <MessageSquareText className="h-3 w-3 sm:h-4 sm:w-4 text-[#d2c0ff]" />
                     </div>
                   )}
                   <div
                     className={cn(
                       "rounded-xl sm:rounded-2xl max-w-[85%] sm:max-w-[80%] text-xs sm:text-sm",
                       message.role === "user"
-                        ? "bg-gradient-to-r from-purple-500 to-blue-500 text-white px-3 sm:px-4 py-2 sm:py-3"
+                        ? "bg-[#7c3aed] text-white px-3 sm:px-4 py-2 sm:py-3"
                         : "bg-muted/50 border border-border px-3 sm:px-4 py-2 sm:py-3"
                     )}
                   >
@@ -596,14 +592,14 @@ export function AskAI() {
               onKeyDown={handleKeyDown}
               placeholder="Ask a question..."
               rows={1}
-              className="flex-1 resize-none rounded-lg sm:rounded-xl border border-border bg-muted/30 px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50 min-h-[40px] sm:min-h-[48px] max-h-[100px] sm:max-h-[120px] placeholder:text-muted-foreground"
+              className="flex-1 resize-none rounded-lg sm:rounded-xl border border-border bg-muted/30 px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[#8b5cf6]/50 focus:border-[#8b5cf6]/50 min-h-[40px] sm:min-h-[48px] max-h-[100px] sm:max-h-[120px] placeholder:text-muted-foreground"
               disabled={isLoading}
             />
             <Button
               type="submit"
               size="icon"
               disabled={isLoading || !input.trim()}
-              className="h-10 w-10 sm:h-12 sm:w-12 rounded-lg sm:rounded-xl bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600 shadow-lg shadow-purple-500/20 disabled:opacity-50 disabled:shadow-none"
+              className="h-10 w-10 sm:h-12 sm:w-12 rounded-full bg-[linear-gradient(180deg,#a47bff,#7c3aed)] disabled:opacity-50"
             >
               {isLoading ? (
                 <Loader2 className="h-4 w-4 sm:h-5 sm:w-5 animate-spin" />

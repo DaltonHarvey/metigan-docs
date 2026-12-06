@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     default: "Metigan - Email for Developers",
     template: "%s | Metigan"
   },
-  description: "The best way to reach humans instead of spam folders. Build powerful email solutions with Metigan. High deliverability email API for developers.",
+  description: "The best way to reach humans instead of spam folders. Email API, SMTP relay and SDKs for developers.",
   keywords: [
     "email API",
     "email for developers",
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "/",
     title: "Metigan - Email for Developers",
-    description: "The best way to reach humans instead of spam folders. Build powerful email solutions with Metigan.",
+    description: "The best way to reach humans instead of spam folders. Email API, SMTP relay and SDKs for developers.",
     siteName: "Metigan",
     images: [
       {
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Metigan - Email for Developers",
-    description: "The best way to reach humans instead of spam folders. Build powerful email solutions with Metigan.",
+    description: "The best way to reach humans instead of spam folders. Email API, SMTP relay and SDKs for developers.",
     images: ["/og-image.png"],
     creator: "@metigan",
   },

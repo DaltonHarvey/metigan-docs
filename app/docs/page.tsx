@@ -6,7 +6,7 @@ import { ArrowRight, Rocket, BookOpen, Code, Mail, Users, Target, LayoutTemplate
 // lines only between items, no hover on the items.
 
 const features: { icon: LucideIcon; title: string; text: string }[] = [
-  { icon: Mail, title: "Email Sending", text: "Send transactional and marketing emails with ease. Support for HTML, attachments, templates, and more." },
+  { icon: Mail, title: "Email Sending", text: "Send transactional and marketing emails with HTML, attachments and templates." },
   { icon: Users, title: "Contact Management", text: "Create, update, and manage contacts efficiently. Built-in validation and deduplication." },
   { icon: Target, title: "Audiences", text: "Organize contacts into targeted audiences for better segmentation and campaign management." },
   { icon: LayoutTemplate, title: "Email Templates", text: "Create reusable email templates with variable substitution and responsive design support." },
@@ -17,8 +17,8 @@ const features: { icon: LucideIcon; title: string; text: string }[] = [
 const paths: { icon: LucideIcon; title: string; text: string; href: string }[] = [
   { icon: Rocket, title: "Installation", href: "/docs/installation", text: "Get started by installing the Metigan SDK in your project. Works with npm, yarn, and pnpm." },
   { icon: Rocket, title: "Quick Start", href: "/docs/quick-start", text: "Send your first email in 5 minutes with our quick start guide. Perfect for developers new to Metigan." },
-  { icon: Code, title: "API Reference", href: "/docs/api/email", text: "Complete API reference for all Metigan SDK methods, types, and options. Comprehensive documentation with examples." },
-  { icon: BookOpen, title: "Guides & Tutorials", href: "/docs/guides/sending-emails", text: "Step-by-step guides for common use cases and best practices. Learn how to build powerful email workflows." },
+  { icon: Code, title: "API Reference", href: "/docs/api/email", text: "Every SDK method, type and option, with examples." },
+  { icon: BookOpen, title: "Guides & Tutorials", href: "/docs/guides/sending-emails", text: "Step-by-step guides for OTP codes, transactional email, SMTP, templates and webhooks." },
 ]
 
 const next = [
@@ -48,8 +48,8 @@ export default function DocsPage() {
           Welcome to <em className="text-gradient-brand not-italic">Metigan</em>
         </h1>
         <p className="m-0 max-w-[680px] text-[17px] font-light leading-[1.7] text-[#a6a1b5]">
-          Metigan is a powerful email infrastructure platform that provides everything you need to send transactional and marketing emails at scale.
-          Our SDK makes it easy to integrate Metigan into your applications with just a few lines of code.
+          Metigan sends transactional and marketing email through an API, an SMTP relay and SDKs for Node.js, Python, Go and PHP.
+          These docs cover setup, every endpoint and the common tasks.
         </p>
         <div className="flex flex-wrap gap-3 pt-2">
           <Link href="/docs/quick-start" className="site-btn !h-11 !px-5">Quick Start <ArrowRight className="h-4 w-4" /></Link>
@@ -58,7 +58,7 @@ export default function DocsPage() {
       </header>
 
       <section className="flex flex-col gap-8">
-        <Head label="Features" title="Key Features" sub="Everything you need to build powerful email experiences" />
+        <Head label="Features" title="Key Features" sub="What you can build with the API and the SDKs" />
         <div className="grid gap-px bg-[var(--gl)] sm:grid-cols-2 lg:grid-cols-3">
           {features.map(({ icon: Icon, title, text }) => (
             <div key={title} className="flex flex-col gap-3 bg-background py-7 sm:px-7 sm:first:pl-0 lg:[&:nth-child(3n+1)]:pl-0">
