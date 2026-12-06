@@ -4,6 +4,7 @@ import { Inter, Inter_Tight, JetBrains_Mono } from "next/font/google"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { SonnerProvider } from "@/components/sonner-provider"
+import { SiteCursor } from "@/components/site/site-cursor"
 import { cn } from "@/lib/utils"
 
 const inter = Inter({ 
@@ -115,6 +116,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning className={cn(inter.variable, interTight.variable, jetbrainsMono.variable)}>
       <body className={cn("min-h-screen bg-background font-sans antialiased", inter.className)}>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} forcedTheme="dark">
+          <SiteCursor />
           {children}
           <SonnerProvider />
         </ThemeProvider>
