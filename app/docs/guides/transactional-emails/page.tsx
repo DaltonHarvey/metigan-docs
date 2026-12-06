@@ -702,19 +702,19 @@ app.post('/webhooks/metigan', (req, res) => {
       <section className="space-y-6">
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Related Guides</h2>
         <div className="grid gap-4 md:grid-cols-2">
-          <Link href="/docs/guides/otp-emails" className="block p-6 rounded-lg border hover:border-primary transition-colors">
+          <Link href="/docs/guides/otp-emails" className="block p-6 rounded-lg border transition-colors">
             <h3 className="font-semibold mb-2">OTP Emails →</h3>
             <p className="text-sm text-muted-foreground">Send verification codes with built-in rate limiting</p>
           </Link>
-          <Link href="/docs/guides/email-templates" className="block p-6 rounded-lg border hover:border-primary transition-colors">
+          <Link href="/docs/guides/email-templates" className="block p-6 rounded-lg border transition-colors">
             <h3 className="font-semibold mb-2">Email Templates →</h3>
             <p className="text-sm text-muted-foreground">Create reusable templates with variables</p>
           </Link>
-          <Link href="/docs/api/email" className="block p-6 rounded-lg border hover:border-primary transition-colors">
+          <Link href="/docs/api/email" className="block p-6 rounded-lg border transition-colors">
             <h3 className="font-semibold mb-2">Email API Reference →</h3>
             <p className="text-sm text-muted-foreground">Complete API documentation</p>
           </Link>
-          <Link href="/docs/guides/webhook-integration" className="block p-6 rounded-lg border hover:border-primary transition-colors">
+          <Link href="/docs/guides/webhook-integration" className="block p-6 rounded-lg border transition-colors">
             <h3 className="font-semibold mb-2">Webhook Integration →</h3>
             <p className="text-sm text-muted-foreground">Track delivery, opens, and clicks</p>
           </Link>

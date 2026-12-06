@@ -249,7 +249,7 @@ export default function RestApiPage() {
         <div className="grid gap-4 md:grid-cols-2">
           <Link 
             href="/docs/rest-api/email"
-            className="group p-6 border rounded-lg hover:border-primary/50 hover:bg-muted/30 transition-all"
+            className="group p-6 border rounded-lg"
           >
             <div className="flex items-start gap-4">
               <div className="p-2 bg-primary/10 rounded-lg">
@@ -257,8 +257,8 @@ export default function RestApiPage() {
               </div>
               <div className="flex-1">
                 <div className="flex items-center gap-2">
-                  <h3 className="font-semibold group-hover:text-primary transition-colors">Email</h3>
-                  <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <h3 className="font-semibold transition-colors">Email</h3>
+                  <ArrowRight className="w-4 h-4 opacity-60" />
                 </div>
                 <p className="text-sm text-muted-foreground mt-1">
                   Send emails, OTP codes, and transactional messages
@@ -273,7 +273,7 @@ export default function RestApiPage() {
 
           <Link 
             href="/docs/rest-api/contacts"
-            className="group p-6 border rounded-lg hover:border-primary/50 hover:bg-muted/30 transition-all"
+            className="group p-6 border rounded-lg"
           >
             <div className="flex items-start gap-4">
               <div className="p-2 bg-primary/10 rounded-lg">
@@ -281,8 +281,8 @@ export default function RestApiPage() {
               </div>
               <div className="flex-1">
                 <div className="flex items-center gap-2">
-                  <h3 className="font-semibold group-hover:text-primary transition-colors">Contacts</h3>
-                  <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <h3 className="font-semibold transition-colors">Contacts</h3>
+                  <ArrowRight className="w-4 h-4 opacity-60" />
                 </div>
                 <p className="text-sm text-muted-foreground mt-1">
                   Create, update, and manage contact records
@@ -297,7 +297,7 @@ export default function RestApiPage() {
 
           <Link 
             href="/docs/rest-api/audiences"
-            className="group p-6 border rounded-lg hover:border-primary/50 hover:bg-muted/30 transition-all"
+            className="group p-6 border rounded-lg"
           >
             <div className="flex items-start gap-4">
               <div className="p-2 bg-primary/10 rounded-lg">
@@ -305,8 +305,8 @@ export default function RestApiPage() {
               </div>
               <div className="flex-1">
                 <div className="flex items-center gap-2">
-                  <h3 className="font-semibold group-hover:text-primary transition-colors">Audiences</h3>
-                  <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <h3 className="font-semibold transition-colors">Audiences</h3>
+                  <ArrowRight className="w-4 h-4 opacity-60" />
                 </div>
                 <p className="text-sm text-muted-foreground mt-1">
                   Organize contacts into segmented audiences
@@ -321,7 +321,7 @@ export default function RestApiPage() {
 
           <Link 
             href="/docs/rest-api/templates"
-            className="group p-6 border rounded-lg hover:border-primary/50 hover:bg-muted/30 transition-all"
+            className="group p-6 border rounded-lg"
           >
             <div className="flex items-start gap-4">
               <div className="p-2 bg-primary/10 rounded-lg">
@@ -329,8 +329,8 @@ export default function RestApiPage() {
               </div>
               <div className="flex-1">
                 <div className="flex items-center gap-2">
-                  <h3 className="font-semibold group-hover:text-primary transition-colors">Templates</h3>
-                  <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <h3 className="font-semibold transition-colors">Templates</h3>
+                  <ArrowRight className="w-4 h-4 opacity-60" />
                 </div>
                 <p className="text-sm text-muted-foreground mt-1">
                   Create and manage reusable email templates
@@ -345,7 +345,7 @@ export default function RestApiPage() {
 
           <Link 
             href="/docs/rest-api/forms"
-            className="group p-6 border rounded-lg hover:border-primary/50 hover:bg-muted/30 transition-all"
+            className="group p-6 border rounded-lg"
           >
             <div className="flex items-start gap-4">
               <div className="p-2 bg-primary/10 rounded-lg">
@@ -353,8 +353,8 @@ export default function RestApiPage() {
               </div>
               <div className="flex-1">
                 <div className="flex items-center gap-2">
-                  <h3 className="font-semibold group-hover:text-primary transition-colors">Forms</h3>
-                  <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <h3 className="font-semibold transition-colors">Forms</h3>
+                  <ArrowRight className="w-4 h-4 opacity-60" />
                 </div>
                 <p className="text-sm text-muted-foreground mt-1">
                   Submit form data and manage form configurations

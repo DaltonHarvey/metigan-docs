@@ -22,7 +22,7 @@ export default function ConceptsOverviewPage() {
         </p>
 
         <div className="grid gap-6 md:grid-cols-2 mt-8">
-          <div className="p-6 rounded-lg border-2 bg-muted hover:border-primary transition-all">
+          <div className="p-6 rounded-lg border bg-muted">
             <h3 className="text-xl font-semibold mb-3">RESTful API</h3>
             <p className="text-sm text-muted-foreground leading-relaxed">
               Metigan uses a RESTful API design, making it easy to integrate with any programming language 
@@ -30,7 +30,7 @@ export default function ConceptsOverviewPage() {
             </p>
           </div>
 
-          <div className="p-6 rounded-lg border-2 bg-muted hover:border-primary transition-all">
+          <div className="p-6 rounded-lg border bg-muted">
             <h3 className="text-xl font-semibold mb-3">Type Safety</h3>
             <p className="text-sm text-muted-foreground leading-relaxed">
               Built with TypeScript from the ground up, Metigan provides complete type definitions and 
@@ -38,7 +38,7 @@ export default function ConceptsOverviewPage() {
             </p>
           </div>
 
-          <div className="p-6 rounded-lg border-2 bg-muted hover:border-primary transition-all">
+          <div className="p-6 rounded-lg border bg-muted">
             <h3 className="text-xl font-semibold mb-3">Scalable Infrastructure</h3>
             <p className="text-sm text-muted-foreground leading-relaxed">
               Metigan's infrastructure is designed to scale automatically, handling everything from 
@@ -46,7 +46,7 @@ export default function ConceptsOverviewPage() {
             </p>
           </div>
 
-          <div className="p-6 rounded-lg border-2 bg-muted hover:border-primary transition-all">
+          <div className="p-6 rounded-lg border bg-muted">
             <h3 className="text-xl font-semibold mb-3">Developer Experience</h3>
             <p className="text-sm text-muted-foreground leading-relaxed">
               Simple, intuitive API design with comprehensive documentation, examples, and tooling to 

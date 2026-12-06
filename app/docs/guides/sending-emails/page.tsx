@@ -17,7 +17,7 @@ export default function SendingEmailsGuidePage() {
       <section className="space-y-4">
         <h2 className="text-2xl font-bold tracking-tight">Specialized Guides</h2>
         <div className="grid gap-4 md:grid-cols-2">
-          <Link href="/docs/guides/otp-emails" className="block p-5 rounded-lg border hover:border-primary transition-colors bg-muted/30">
+          <Link href="/docs/guides/otp-emails" className="block p-5 rounded-lg border transition-colors bg-muted/30">
             <div className="flex items-center gap-2 mb-2">
               <span className="text-2xl">🔐</span>
               <h3 className="font-semibold">OTP Emails</h3>
@@ -25,7 +25,7 @@ export default function SendingEmailsGuidePage() {
             </div>
             <p className="text-sm text-muted-foreground">Send verification codes with built-in rate limiting and template support</p>
           </Link>
-          <Link href="/docs/guides/transactional-emails" className="block p-5 rounded-lg border hover:border-primary transition-colors bg-muted/30">
+          <Link href="/docs/guides/transactional-emails" className="block p-5 rounded-lg border transition-colors bg-muted/30">
             <div className="flex items-center gap-2 mb-2">
               <span className="text-2xl">⚡</span>
               <h3 className="font-semibold">Transactional Emails</h3>

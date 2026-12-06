@@ -116,77 +116,19 @@ export function CodeBlock({ code, language, className, showLineNumbers = true, f
   const displayLanguage = languageLabels[language] || language.charAt(0).toUpperCase() + language.slice(1)
 
   // Estilos personalizados para o tema escuro - estilo Resend
+  // The landing's code colours (metigan.io code window): soft grey text,
+  // violet keywords, green strings, dim line numbers.
   const darkCustomStyles = `
-    .dark .hljs {
-      background: transparent !important;
-      color: #e6edf3 !important;
-    }
-    .dark .hljs-keyword,
-    .dark .hljs-selector-tag,
-    .dark .hljs-built_in {
-      color: #ff7b72;
-      font-weight: 500;
-    }
-    .dark .hljs-string,
-    .dark .hljs-template-string {
-      color: #a5d6ff;
-    }
-    .dark .hljs-title.function_,
-    .dark .hljs-function {
-      color: #d2a8ff;
-      font-weight: 500;
-    }
-    .dark .hljs-attr,
-    .dark .hljs-name,
-    .dark .hljs-tag {
-      color: #79c0ff;
-    }
-    .dark .hljs-selector-class,
-    .dark .hljs-selector-id {
-      color: #ffa657;
-    }
-    .dark .hljs-comment,
-    .dark .hljs-quote {
-      color: #8b949e;
-      font-style: italic;
-    }
-    .dark .hljs-variable,
-    .dark .hljs-template-variable {
-      color: #ffa657;
-    }
-    .dark .hljs-literal,
-    .dark .hljs-number {
-      color: #79c0ff;
-    }
-    .dark .hljs-title,
-    .dark .hljs-class .hljs-title {
-      color: #79c0ff;
-      font-weight: 500;
-    }
-    .dark .hljs-section,
-    .dark .hljs-property {
-      color: #79c0ff;
-    }
-    .dark .hljs-punctuation {
-      color: #e6edf3;
-    }
-    .dark .hljs-operator {
-      color: #ff7b72;
-    }
-    .dark .hljs-regexp {
-      color: #a5d6ff;
-    }
-    .dark .hljs-meta {
-      color: #8b949e;
-    }
-    .dark .hljs-deletion {
-      background-color: rgba(248,81,73,.16);
-      color: #f85149;
-    }
-    .dark .hljs-addition {
-      background-color: rgba(63,185,80,.16);
-      color: #3fb950;
-    }
+    .dark .hljs { background: transparent !important; color: #a9a5b6 !important; }
+    .dark .hljs-keyword, .dark .hljs-selector-tag, .dark .hljs-built_in, .dark .hljs-operator { color: #cdb8ff; }
+    .dark .hljs-string, .dark .hljs-template-string, .dark .hljs-regexp { color: #9ee6c4; }
+    .dark .hljs-title.function_, .dark .hljs-function, .dark .hljs-title, .dark .hljs-class .hljs-title { color: #ece6ff; }
+    .dark .hljs-attr, .dark .hljs-name, .dark .hljs-tag, .dark .hljs-section, .dark .hljs-property { color: #c9c5d6; }
+    .dark .hljs-literal, .dark .hljs-number, .dark .hljs-variable, .dark .hljs-template-variable, .dark .hljs-selector-class, .dark .hljs-selector-id { color: #d2c0ff; }
+    .dark .hljs-comment, .dark .hljs-quote, .dark .hljs-meta { color: #6f6a80; font-style: normal; }
+    .dark .hljs-punctuation { color: #a9a5b6; }
+    .dark .hljs-deletion { background-color: rgba(248,113,113,.12); color: #fca5a5; }
+    .dark .hljs-addition { background-color: rgba(52,211,153,.12); color: #7ee6be; }
   `
 
   // Estilos personalizados para o tema claro - estilo moderno
@@ -265,15 +207,15 @@ export function CodeBlock({ code, language, className, showLineNumbers = true, f
   `
 
   return (
-    <div className={cn("overflow-hidden rounded-lg border shadow-sm my-4", className, mounted && isDark && "dark:border-gray-700")}>
+    <div className={cn("not-prose my-5 overflow-hidden rounded-[16px] bg-[#0b0a10] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)]", className)}>
       {/* Estilos personalizados */}
       <style dangerouslySetInnerHTML={{ __html: mounted && isDark ? darkCustomStyles : lightCustomStyles }} />
 
       {/* Cabeçalho do bloco de código */}
-      <div className="flex items-center justify-between px-4 py-2 bg-transparent border-b border-gray-700">
+      <div className="flex items-center justify-between gap-3 border-b border-[rgba(255,255,255,0.06)] px-3 py-2.5">
         <div className="flex items-center space-x-2">
           {fileName && (
-            <span className="text-xs font-medium text-gray-400 mr-2 flex items-center">
+            <span className="mr-1 flex items-center pl-1 font-mono text-[12px] text-[#8d899c]">
               <svg className="w-3.5 h-3.5 mr-1" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path
                   d="M13 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V9L13 2Z"
@@ -293,24 +235,24 @@ export function CodeBlock({ code, language, className, showLineNumbers = true, f
               {fileName}
             </span>
           )}
-          <span className="text-xs font-medium text-gray-400 px-2 py-1 rounded-md bg-gray-700">
+          <span className="inline-flex h-[26px] items-center rounded-full bg-[rgba(255,255,255,0.06)] px-3 text-[12px] font-medium text-[#d6d3e0]">
             {displayLanguage}
           </span>
         </div>
         <button
           onClick={copyToClipboard}
-          className="p-1.5 rounded-md hover:bg-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-opacity-50 group"
+          className="group inline-flex h-[26px] items-center rounded-full px-2.5 transition-colors hover:bg-[rgba(255,255,255,0.06)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8b5cf6]"
           aria-label="Copy code"
         >
           {copied ? (
             <div className="flex items-center">
-              <Check className="h-4 w-4 text-green-500" />
-              <span className="ml-1.5 text-xs text-green-500">Copied!</span>
+              <Check className="h-3.5 w-3.5 text-[#7ee6be]" />
+              <span className="ml-1.5 text-[12px] text-[#7ee6be]">Copied!</span>
             </div>
           ) : (
             <div className="flex items-center">
-              <Copy className="h-4 w-4 text-gray-400 group-hover:text-gray-300" />
-              <span className="ml-1.5 text-xs text-gray-400 group-hover:text-gray-300">
+              <Copy className="h-3.5 w-3.5 text-[#8d899c] group-hover:text-white" />
+              <span className="ml-1.5 text-[12px] text-[#8d899c] group-hover:text-white">
                 Copy
               </span>
             </div>
@@ -321,9 +263,9 @@ export function CodeBlock({ code, language, className, showLineNumbers = true, f
       {/* Conteúdo do código com numeração de linha opcional */}
       <div className="relative overflow-auto">
         {showLineNumbers && (
-          <div className="absolute left-0 top-0 bottom-0 flex flex-col py-4 pr-3 pl-4 text-right bg-transparent border-r border-gray-700 select-none z-10">
+          <div className="absolute left-0 top-0 bottom-0 z-10 flex select-none flex-col py-5 pl-4 pr-3 text-right">
             {codeLines.map((_, i) => (
-              <div key={i} className="text-xs text-gray-500 leading-5 select-none">
+              <div key={i} className="select-none font-mono text-[12px] leading-[1.85] text-[#4e4a5c]">
                 {i + 1}
               </div>
             ))}
@@ -331,8 +273,8 @@ export function CodeBlock({ code, language, className, showLineNumbers = true, f
         )}
         <pre
           className={cn(
-            "overflow-x-auto p-4 text-sm bg-transparent",
-            showLineNumbers && "pl-[3.5rem]"
+            "overflow-x-auto bg-transparent px-5 py-5 font-mono text-[13px] leading-[1.85]",
+            showLineNumbers && "pl-[3.75rem]"
           )}
         >
           <code ref={codeRef} className={`language-${language}`}>

@@ -46,7 +46,7 @@ console.log('Signature Key:', webhook.signatureKey);`}
         <p className="text-muted-foreground leading-relaxed mb-6">
           Available webhook events you can subscribe to:
         </p>
-        <div className="overflow-hidden rounded-lg border-2">
+        <div className="overflow-hidden rounded-lg border">
           <table className="w-full">
             <thead>
               <tr className="border-b bg-muted">
@@ -55,55 +55,55 @@ console.log('Signature Key:', webhook.signatureKey);`}
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b hover:bg-muted/30 transition-colors">
+              <tr className="border-b transition-colors">
                 <td className="px-6 py-4 font-mono text-sm">email.sent</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">Email was accepted by the mail server</td>
               </tr>
-              <tr className="border-b hover:bg-muted/30 transition-colors">
+              <tr className="border-b transition-colors">
                 <td className="px-6 py-4 font-mono text-sm">email.delivered</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">Email was delivered to recipient inbox</td>
               </tr>
-              <tr className="border-b hover:bg-muted/30 transition-colors">
+              <tr className="border-b transition-colors">
                 <td className="px-6 py-4 font-mono text-sm">email.opened</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">Recipient opened the email</td>
               </tr>
-              <tr className="border-b hover:bg-muted/30 transition-colors">
+              <tr className="border-b transition-colors">
                 <td className="px-6 py-4 font-mono text-sm">email.clicked</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">Recipient clicked a link in the email</td>
               </tr>
-              <tr className="border-b hover:bg-muted/30 transition-colors">
+              <tr className="border-b transition-colors">
                 <td className="px-6 py-4 font-mono text-sm">email.bounced</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">Email bounced (hard or soft bounce)</td>
               </tr>
-              <tr className="border-b hover:bg-muted/30 transition-colors">
+              <tr className="border-b transition-colors">
                 <td className="px-6 py-4 font-mono text-sm">email.complained</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">Recipient marked email as spam</td>
               </tr>
-              <tr className="border-b hover:bg-muted/30 transition-colors">
+              <tr className="border-b transition-colors">
                 <td className="px-6 py-4 font-mono text-sm">email.delivery_delayed</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">Email delivery was delayed</td>
               </tr>
-              <tr className="border-b hover:bg-muted/30 transition-colors">
+              <tr className="border-b transition-colors">
                 <td className="px-6 py-4 font-mono text-sm">contact.created</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">A new contact was added to an audience</td>
               </tr>
-              <tr className="border-b hover:bg-muted/30 transition-colors">
+              <tr className="border-b transition-colors">
                 <td className="px-6 py-4 font-mono text-sm">contact.updated</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">A contact was updated</td>
               </tr>
-              <tr className="border-b hover:bg-muted/30 transition-colors">
+              <tr className="border-b transition-colors">
                 <td className="px-6 py-4 font-mono text-sm">contact.deleted</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">A contact was deleted</td>
               </tr>
-              <tr className="border-b hover:bg-muted/30 transition-colors">
+              <tr className="border-b transition-colors">
                 <td className="px-6 py-4 font-mono text-sm">audience.created</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">A new audience was created</td>
               </tr>
-              <tr className="border-b hover:bg-muted/30 transition-colors">
+              <tr className="border-b transition-colors">
                 <td className="px-6 py-4 font-mono text-sm">audience.updated</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">An audience was updated</td>
               </tr>
-              <tr className="hover:bg-muted/30 transition-colors">
+              <tr>
                 <td className="px-6 py-4 font-mono text-sm">audience.deleted</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">An audience was deleted</td>
               </tr>
@@ -117,7 +117,7 @@ console.log('Signature Key:', webhook.signatureKey);`}
         <p className="text-muted-foreground leading-relaxed mb-6">
           Every webhook request includes these headers:
         </p>
-        <div className="overflow-hidden rounded-lg border-2">
+        <div className="overflow-hidden rounded-lg border">
           <table className="w-full">
             <thead>
               <tr className="border-b bg-muted">
@@ -126,17 +126,17 @@ console.log('Signature Key:', webhook.signatureKey);`}
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b hover:bg-muted/30 transition-colors">
+              <tr className="border-b transition-colors">
                 <td className="px-6 py-4 font-mono text-sm">X-Webhook-Signature</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">
                   HMAC-SHA256 signature in format: <code className="bg-muted px-1 rounded">t=timestamp,v1=signature</code>
                 </td>
               </tr>
-              <tr className="border-b hover:bg-muted/30 transition-colors">
+              <tr className="border-b transition-colors">
                 <td className="px-6 py-4 font-mono text-sm">X-Webhook-Id</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">Your webhook ID for reference</td>
               </tr>
-              <tr className="hover:bg-muted/30 transition-colors">
+              <tr>
                 <td className="px-6 py-4 font-mono text-sm">X-Webhook-Timestamp</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">Unix timestamp when the webhook was sent</td>
               </tr>
@@ -473,7 +473,7 @@ http_response_code(200);`}
           retry the webhook delivery. After 10 consecutive failures, the webhook will be 
           automatically disabled to prevent further issues.
         </p>
-        <div className="overflow-hidden rounded-lg border-2">
+        <div className="overflow-hidden rounded-lg border">
           <table className="w-full">
             <thead>
               <tr className="border-b bg-muted">
@@ -482,11 +482,11 @@ http_response_code(200);`}
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b hover:bg-muted/30 transition-colors">
+              <tr className="border-b transition-colors">
                 <td className="px-6 py-4 font-mono text-sm">1-9</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">Retried on failure</td>
               </tr>
-              <tr className="hover:bg-muted/30 transition-colors">
+              <tr>
                 <td className="px-6 py-4 font-mono text-sm">10+</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">Webhook automatically disabled</td>
               </tr>

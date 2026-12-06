@@ -188,7 +188,7 @@ function handleException(error: unknown) {
           Common error codes you may encounter:
         </p>
 
-        <div className="overflow-hidden rounded-lg border-2">
+        <div className="overflow-hidden rounded-lg border">
           <table className="w-full">
             <thead>
               <tr className="border-b bg-muted">
@@ -198,32 +198,32 @@ function handleException(error: unknown) {
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b hover:bg-muted/30 transition-colors">
+              <tr className="border-b transition-colors">
                 <td className="px-6 py-4 font-mono text-sm">invalid_api_key</td>
                 <td className="px-6 py-4 text-sm">401</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">The API key is invalid or missing</td>
               </tr>
-              <tr className="border-b hover:bg-muted/30 transition-colors">
+              <tr className="border-b transition-colors">
                 <td className="px-6 py-4 font-mono text-sm">validation_error</td>
                 <td className="px-6 py-4 text-sm">400</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">Request validation failed</td>
               </tr>
-              <tr className="border-b hover:bg-muted/30 transition-colors">
+              <tr className="border-b transition-colors">
                 <td className="px-6 py-4 font-mono text-sm">rate_limit_exceeded</td>
                 <td className="px-6 py-4 text-sm">429</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">Rate limit exceeded</td>
               </tr>
-              <tr className="border-b hover:bg-muted/30 transition-colors">
+              <tr className="border-b transition-colors">
                 <td className="px-6 py-4 font-mono text-sm">insufficient_quota</td>
                 <td className="px-6 py-4 text-sm">402</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">Email quota exceeded</td>
               </tr>
-              <tr className="border-b hover:bg-muted/30 transition-colors">
+              <tr className="border-b transition-colors">
                 <td className="px-6 py-4 font-mono text-sm">server_error</td>
                 <td className="px-6 py-4 text-sm">500</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">Internal server error</td>
               </tr>
-              <tr className="hover:bg-muted/30 transition-colors">
+              <tr className="">
                 <td className="px-6 py-4 font-mono text-sm">service_unavailable</td>
                 <td className="px-6 py-4 text-sm">503</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">Service temporarily unavailable</td>

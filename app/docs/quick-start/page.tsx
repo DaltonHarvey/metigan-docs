@@ -238,7 +238,7 @@ sendEmail();`}
       </section>
 
       {/* Next Steps */}
-      <section className="rounded-xl border-2 bg-muted p-8 space-y-6">
+      <section className="rounded-xl border bg-muted p-8 space-y-6">
         <div>
           <h2 className="text-3xl font-bold tracking-tight mb-2">What's Next?</h2>
           <p className="text-muted-foreground leading-relaxed">
@@ -247,12 +247,12 @@ sendEmail();`}
         </div>
         <div className="grid gap-6 md:grid-cols-2">
           <Link href="/docs/api/email" className="group">
-            <div className="rounded-lg border-2 p-6 hover:border-primary hover:bg-muted transition-all duration-300 h-full">
+            <div className="rounded-lg border p-6 h-full">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="font-semibold text-lg group-hover: dark:group-hover: transition-colors">
+                <h3 className="font-semibold text-lg">
                   Email API Reference
                 </h3>
-                <ArrowRight className="h-5 w-5 text-muted-foreground group-hover: dark:group-hover: group-hover:translate-x-1 transition-all" />
+                <ArrowRight className="h-5 w-5 text-muted-foreground" />
               </div>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 Learn about all available email methods, parameters, and response types. Complete reference documentation.
@@ -261,12 +261,12 @@ sendEmail();`}
           </Link>
 
           <Link href="/docs/guides/sending-emails" className="group">
-            <div className="rounded-lg border-2 p-6 hover:border-primary hover:bg-muted transition-all duration-300 h-full">
+            <div className="rounded-lg border p-6 h-full">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="font-semibold text-lg group-hover: dark:group-hover: transition-colors">
+                <h3 className="font-semibold text-lg">
                   Sending Emails Guide
                 </h3>
-                <ArrowRight className="h-5 w-5 text-muted-foreground group-hover: dark:group-hover: group-hover:translate-x-1 transition-all" />
+                <ArrowRight className="h-5 w-5 text-muted-foreground" />
               </div>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 Best practices, advanced techniques, and real-world examples for sending emails effectively.

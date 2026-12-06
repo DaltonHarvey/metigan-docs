@@ -33,7 +33,7 @@ export default function AuthenticationPage() {
               { step: 3, title: "Create API Key", description: "Click the 'Create API Key' button" },
               { step: 4, title: "Copy Your Key", description: "Copy your API key immediately (you'll only see it once!)" },
             ].map((item) => (
-              <div key={item.step} className="flex items-start gap-4 p-4 rounded-lg border bg-muted/30 hover:bg-muted/50 transition-colors">
+              <div key={item.step} className="flex items-start gap-4 p-4 rounded-lg border bg-muted/30 transition-colors">
                 <div className="flex h-8 w-8 items-center justify-center rounded-full bg-muted text-foreground font-bold shrink-0">
                   {item.step}
                 </div>
@@ -128,7 +128,7 @@ console.log('âœ… Metigan client initialized successfully');`}
           <p className="text-muted-foreground mb-6 leading-relaxed">
             API keys can have different permission levels depending on your plan and configuration:
           </p>
-          <div className="overflow-hidden rounded-lg border-2">
+          <div className="overflow-hidden rounded-lg border">
             <table className="w-full">
               <thead>
                 <tr className="border-b bg-muted">
@@ -138,7 +138,7 @@ console.log('âœ… Metigan client initialized successfully');`}
                 </tr>
               </thead>
               <tbody>
-                <tr className="border-b hover:bg-muted/30 transition-colors">
+                <tr className="border-b transition-colors">
                   <td className="px-6 py-4 font-mono text-sm font-medium">full_access</td>
                   <td className="px-6 py-4 text-sm text-muted-foreground leading-relaxed">
                     Full access to all API endpoints and resources
@@ -149,7 +149,7 @@ console.log('âœ… Metigan client initialized successfully');`}
                     </span>
                   </td>
                 </tr>
-                <tr className="border-b hover:bg-muted/30 transition-colors">
+                <tr className="border-b transition-colors">
                   <td className="px-6 py-4 font-mono text-sm font-medium">sending_access</td>
                   <td className="px-6 py-4 text-sm text-muted-foreground leading-relaxed">
                     Can only send emails, cannot manage contacts or audiences

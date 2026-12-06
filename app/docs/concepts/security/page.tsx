@@ -19,7 +19,7 @@ export default function SecurityPage() {
         </p>
 
         <div className="space-y-4">
-          <div className="p-6 rounded-lg border-2 bg-muted">
+          <div className="p-6 rounded-lg border bg-muted">
             <h3 className="text-xl font-semibold mb-3">🔒 Encrypted Connections</h3>
             <p className="text-sm text-muted-foreground leading-relaxed">
               All API requests are made over HTTPS using TLS 1.2 or higher. Data is encrypted in transit 
@@ -27,7 +27,7 @@ export default function SecurityPage() {
             </p>
           </div>
 
-          <div className="p-6 rounded-lg border-2 bg-muted">
+          <div className="p-6 rounded-lg border bg-muted">
             <h3 className="text-xl font-semibold mb-3">🔑 API Key Security</h3>
             <p className="text-sm text-muted-foreground leading-relaxed">
               API keys are hashed and stored securely. Keys can be rotated, revoked, and scoped to 
@@ -35,7 +35,7 @@ export default function SecurityPage() {
             </p>
           </div>
 
-          <div className="p-6 rounded-lg border-2 bg-muted">
+          <div className="p-6 rounded-lg border bg-muted">
             <h3 className="text-xl font-semibold mb-3">🛡️ Input Validation</h3>
             <p className="text-sm text-muted-foreground leading-relaxed">
               All inputs are validated and sanitized to prevent injection attacks, XSS, and other 

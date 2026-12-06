@@ -4,17 +4,17 @@ import { AlertCircle, CheckCircle2, Info, AlertTriangle, Lightbulb } from "lucid
 import { cn } from "@/lib/utils"
 
 const calloutVariants = cva(
-  "relative rounded-lg border p-4 [&>svg~*]:pl-7 [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4",
+  "not-prose relative my-6 rounded-r-[12px] border-0 border-l-2 py-4 pl-5 pr-5 [&>svg~*]:pl-7 [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-5 [&>svg]:top-[18px]",
   {
     variants: {
       variant: {
-        default: "bg-muted text-muted-foreground [&>svg]:text-muted-foreground",
-        note: "bg-blue-500/10 border-blue-500/20 text-blue-900 dark:text-blue-400 [&>svg]:text-blue-600 dark:[&>svg]:text-blue-400",
-        info: "bg-blue-500/10 border-blue-500/20 text-blue-900 dark:text-blue-400 [&>svg]:text-blue-600 dark:[&>svg]:text-blue-400",
-        warning: "bg-yellow-500/10 border-yellow-500/20 text-yellow-900 dark:text-yellow-400 [&>svg]:text-yellow-600 dark:[&>svg]:text-yellow-400",
-        error: "bg-red-500/10 border-red-500/20 text-red-900 dark:text-red-400 [&>svg]:text-red-600 dark:[&>svg]:text-red-400",
-        success: "bg-green-500/10 border-green-500/20 text-green-900 dark:text-green-400 [&>svg]:text-green-600 dark:[&>svg]:text-green-400",
-        tip: "bg-purple-500/10 border-purple-500/20 text-purple-900 dark:text-purple-400 [&>svg]:text-purple-600 dark:[&>svg]:text-purple-400",
+        default: "border-[var(--gl)] bg-[rgba(255,255,255,0.025)] text-[#b9b5c6] [&>svg]:text-[#8d899c]",
+        note: "border-[#8b5cf6] bg-[rgba(159,103,255,0.07)] text-[#c9c5d6] [&>svg]:text-[#b9a4ff]",
+        info: "border-[#8b5cf6] bg-[rgba(159,103,255,0.07)] text-[#c9c5d6] [&>svg]:text-[#b9a4ff]",
+        warning: "border-[#fcd34d] bg-[rgba(252,211,77,0.06)] text-[#c9c5d6] [&>svg]:text-[#fcd34d]",
+        error: "border-[#f87171] bg-[rgba(248,113,113,0.07)] text-[#c9c5d6] [&>svg]:text-[#fca5a5]",
+        success: "border-[#34d399] bg-[rgba(52,211,153,0.07)] text-[#c9c5d6] [&>svg]:text-[#7ee6be]",
+        tip: "border-[#8b5cf6] bg-[rgba(159,103,255,0.07)] text-[#c9c5d6] [&>svg]:text-[#b9a4ff]",
       },
     },
     defaultVariants: {
@@ -46,11 +46,11 @@ export function Callout({ className, variant = "default", title, children, ...pr
     <div className={cn(calloutVariants({ variant }), className)} {...props}>
       <Icon className="h-4 w-4" />
       {title && (
-        <div className="mb-1 font-semibold leading-none tracking-tight">
+        <div className="mb-1 text-[14.5px] font-medium leading-snug tracking-[-0.01em] text-white">
           {title}
         </div>
       )}
-      <div className="text-sm [&_p]:leading-relaxed [&_p]:mt-2">
+      <div className="text-[14px] font-light leading-[1.7] [&_p]:mt-2 [&_code]:rounded-md [&_code]:bg-[rgba(255,255,255,0.06)] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:text-[13px]">
         {children}
       </div>
     </div>

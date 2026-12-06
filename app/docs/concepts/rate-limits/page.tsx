@@ -20,19 +20,19 @@ export default function RateLimitsPage() {
         </p>
 
         <div className="grid gap-6 md:grid-cols-3 mt-8">
-          <div className="p-6 rounded-lg border-2 bg-muted">
+          <div className="p-6 rounded-lg border bg-muted">
             <h3 className="text-xl font-semibold mb-2">Free Plan</h3>
             <p className="text-3xl font-bold  dark: mb-2">100</p>
             <p className="text-sm text-muted-foreground">emails per day</p>
           </div>
 
-          <div className="p-6 rounded-lg border-2 bg-muted">
+          <div className="p-6 rounded-lg border bg-muted">
             <h3 className="text-xl font-semibold mb-2">Pro Plan</h3>
             <p className="text-3xl font-bold  dark: mb-2">10,000</p>
             <p className="text-sm text-muted-foreground">emails per day</p>
           </div>
 
-          <div className="p-6 rounded-lg border-2 bg-muted">
+          <div className="p-6 rounded-lg border bg-muted">
             <h3 className="text-xl font-semibold mb-2">Enterprise</h3>
             <p className="text-3xl font-bold  dark: mb-2">Unlimited</p>
             <p className="text-sm text-muted-foreground">custom limits</p>
