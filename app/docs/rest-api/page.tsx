@@ -1,7 +1,26 @@
 import { CodeBlock } from "@/components/code-block"
 import { Callout } from "@/components/callout"
 import Link from "next/link"
-import { ArrowRight, Mail, Users, Target, LayoutTemplate, FormInput, Key, Zap, ShieldCheck } from "lucide-react"
+import { Cells, type CellItem } from "@/components/site/open-list"
+import { ArrowRight, Mail, Users, Target, LayoutTemplate, FormInput, Zap, ShieldCheck, type LucideIcon } from "lucide-react"
+
+const endpoints: { icon: LucideIcon; title: string; text: string; href: string; routes: [string, string][] }[] = [
+  { icon: Mail, title: "Email", text: "Send emails, OTP codes, and transactional messages", href: "/docs/rest-api/email", routes: [["POST", "/email/send"], ["POST", "/otp/send"]] },
+  { icon: Users, title: "Contacts", text: "Create, update, and manage contact records", href: "/docs/rest-api/contacts", routes: [["POST", "/contacts"], ["GET", "/contacts"]] },
+  { icon: Target, title: "Audiences", text: "Organize contacts into segmented audiences", href: "/docs/rest-api/audiences", routes: [["POST", "/audiences"], ["GET", "/audiences"]] },
+  { icon: LayoutTemplate, title: "Templates", text: "Create and manage reusable email templates", href: "/docs/rest-api/templates", routes: [["POST", "/templates"], ["GET", "/templates"]] },
+  { icon: FormInput, title: "Forms", text: "Submit form data and manage form configurations", href: "/docs/rest-api/forms", routes: [["POST", "/forms/submit"], ["GET", "/forms"]] },
+]
+
+const sdks: CellItem[] = [
+  { title: "Node.js", text: <code>npm install metigan</code> },
+  { title: "Python", text: <code>pip install metigan</code> },
+  { title: "PHP", text: <code>composer require metigan/metigan-php</code> },
+  { title: "Go", text: <code>go get github.com/metigan/go</code> },
+  { title: "Java", text: <code>com.metigan:metigan-java</code> },
+  { title: "Angular", text: <code>npm install @metigan/angular</code> },
+  { title: "NestJS", text: <code>npm install @metigan/nestjs</code> },
+]
 
 export const metadata = {
   title: "REST API Reference | Metigan",
@@ -13,12 +32,7 @@ export default function RestApiPage() {
     <div className="space-y-12">
       {/* Header */}
       <div className="space-y-4 pb-6 border-b">
-        <div className="flex items-center gap-2">
-          <span className="px-2 py-1 text-xs font-medium bg-emerald-500/10 text-emerald-500 rounded-full">
-            REST API
-          </span>
-        </div>
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">REST API Reference</h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">REST API reference</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Complete REST API documentation for integrating Metigan directly via HTTP requests.
           No SDK required - use any programming language or tool.
@@ -35,13 +49,11 @@ export default function RestApiPage() {
           language="bash"
           code={`https://api.metigan.io`}
         />
-        <Callout variant="info" title="Regional Endpoints">
-          <p>
-            For improved latency, you can use regional endpoints:
-          </p>
-          <ul className="list-disc list-inside mt-2 space-y-1">
-            <li><code className="text-sm bg-muted px-1.5 py-0.5 rounded">https://us.api.metigan.io</code> - US East</li>
-            <li><code className="text-sm bg-muted px-1.5 py-0.5 rounded">https://eu.api.metigan.io</code> - Europe</li>
+        <Callout variant="note" title="Regional endpoints">
+          <p>For lower latency, use a regional endpoint:</p>
+          <ul>
+            <li><code>https://us.api.metigan.io</code>: US East</li>
+            <li><code>https://eu.api.metigan.io</code>: Europe</li>
           </ul>
         </Callout>
       </section>
@@ -50,7 +62,7 @@ export default function RestApiPage() {
       <section className="space-y-6">
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Authentication</h2>
         <p className="text-muted-foreground">
-          Authenticate requests using your API key in the <code className="text-sm bg-muted px-1.5 py-0.5 rounded">x-api-key</code> header:
+          Authenticate requests using your API key in the <code>x-api-key</code> header:
         </p>
         <CodeBlock
           language="bash"
@@ -60,45 +72,44 @@ export default function RestApiPage() {
   -H "Content-Type: application/json" \\
   -d '{"from": "sender@example.com", "recipients": ["user@example.com"], "subject": "Hello", "content": "<p>Hello World</p>"}'`}
         />
-        <Callout variant="warning" title="Keep Your API Key Secret">
+        <Callout variant="warning" title="Keep the key on the server">
           <p>
-            Never expose your API key in client-side code. Use environment variables and server-side requests.
+            Never put your API key in client-side code. Read it from an environment variable and send requests from your server.
           </p>
         </Callout>
       </section>
 
       {/* Request Format */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Request Format</h2>
-        <div className="space-y-4">
-          <div className="grid gap-4 md:grid-cols-2">
-            <div className="p-4 border rounded-lg">
-              <h3 className="font-semibold mb-2">Headers</h3>
-              <ul className="text-sm text-muted-foreground space-y-1">
-                <li><code className="bg-muted px-1 rounded">x-api-key</code> - Your API key (required)</li>
-                <li><code className="bg-muted px-1 rounded">Content-Type</code> - application/json</li>
-                <li><code className="bg-muted px-1 rounded">Accept</code> - application/json</li>
-              </ul>
-            </div>
-            <div className="p-4 border rounded-lg">
-              <h3 className="font-semibold mb-2">Body Format</h3>
-              <p className="text-sm text-muted-foreground">
-                All request bodies should be JSON encoded. Use <code className="bg-muted px-1 rounded">camelCase</code> for 
-                field names.
-              </p>
-            </div>
-          </div>
-        </div>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Request format</h2>
+        <Cells
+          items={[
+            {
+              title: "Headers",
+              children: (
+                <ul className="space-y-1">
+                  <li><code>x-api-key</code> - Your API key (required)</li>
+                  <li><code>Content-Type</code> - application/json</li>
+                  <li><code>Accept</code> - application/json</li>
+                </ul>
+              ),
+            },
+            {
+              title: "Body format",
+              text: <>All request bodies should be JSON encoded. Use <code>camelCase</code> for field names.</>,
+            },
+          ]}
+        />
       </section>
 
       {/* Response Format */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Response Format</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Response format</h2>
         <p className="text-muted-foreground">
           All responses are JSON and include the following structure:
         </p>
         
-        <h3 className="text-xl font-semibold mt-6">Success Response</h3>
+        <h3 className="text-xl font-semibold mt-6">Success response</h3>
         <CodeBlock
           language="json"
           fileName="200 OK"
@@ -112,7 +123,7 @@ export default function RestApiPage() {
 }`}
         />
 
-        <h3 className="text-xl font-semibold mt-6">Error Response</h3>
+        <h3 className="text-xl font-semibold mt-6">Error response</h3>
         <CodeBlock
           language="json"
           fileName="400 Bad Request"
@@ -127,7 +138,7 @@ export default function RestApiPage() {
 
       {/* HTTP Status Codes */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">HTTP Status Codes</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">HTTP status codes</h2>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
@@ -139,47 +150,47 @@ export default function RestApiPage() {
             </thead>
             <tbody>
               <tr className="border-b">
-                <td className="py-3 px-4"><code className="text-emerald-500">200</code></td>
+                <td className="py-3 px-4"><code className="text-emerald-400">200</code></td>
                 <td className="py-3 px-4">OK</td>
                 <td className="py-3 px-4 text-muted-foreground">Request successful</td>
               </tr>
               <tr className="border-b">
-                <td className="py-3 px-4"><code className="text-emerald-500">201</code></td>
+                <td className="py-3 px-4"><code className="text-emerald-400">201</code></td>
                 <td className="py-3 px-4">Created</td>
                 <td className="py-3 px-4 text-muted-foreground">Resource created successfully</td>
               </tr>
               <tr className="border-b">
-                <td className="py-3 px-4"><code className="text-yellow-500">400</code></td>
+                <td className="py-3 px-4"><code className="text-amber-400">400</code></td>
                 <td className="py-3 px-4">Bad Request</td>
                 <td className="py-3 px-4 text-muted-foreground">Invalid request body or parameters</td>
               </tr>
               <tr className="border-b">
-                <td className="py-3 px-4"><code className="text-yellow-500">401</code></td>
+                <td className="py-3 px-4"><code className="text-amber-400">401</code></td>
                 <td className="py-3 px-4">Unauthorized</td>
                 <td className="py-3 px-4 text-muted-foreground">Missing or invalid API key</td>
               </tr>
               <tr className="border-b">
-                <td className="py-3 px-4"><code className="text-yellow-500">403</code></td>
+                <td className="py-3 px-4"><code className="text-amber-400">403</code></td>
                 <td className="py-3 px-4">Forbidden</td>
                 <td className="py-3 px-4 text-muted-foreground">Insufficient permissions</td>
               </tr>
               <tr className="border-b">
-                <td className="py-3 px-4"><code className="text-yellow-500">404</code></td>
+                <td className="py-3 px-4"><code className="text-amber-400">404</code></td>
                 <td className="py-3 px-4">Not Found</td>
                 <td className="py-3 px-4 text-muted-foreground">Resource not found</td>
               </tr>
               <tr className="border-b">
-                <td className="py-3 px-4"><code className="text-yellow-500">422</code></td>
+                <td className="py-3 px-4"><code className="text-amber-400">422</code></td>
                 <td className="py-3 px-4">Unprocessable Entity</td>
                 <td className="py-3 px-4 text-muted-foreground">Validation error</td>
               </tr>
               <tr className="border-b">
-                <td className="py-3 px-4"><code className="text-orange-500">429</code></td>
+                <td className="py-3 px-4"><code className="text-amber-400">429</code></td>
                 <td className="py-3 px-4">Too Many Requests</td>
                 <td className="py-3 px-4 text-muted-foreground">Rate limit exceeded</td>
               </tr>
               <tr className="border-b">
-                <td className="py-3 px-4"><code className="text-red-500">500</code></td>
+                <td className="py-3 px-4"><code className="text-red-400">500</code></td>
                 <td className="py-3 px-4">Internal Error</td>
                 <td className="py-3 px-4 text-muted-foreground">Server error - please retry</td>
               </tr>
@@ -190,7 +201,7 @@ export default function RestApiPage() {
 
       {/* Rate Limits */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Rate Limits</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Rate limits</h2>
         <p className="text-muted-foreground">
           Rate limits are applied per API key:
         </p>
@@ -227,151 +238,53 @@ export default function RestApiPage() {
             </tbody>
           </table>
         </div>
-        <Callout variant="info" title="Rate Limit Headers">
-          <p>
-            Check these headers in responses:
-          </p>
-          <ul className="list-disc list-inside mt-2 space-y-1 text-sm">
-            <li><code className="bg-muted px-1 rounded">X-RateLimit-Limit</code> - Max requests allowed</li>
-            <li><code className="bg-muted px-1 rounded">X-RateLimit-Remaining</code> - Requests remaining</li>
-            <li><code className="bg-muted px-1 rounded">X-RateLimit-Reset</code> - Unix timestamp when limit resets</li>
+        <Callout variant="note" title="Rate limit headers">
+          <ul>
+            <li><code>X-RateLimit-Limit</code>: requests allowed</li>
+            <li><code>X-RateLimit-Remaining</code>: requests left</li>
+            <li><code>X-RateLimit-Reset</code>: Unix timestamp when the limit resets</li>
           </ul>
         </Callout>
       </section>
 
       {/* API Endpoints */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">API Endpoints</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">API endpoints</h2>
         <p className="text-muted-foreground mb-6">
           Explore the complete API reference for each module:
         </p>
         
-        <div className="grid gap-4 md:grid-cols-2">
-          <Link 
-            href="/docs/rest-api/email"
-            className="group p-6 border rounded-lg hover:border-primary/50 hover:bg-muted/30 transition-all"
-          >
-            <div className="flex items-start gap-4">
-              <div className="p-2 bg-primary/10 rounded-lg">
-                <Mail className="w-6 h-6 text-primary" />
-              </div>
-              <div className="flex-1">
-                <div className="flex items-center gap-2">
-                  <h3 className="font-semibold group-hover:text-primary transition-colors">Email</h3>
-                  <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
-                </div>
-                <p className="text-sm text-muted-foreground mt-1">
-                  Send emails, OTP codes, and transactional messages
-                </p>
-                <div className="flex flex-wrap gap-1 mt-3">
-                  <span className="text-xs px-2 py-0.5 bg-emerald-500/10 text-emerald-500 rounded">POST /email/send</span>
-                  <span className="text-xs px-2 py-0.5 bg-blue-500/10 text-blue-500 rounded">POST /otp/send</span>
-                </div>
-              </div>
-            </div>
-          </Link>
-
-          <Link 
-            href="/docs/rest-api/contacts"
-            className="group p-6 border rounded-lg hover:border-primary/50 hover:bg-muted/30 transition-all"
-          >
-            <div className="flex items-start gap-4">
-              <div className="p-2 bg-primary/10 rounded-lg">
-                <Users className="w-6 h-6 text-primary" />
-              </div>
-              <div className="flex-1">
-                <div className="flex items-center gap-2">
-                  <h3 className="font-semibold group-hover:text-primary transition-colors">Contacts</h3>
-                  <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
-                </div>
-                <p className="text-sm text-muted-foreground mt-1">
-                  Create, update, and manage contact records
-                </p>
-                <div className="flex flex-wrap gap-1 mt-3">
-                  <span className="text-xs px-2 py-0.5 bg-emerald-500/10 text-emerald-500 rounded">POST /contacts</span>
-                  <span className="text-xs px-2 py-0.5 bg-blue-500/10 text-blue-500 rounded">GET /contacts</span>
-                </div>
-              </div>
-            </div>
-          </Link>
-
-          <Link 
-            href="/docs/rest-api/audiences"
-            className="group p-6 border rounded-lg hover:border-primary/50 hover:bg-muted/30 transition-all"
-          >
-            <div className="flex items-start gap-4">
-              <div className="p-2 bg-primary/10 rounded-lg">
-                <Target className="w-6 h-6 text-primary" />
-              </div>
-              <div className="flex-1">
-                <div className="flex items-center gap-2">
-                  <h3 className="font-semibold group-hover:text-primary transition-colors">Audiences</h3>
-                  <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
-                </div>
-                <p className="text-sm text-muted-foreground mt-1">
-                  Organize contacts into segmented audiences
-                </p>
-                <div className="flex flex-wrap gap-1 mt-3">
-                  <span className="text-xs px-2 py-0.5 bg-emerald-500/10 text-emerald-500 rounded">POST /audiences</span>
-                  <span className="text-xs px-2 py-0.5 bg-blue-500/10 text-blue-500 rounded">GET /audiences</span>
-                </div>
-              </div>
-            </div>
-          </Link>
-
-          <Link 
-            href="/docs/rest-api/templates"
-            className="group p-6 border rounded-lg hover:border-primary/50 hover:bg-muted/30 transition-all"
-          >
-            <div className="flex items-start gap-4">
-              <div className="p-2 bg-primary/10 rounded-lg">
-                <LayoutTemplate className="w-6 h-6 text-primary" />
-              </div>
-              <div className="flex-1">
-                <div className="flex items-center gap-2">
-                  <h3 className="font-semibold group-hover:text-primary transition-colors">Templates</h3>
-                  <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
-                </div>
-                <p className="text-sm text-muted-foreground mt-1">
-                  Create and manage reusable email templates
-                </p>
-                <div className="flex flex-wrap gap-1 mt-3">
-                  <span className="text-xs px-2 py-0.5 bg-emerald-500/10 text-emerald-500 rounded">POST /templates</span>
-                  <span className="text-xs px-2 py-0.5 bg-blue-500/10 text-blue-500 rounded">GET /templates</span>
-                </div>
-              </div>
-            </div>
-          </Link>
-
-          <Link 
-            href="/docs/rest-api/forms"
-            className="group p-6 border rounded-lg hover:border-primary/50 hover:bg-muted/30 transition-all"
-          >
-            <div className="flex items-start gap-4">
-              <div className="p-2 bg-primary/10 rounded-lg">
-                <FormInput className="w-6 h-6 text-primary" />
-              </div>
-              <div className="flex-1">
-                <div className="flex items-center gap-2">
-                  <h3 className="font-semibold group-hover:text-primary transition-colors">Forms</h3>
-                  <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
-                </div>
-                <p className="text-sm text-muted-foreground mt-1">
-                  Submit form data and manage form configurations
-                </p>
-                <div className="flex flex-wrap gap-1 mt-3">
-                  <span className="text-xs px-2 py-0.5 bg-emerald-500/10 text-emerald-500 rounded">POST /forms/submit</span>
-                  <span className="text-xs px-2 py-0.5 bg-blue-500/10 text-blue-500 rounded">GET /forms</span>
-                </div>
-              </div>
-            </div>
-          </Link>
+        <div className="not-prose grid gap-px bg-[var(--gl)] md:grid-cols-2">
+          {endpoints.map(({ icon: Icon, title, text, href, routes }) => (
+            <Link
+              key={href}
+              href={href}
+              className="flex flex-col gap-3 bg-background py-7 md:px-7 md:[&:nth-child(odd)]:pl-0 md:[&:last-child:nth-child(odd)]:col-span-2"
+            >
+              <span className="flex items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--k-a159103255014)] text-[var(--k-d2c0ff)]">
+                  <Icon className="h-[18px] w-[18px]" strokeWidth={1.8} />
+                </span>
+                <b className="text-[17px] font-medium tracking-[-0.015em] text-[var(--k-ffffff)]">{title}</b>
+                <ArrowRight className="ml-auto h-4 w-4 text-[var(--k-b9a4ff)]" />
+              </span>
+              <p className="!m-0 text-[14px] font-light !leading-[1.65] text-[var(--k-958fa6)]">{text}</p>
+              <span className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[12px]">
+                {routes.map(([method, path]) => (
+                  <span key={method + path}>
+                    <span className={method === "POST" ? "text-emerald-400" : "text-blue-400"}>{method}</span>{" "}
+                    <span className="text-[var(--k-a6a1b5)]">{path}</span>
+                  </span>
+                ))}
+              </span>
+            </Link>
+          ))}
         </div>
       </section>
 
       {/* Quick Examples */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Quick Examples</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Quick examples</h2>
         
         <h3 className="text-xl font-semibold flex items-center gap-2">
           <Mail className="w-5 h-5 text-primary" />
@@ -391,16 +304,15 @@ export default function RestApiPage() {
   }'`}
         />
 
-        <Callout variant="info" title="Transactional or marketing">
+        <Callout variant="note" title="Transactional or marketing">
           <p>
-            Set <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">&quot;type&quot;: &quot;transactional&quot;</code> for
-            receipts, resets and notifications, or <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">&quot;marketing&quot;</code> for
-            newsletters and campaigns. Without it, one recipient is transactional and several are marketing.
+            Set <code>&quot;type&quot;: &quot;transactional&quot;</code> for receipts, resets and notifications, or
+            {" "}<code>&quot;marketing&quot;</code> for newsletters and campaigns. Without it, one recipient is transactional and several are marketing.
           </p>
-          <p className="mt-2">
+          <p>
             Transactional mail is delivered first and without an unsubscribe link, so it accepts at most 5 recipients per request
-            (more returns <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">400</code>). Each account&apos;s first 500
-            transactional emails a day skip the sending-IP warm-up; beyond that they are paced like marketing.
+            (more returns <code>400</code>). Each account&apos;s first 500 transactional emails a day skip the sending-IP warm-up;
+            after that they are paced like marketing.
           </p>
         </Callout>
 
@@ -468,47 +380,26 @@ export default function RestApiPage() {
         <p className="text-muted-foreground">
           While you can use the REST API directly, we recommend using our official SDKs for the best developer experience:
         </p>
-        <div className="grid gap-3 md:grid-cols-3">
-          {[
-            { name: 'Node.js', pkg: 'npm install metigan' },
-            { name: 'Python', pkg: 'pip install metigan' },
-            { name: 'PHP', pkg: 'composer require metigan/metigan-php' },
-            { name: 'Go', pkg: 'go get github.com/metigan/go' },
-            { name: 'Java', pkg: 'com.metigan:metigan-java' },
-            { name: 'Angular', pkg: 'npm install @metigan/angular' },
-            { name: 'NestJS', pkg: 'npm install @metigan/nestjs' },
-          ].map((sdk) => (
-            <div key={sdk.name} className="p-4 border rounded-lg">
-              <h4 className="font-semibold mb-1">{sdk.name}</h4>
-              <code className="text-xs text-muted-foreground">{sdk.pkg}</code>
-            </div>
-          ))}
-        </div>
+        <Cells items={sdks} cols={3} />
       </section>
 
       {/* Support */}
       <section className="space-y-6 pb-8">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Need Help?</h2>
-        <div className="grid gap-4 md:grid-cols-2">
-          <div className="p-6 border rounded-lg">
-            <h3 className="font-semibold mb-2">📚 Documentation</h3>
-            <p className="text-sm text-muted-foreground">
-              Explore our comprehensive guides and examples.
-            </p>
-            <Link href="/docs" className="text-sm text-primary hover:underline mt-2 inline-block">
-              Browse Docs →
-            </Link>
-          </div>
-          <div className="p-6 border rounded-lg">
-            <h3 className="font-semibold mb-2">💬 Support</h3>
-            <p className="text-sm text-muted-foreground">
-              Contact our support team for assistance.
-            </p>
-            <a href="mailto:support@metigan.io" className="text-sm text-primary hover:underline mt-2 inline-block">
-              support@metigan.io →
-            </a>
-          </div>
-        </div>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Need help?</h2>
+        <Cells
+          items={[
+            { title: "Documentation", text: "Read the guides and examples.", href: "/docs" },
+            {
+              title: "Support",
+              text: "Contact our support team for assistance.",
+              children: (
+                <a href="mailto:support@metigan.io" className="text-[var(--k-d2c0ff)] hover:underline">
+                  support@metigan.io →
+                </a>
+              ),
+            },
+          ]}
+        />
       </section>
     </div>
   )

@@ -1,14 +1,20 @@
 ﻿import type React from "react"
 import type { Metadata, Viewport } from "next"
-import { Inter, JetBrains_Mono } from "next/font/google"
+import { Inter, Inter_Tight, JetBrains_Mono } from "next/font/google"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
-import { SonnerProvider } from "@/components/sonner-provider"
+import { SiteCursor } from "@/components/site/site-cursor"
 import { cn } from "@/lib/utils"
 
 const inter = Inter({ 
   subsets: ["latin"],
   variable: "--font-sans",
+})
+
+const interTight = Inter_Tight({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  variable: "--font-heading",
 })
 
 const jetbrainsMono = JetBrains_Mono({
@@ -21,7 +27,7 @@ export const metadata: Metadata = {
     default: "Metigan - Email for Developers",
     template: "%s | Metigan"
   },
-  description: "The best way to reach humans instead of spam folders. Build powerful email solutions with Metigan. High deliverability email API for developers.",
+  description: "The best way to reach humans instead of spam folders. Email API, SMTP relay and SDKs for developers.",
   keywords: [
     "email API",
     "email for developers",
@@ -54,7 +60,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "/",
     title: "Metigan - Email for Developers",
-    description: "The best way to reach humans instead of spam folders. Build powerful email solutions with Metigan.",
+    description: "The best way to reach humans instead of spam folders. Email API, SMTP relay and SDKs for developers.",
     siteName: "Metigan",
     images: [
       {
@@ -68,7 +74,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Metigan - Email for Developers",
-    description: "The best way to reach humans instead of spam folders. Build powerful email solutions with Metigan.",
+    description: "The best way to reach humans instead of spam folders. Email API, SMTP relay and SDKs for developers.",
     images: ["/og-image.png"],
     creator: "@metigan",
   },
@@ -97,7 +103,11 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#000000",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#060509" },
+    { media: "(prefers-color-scheme: light)", color: "#f8f7fb" },
+  ],
+  colorScheme: "dark light",
 }
 
 export default function RootLayout({
@@ -106,11 +116,11 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={cn(inter.variable, jetbrainsMono.variable)}>
+    <html lang="en" suppressHydrationWarning className={cn(inter.variable, interTight.variable, jetbrainsMono.variable)}>
       <body className={cn("min-h-screen bg-background font-sans antialiased", inter.className)}>
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} forcedTheme="dark">
+        <ThemeProvider>
+          <SiteCursor />
           {children}
-          <SonnerProvider />
         </ThemeProvider>
       </body>
     </html>

@@ -1,14 +1,15 @@
-﻿import { CodeBlock } from "@/components/code-block"
+﻿import { StepNumber } from "@/components/site/step-number"
+import { CodeBlock } from "@/components/code-block"
 import { Callout } from "@/components/callout"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { ArrowRight } from "lucide-react"
+import { Cells } from "@/components/site/open-list"
 import Link from "next/link"
 
 export default function QuickStartPage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4 pb-6 border-b">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Quick Start</h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Quick start</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Get up and running with Metigan in 5 minutes. Send your first email in just a few simple steps. 
           Perfect for developers who want to get started quickly.
@@ -17,19 +18,17 @@ export default function QuickStartPage() {
 
       {/* Step 1 */}
       <section className="space-y-6">
-        <div className="flex items-center gap-4">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold text-lg">
-            1
-          </div>
-          <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Get Your API Key</h2>
+        <div className="flex items-center gap-4 pb-6 pt-12">
+          <StepNumber n={1} className="translate-y-[3px]" />
+          <h2 className="!m-0 text-3xl font-bold tracking-tight scroll-mt-20">Get your API key</h2>
         </div>
-        <div className="ml-14 space-y-4">
+        <div className="space-y-4">
           <p className="text-muted-foreground leading-relaxed">
-            First, you'll need an API key. You can create one in your <Link href="https://app.metigan.io/api-keys" target="_blank" className="text-primary hover:underline font-medium">Metigan Dashboard</Link> under Settings â†’ API Keys.
+            First, you'll need an API key. You can create one in your <Link href="https://app.metigan.io/api-keys" target="_blank" className="text-primary hover:underline font-medium">Metigan Dashboard</Link> under Settings → API Keys.
           </p>
-          <Callout variant="warning" title="Security Best Practice">
+          <Callout variant="warning">
             <p>
-              Never commit your API key to version control. Always use environment variables to store your API keys securely.
+              Never commit your API key to version control. Load it from an environment variable.
             </p>
           </Callout>
         </div>
@@ -37,13 +36,11 @@ export default function QuickStartPage() {
 
       {/* Step 2 */}
       <section className="space-y-6">
-        <div className="flex items-center gap-4">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold text-lg">
-            2
-          </div>
-          <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Install the SDK</h2>
+        <div className="flex items-center gap-4 pb-6 pt-12">
+          <StepNumber n={2} className="translate-y-[3px]" />
+          <h2 className="!m-0 text-3xl font-bold tracking-tight scroll-mt-20">Install the SDK</h2>
         </div>
-        <div className="ml-14 space-y-4">
+        <div className="space-y-4">
           <p className="text-muted-foreground leading-relaxed">
             Install the Metigan SDK using your preferred package manager:
           </p>
@@ -64,13 +61,11 @@ pnpm add metigan`}
 
       {/* Step 3 */}
       <section className="space-y-6">
-        <div className="flex items-center gap-4">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold text-lg">
-            3
-          </div>
-          <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Initialize the Client</h2>
+        <div className="flex items-center gap-4 pb-6 pt-12">
+          <StepNumber n={3} className="translate-y-[3px]" />
+          <h2 className="!m-0 text-3xl font-bold tracking-tight scroll-mt-20">Initialize the client</h2>
         </div>
-        <div className="ml-14 space-y-4">
+        <div className="space-y-4">
           <p className="text-muted-foreground leading-relaxed">
             Create a new Metigan client instance with your API key:
           </p>
@@ -89,25 +84,23 @@ const metigan = new Metigan({
 
       {/* Step 4 */}
       <section className="space-y-6">
-        <div className="flex items-center gap-4">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold text-lg">
-            4
-          </div>
-          <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Send Your First Email</h2>
+        <div className="flex items-center gap-4 pb-6 pt-12">
+          <StepNumber n={4} className="translate-y-[3px]" />
+          <h2 className="!m-0 text-3xl font-bold tracking-tight scroll-mt-20">Send your first email</h2>
         </div>
         
-        <div className="ml-14 space-y-6">
+        <div className="space-y-6">
           <p className="text-muted-foreground leading-relaxed">
             Now you're ready to send your first email! Choose between a simple email or using a template:
           </p>
           
           <Tabs defaultValue="simple" className="w-full">
-            <TabsList className="grid w-full grid-cols-2 mb-6">
-              <TabsTrigger value="simple" className="text-sm">Simple Email</TabsTrigger>
-              <TabsTrigger value="template" className="text-sm">Using Template</TabsTrigger>
+            <TabsList>
+              <TabsTrigger value="simple">Simple Email</TabsTrigger>
+              <TabsTrigger value="template">Using Template</TabsTrigger>
             </TabsList>
 
-            <TabsContent value="simple" className="space-y-4 mt-0">
+            <TabsContent value="simple" className="space-y-4">
               <CodeBlock
                 language="typescript"
                 fileName="send-email.ts"
@@ -121,9 +114,9 @@ const metigan = new Metigan({
     });
 
     if ('success' in result && result.success) {
-      console.log('âœ… Email sent successfully!', result);
+      console.log('Email sent successfully!', result);
     } else {
-      console.error('âŒ Failed to send email:', result);
+      console.error('Failed to send email:', result);
     }
   } catch (error) {
     console.error('Error:', error);
@@ -134,7 +127,7 @@ sendWelcomeEmail();`}
               />
             </TabsContent>
 
-            <TabsContent value="template" className="space-y-4 mt-0">
+            <TabsContent value="template" className="space-y-4">
               <p className="text-sm text-muted-foreground leading-relaxed">
                 You can also send emails using pre-created templates. First create a template in your dashboard, then use its ID:
               </p>
@@ -152,9 +145,9 @@ sendWelcomeEmail();`}
     });
 
     if ('success' in result && result.success) {
-      console.log('âœ… Email sent successfully using template!', result);
+      console.log('Email sent successfully using template!', result);
     } else {
-      console.error('âŒ Failed to send email:', result);
+      console.error('Failed to send email:', result);
     }
   } catch (error) {
     console.error('Error:', error);
@@ -163,10 +156,10 @@ sendWelcomeEmail();`}
 
 sendEmailWithTemplate();`}
               />
-              <Callout variant="tip" title="Template Variables">
+              <Callout variant="note">
                 <p>
-                  Templates can contain variables like <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">{"{{name}}"}</code> or <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">{"{{email}}"}</code>. 
-                  These will be automatically replaced when sending. See the <Link href="/docs/api/email" className="text-primary hover:underline font-medium">Email API documentation</Link> for more details on templates.
+                  Templates can contain variables such as <code>{"{{name}}"}</code> or <code>{"{{email}}"}</code>, which are replaced when the email is sent.
+                  See the <Link href="/docs/api/email">Email API documentation</Link>.
                 </p>
               </Callout>
             </TabsContent>
@@ -177,7 +170,7 @@ sendEmailWithTemplate();`}
       {/* Complete Example */}
       <section className="space-y-6">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight mb-4 scroll-mt-20">Complete Example</h2>
+          <h2 className="text-3xl font-bold tracking-tight mb-4 scroll-mt-20">Complete example</h2>
           <p className="text-muted-foreground leading-relaxed">
             Here's a complete, production-ready example that includes error handling, type guards, and best practices:
           </p>
@@ -221,14 +214,14 @@ async function sendEmail() {
     });
 
     if (isEmailSuccess(result)) {
-      console.log('âœ… Email sent successfully!');
+      console.log('Email sent successfully!');
       console.log('Tracking ID:', result.successfulEmails[0]?.trackingId);
       console.log('Emails remaining:', result.emailsRemaining);
     } else {
-      console.error('âŒ Failed to send email:', result.message || result.error);
+      console.error('Failed to send email:', result.message || result.error);
     }
   } catch (error) {
-    console.error('âŒ Error sending email:', error);
+    console.error('Error sending email:', error);
   }
 }
 
@@ -238,42 +231,27 @@ sendEmail();`}
       </section>
 
       {/* Next Steps */}
-      <section className="rounded-xl border-2 bg-muted p-8 space-y-6">
+      <section className="space-y-6">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight mb-2">What's Next?</h2>
+          <h2 className="text-3xl font-bold tracking-tight mb-2">What's next?</h2>
           <p className="text-muted-foreground leading-relaxed">
             Continue learning with these recommended resources
           </p>
         </div>
-        <div className="grid gap-6 md:grid-cols-2">
-          <Link href="/docs/api/email" className="group">
-            <div className="rounded-lg border-2 p-6 hover:border-primary hover:bg-muted transition-all duration-300 h-full">
-              <div className="flex items-center justify-between mb-3">
-                <h3 className="font-semibold text-lg group-hover: dark:group-hover: transition-colors">
-                  Email API Reference
-                </h3>
-                <ArrowRight className="h-5 w-5 text-muted-foreground group-hover: dark:group-hover: group-hover:translate-x-1 transition-all" />
-              </div>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                Learn about all available email methods, parameters, and response types. Complete reference documentation.
-              </p>
-            </div>
-          </Link>
-
-          <Link href="/docs/guides/sending-emails" className="group">
-            <div className="rounded-lg border-2 p-6 hover:border-primary hover:bg-muted transition-all duration-300 h-full">
-              <div className="flex items-center justify-between mb-3">
-                <h3 className="font-semibold text-lg group-hover: dark:group-hover: transition-colors">
-                  Sending Emails Guide
-                </h3>
-                <ArrowRight className="h-5 w-5 text-muted-foreground group-hover: dark:group-hover: group-hover:translate-x-1 transition-all" />
-              </div>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                Best practices, advanced techniques, and real-world examples for sending emails effectively.
-              </p>
-            </div>
-          </Link>
-        </div>
+        <Cells
+          items={[
+            {
+              title: "Email API reference",
+              href: "/docs/api/email",
+              text: "Learn about all available email methods, parameters, and response types. Complete reference documentation.",
+            },
+            {
+              title: "Sending emails guide",
+              href: "/docs/guides/sending-emails",
+              text: "Best practices, advanced techniques, and real-world examples for sending emails effectively.",
+            },
+          ]}
+        />
       </section>
     </div>
   )

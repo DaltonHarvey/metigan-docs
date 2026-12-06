@@ -13,7 +13,7 @@ export default function WebhooksApiPage() {
       </div>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Create Webhook</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Create webhook</h2>
         <CodeBlock
           language="typescript"
           fileName="create-webhook.ts"
@@ -42,11 +42,11 @@ console.log('Signature Key:', webhook.signatureKey);`}
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Webhook Events</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Webhook events</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           Available webhook events you can subscribe to:
         </p>
-        <div className="overflow-hidden rounded-lg border-2">
+        <div className="overflow-hidden rounded-lg border">
           <table className="w-full">
             <thead>
               <tr className="border-b bg-muted">
@@ -55,55 +55,55 @@ console.log('Signature Key:', webhook.signatureKey);`}
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b hover:bg-muted/30 transition-colors">
+              <tr className="border-b transition-colors">
                 <td className="px-6 py-4 font-mono text-sm">email.sent</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">Email was accepted by the mail server</td>
               </tr>
-              <tr className="border-b hover:bg-muted/30 transition-colors">
+              <tr className="border-b transition-colors">
                 <td className="px-6 py-4 font-mono text-sm">email.delivered</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">Email was delivered to recipient inbox</td>
               </tr>
-              <tr className="border-b hover:bg-muted/30 transition-colors">
+              <tr className="border-b transition-colors">
                 <td className="px-6 py-4 font-mono text-sm">email.opened</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">Recipient opened the email</td>
               </tr>
-              <tr className="border-b hover:bg-muted/30 transition-colors">
+              <tr className="border-b transition-colors">
                 <td className="px-6 py-4 font-mono text-sm">email.clicked</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">Recipient clicked a link in the email</td>
               </tr>
-              <tr className="border-b hover:bg-muted/30 transition-colors">
+              <tr className="border-b transition-colors">
                 <td className="px-6 py-4 font-mono text-sm">email.bounced</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">Email bounced (hard or soft bounce)</td>
               </tr>
-              <tr className="border-b hover:bg-muted/30 transition-colors">
+              <tr className="border-b transition-colors">
                 <td className="px-6 py-4 font-mono text-sm">email.complained</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">Recipient marked email as spam</td>
               </tr>
-              <tr className="border-b hover:bg-muted/30 transition-colors">
+              <tr className="border-b transition-colors">
                 <td className="px-6 py-4 font-mono text-sm">email.delivery_delayed</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">Email delivery was delayed</td>
               </tr>
-              <tr className="border-b hover:bg-muted/30 transition-colors">
+              <tr className="border-b transition-colors">
                 <td className="px-6 py-4 font-mono text-sm">contact.created</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">A new contact was added to an audience</td>
               </tr>
-              <tr className="border-b hover:bg-muted/30 transition-colors">
+              <tr className="border-b transition-colors">
                 <td className="px-6 py-4 font-mono text-sm">contact.updated</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">A contact was updated</td>
               </tr>
-              <tr className="border-b hover:bg-muted/30 transition-colors">
+              <tr className="border-b transition-colors">
                 <td className="px-6 py-4 font-mono text-sm">contact.deleted</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">A contact was deleted</td>
               </tr>
-              <tr className="border-b hover:bg-muted/30 transition-colors">
+              <tr className="border-b transition-colors">
                 <td className="px-6 py-4 font-mono text-sm">audience.created</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">A new audience was created</td>
               </tr>
-              <tr className="border-b hover:bg-muted/30 transition-colors">
+              <tr className="border-b transition-colors">
                 <td className="px-6 py-4 font-mono text-sm">audience.updated</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">An audience was updated</td>
               </tr>
-              <tr className="hover:bg-muted/30 transition-colors">
+              <tr>
                 <td className="px-6 py-4 font-mono text-sm">audience.deleted</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">An audience was deleted</td>
               </tr>
@@ -113,11 +113,11 @@ console.log('Signature Key:', webhook.signatureKey);`}
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Webhook Headers</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Webhook headers</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           Every webhook request includes these headers:
         </p>
-        <div className="overflow-hidden rounded-lg border-2">
+        <div className="overflow-hidden rounded-lg border">
           <table className="w-full">
             <thead>
               <tr className="border-b bg-muted">
@@ -126,17 +126,17 @@ console.log('Signature Key:', webhook.signatureKey);`}
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b hover:bg-muted/30 transition-colors">
+              <tr className="border-b transition-colors">
                 <td className="px-6 py-4 font-mono text-sm">X-Webhook-Signature</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">
-                  HMAC-SHA256 signature in format: <code className="bg-muted px-1 rounded">t=timestamp,v1=signature</code>
+                  HMAC-SHA256 signature in format: <code>t=timestamp,v1=signature</code>
                 </td>
               </tr>
-              <tr className="border-b hover:bg-muted/30 transition-colors">
+              <tr className="border-b transition-colors">
                 <td className="px-6 py-4 font-mono text-sm">X-Webhook-Id</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">Your webhook ID for reference</td>
               </tr>
-              <tr className="hover:bg-muted/30 transition-colors">
+              <tr>
                 <td className="px-6 py-4 font-mono text-sm">X-Webhook-Timestamp</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">Unix timestamp when the webhook was sent</td>
               </tr>
@@ -146,12 +146,12 @@ console.log('Signature Key:', webhook.signatureKey);`}
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Webhook Payloads</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Webhook payloads</h2>
         <p className="text-muted-foreground leading-relaxed mb-4">
           Example webhook payload structures for different event types:
         </p>
         
-        <h3 className="text-xl font-semibold mt-6">Email Events</h3>
+        <h3 className="text-xl font-semibold mt-6">Email events</h3>
         <CodeBlock
           language="json"
           fileName="email-delivered.json"
@@ -173,7 +173,7 @@ console.log('Signature Key:', webhook.signatureKey);`}
 }`}
         />
 
-        <h3 className="text-xl font-semibold mt-6">Email Opened</h3>
+        <h3 className="text-xl font-semibold mt-6">Email opened</h3>
         <CodeBlock
           language="json"
           fileName="email-opened.json"
@@ -204,7 +204,7 @@ console.log('Signature Key:', webhook.signatureKey);`}
 }`}
         />
 
-        <h3 className="text-xl font-semibold mt-6">Contact Events</h3>
+        <h3 className="text-xl font-semibold mt-6">Contact events</h3>
         <CodeBlock
           language="json"
           fileName="contact-created.json"
@@ -225,7 +225,7 @@ console.log('Signature Key:', webhook.signatureKey);`}
 }`}
         />
 
-        <h3 className="text-xl font-semibold mt-6">Audience Events</h3>
+        <h3 className="text-xl font-semibold mt-6">Audience events</h3>
         <CodeBlock
           language="json"
           fileName="audience-created.json"
@@ -244,11 +244,10 @@ console.log('Signature Key:', webhook.signatureKey);`}
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Verify Webhook Signature</h2>
-        <Callout variant="warning" title="Important: Use Raw Body">
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Verify webhook signature</h2>
+        <Callout variant="warning" title="Verify against the raw body">
           <p>
-            You must use the raw request body (as a string) to verify the signature. 
-            Using a parsed JSON object will cause verification to fail.
+            Pass the raw request body, as a string, to the signature check. A parsed JSON object will fail verification.
           </p>
         </Callout>
 
@@ -455,25 +454,25 @@ http_response_code(200);`}
         />
       </section>
 
-      <Callout variant="warning" title="Security Best Practices">
-        <ul className="list-disc list-inside space-y-2 mt-2">
-          <li>Always verify webhook signatures before processing events</li>
-          <li>Use HTTPS endpoints only for receiving webhooks</li>
-          <li>Implement timestamp tolerance to prevent replay attacks</li>
-          <li>Store your signature key securely (environment variables)</li>
-          <li>Respond quickly (within 30 seconds) to avoid timeouts</li>
-          <li>Return 2xx status codes for successful processing</li>
+      <Callout variant="warning" title="Webhook checklist">
+        <ul>
+          <li>Verify the signature before processing any event.</li>
+          <li>Receive webhooks on HTTPS endpoints only.</li>
+          <li>Reject old timestamps to block replay attacks.</li>
+          <li>Keep the signature key in an environment variable.</li>
+          <li>Respond within 30 seconds to avoid timeouts.</li>
+          <li>Return a 2xx status once the event is processed.</li>
         </ul>
       </Callout>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Retry Policy</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Retry policy</h2>
         <p className="text-muted-foreground leading-relaxed">
           If your endpoint returns a non-2xx status code or times out, Metigan will automatically 
           retry the webhook delivery. After 10 consecutive failures, the webhook will be 
           automatically disabled to prevent further issues.
         </p>
-        <div className="overflow-hidden rounded-lg border-2">
+        <div className="overflow-hidden rounded-lg border">
           <table className="w-full">
             <thead>
               <tr className="border-b bg-muted">
@@ -482,11 +481,11 @@ http_response_code(200);`}
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b hover:bg-muted/30 transition-colors">
+              <tr className="border-b transition-colors">
                 <td className="px-6 py-4 font-mono text-sm">1-9</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">Retried on failure</td>
               </tr>
-              <tr className="hover:bg-muted/30 transition-colors">
+              <tr>
                 <td className="px-6 py-4 font-mono text-sm">10+</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">Webhook automatically disabled</td>
               </tr>

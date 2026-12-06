@@ -1,5 +1,12 @@
 ﻿import { CodeBlock } from "@/components/code-block"
 import { Callout } from "@/components/callout"
+import { Cells } from "@/components/site/open-list"
+
+const features = [
+  { title: "Encrypted connections", text: "All API requests are made over HTTPS using TLS 1.2 or higher. Data is encrypted in transit to prevent interception and tampering." },
+  { title: "API key security", text: "API keys are hashed and stored securely. Keys can be rotated, revoked, and scoped to specific permissions. Never expose API keys in client-side code." },
+  { title: "Input validation", text: "All inputs are validated and sanitized to prevent injection attacks, XSS, and other security vulnerabilities. Invalid inputs are rejected with clear error messages." },
+]
 
 export default function SecurityPage() {
   return (
@@ -13,40 +20,16 @@ export default function SecurityPage() {
       </div>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Security Features</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Security features</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           Metigan implements multiple layers of security to protect your data and API access:
         </p>
 
-        <div className="space-y-4">
-          <div className="p-6 rounded-lg border-2 bg-muted">
-            <h3 className="text-xl font-semibold mb-3">🔒 Encrypted Connections</h3>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              All API requests are made over HTTPS using TLS 1.2 or higher. Data is encrypted in transit 
-              to prevent interception and tampering.
-            </p>
-          </div>
-
-          <div className="p-6 rounded-lg border-2 bg-muted">
-            <h3 className="text-xl font-semibold mb-3">🔑 API Key Security</h3>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              API keys are hashed and stored securely. Keys can be rotated, revoked, and scoped to 
-              specific permissions. Never expose API keys in client-side code.
-            </p>
-          </div>
-
-          <div className="p-6 rounded-lg border-2 bg-muted">
-            <h3 className="text-xl font-semibold mb-3">🛡️ Input Validation</h3>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              All inputs are validated and sanitized to prevent injection attacks, XSS, and other 
-              security vulnerabilities. Invalid inputs are rejected with clear error messages.
-            </p>
-          </div>
-        </div>
+        <Cells items={features} cols={3} />
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">API Key Management</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">API key management</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           Follow these best practices for managing your API keys securely:
         </p>
@@ -54,12 +37,12 @@ export default function SecurityPage() {
         <CodeBlock
           language="typescript"
           fileName="secure-api-key.ts"
-          code={`// ❌ NEVER DO THIS - Exposing API key in code
+          code={`// NEVER DO THIS - Exposing API key in code
 const metigan = new Metigan({
   apiKey: 'sk_live_1234567890abcdef' // DON'T HARDCODE KEYS!
 });
 
-// ✅ DO THIS - Use environment variables
+// DO THIS - Use environment variables
 const metigan = new Metigan({
   apiKey: process.env.METIGAN_API_KEY!
 });
@@ -69,7 +52,7 @@ if (!process.env.METIGAN_API_KEY) {
   throw new Error('METIGAN_API_KEY environment variable is required');
 }
 
-// ✅ Use different keys for different environments
+// Use different keys for different environments
 const metigan = new Metigan({
   apiKey: process.env.NODE_ENV === 'production'
     ? process.env.METIGAN_API_KEY_PRODUCTION!
@@ -79,10 +62,10 @@ const metigan = new Metigan({
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Secure Practices</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Secure practices</h2>
         <div className="space-y-6">
           <div>
-            <h3 className="text-xl font-semibold mb-4">Environment Variables</h3>
+            <h3 className="text-xl font-semibold mb-4">Environment variables</h3>
             <CodeBlock
               language="bash"
               fileName=".env.example"
@@ -98,15 +81,15 @@ METIGAN_API_KEY_PRODUCTION=sk_live_your_prod_key_here`}
         </div>
       </section>
 
-      <Callout variant="warning" title="Security Checklist">
-        <ul className="list-disc list-inside space-y-2 ml-4">
-          <li>Never commit API keys to version control</li>
-          <li>Use environment variables for all secrets</li>
-          <li>Rotate API keys regularly</li>
-          <li>Use different keys for different environments</li>
-          <li>Revoke compromised keys immediately</li>
-          <li>Monitor API key usage for anomalies</li>
-          <li>Use the principle of least privilege</li>
+      <Callout variant="warning" title="Key checklist">
+        <ul>
+          <li>Never commit API keys to version control.</li>
+          <li>Keep every secret in environment variables.</li>
+          <li>Rotate keys regularly.</li>
+          <li>Use a different key for each environment.</li>
+          <li>Revoke a compromised key immediately.</li>
+          <li>Watch key usage for anomalies.</li>
+          <li>Give each key only the permissions it needs.</li>
         </ul>
       </Callout>
     </div>

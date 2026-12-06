@@ -5,7 +5,7 @@ export default function NextJsExamplesPage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4 pb-6 border-b">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Next.js Examples</h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Next.js examples</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Next.js integration examples using API routes and Server Components. Learn how to integrate 
           Metigan into your Next.js applications securely.
@@ -13,7 +13,7 @@ export default function NextJsExamplesPage() {
       </div>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">API Route Example</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">API route example</h2>
         <CodeBlock
           language="typescript"
           fileName="app/api/send-email/route.ts"
@@ -58,7 +58,7 @@ export async function POST(request: NextRequest) {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Server Component Example</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Server component example</h2>
         <CodeBlock
           language="typescript"
           fileName="app/emails/page.tsx"
@@ -86,10 +86,9 @@ export default async function EmailsPage() {
         />
       </section>
 
-      <Callout variant="tip" title="Environment Variables">
+      <Callout variant="tip">
         <p>
-          Store your API key in <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">.env.local</code> 
-          and access it via <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">process.env.METIGAN_API_KEY</code>
+          Put the key in <code>.env.local</code> and read it with <code>process.env.METIGAN_API_KEY</code>.
         </p>
       </Callout>
     </div>

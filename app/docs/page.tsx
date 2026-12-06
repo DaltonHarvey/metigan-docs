@@ -1,210 +1,96 @@
-﻿import Link from "next/link"
+import { StepNumber } from "@/components/site/step-number"
+import Link from "next/link"
 import { CodeBlock } from "@/components/code-block"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { ArrowRight, Rocket, BookOpen, Code, Mail, Users, Target, LayoutTemplate, FormInput, Webhook } from "lucide-react"
+import { ArrowRight, Mail, Users, Target, LayoutTemplate, FormInput, Webhook, type LucideIcon } from "lucide-react"
+
+// The landing's language: purple-arc labels before titles, and the feature
+// rows of metigan.io (.kc-item, .doc-row): equal cells closed by thin lines,
+// icon tiles, 18px titles, 15px text, an "Open" link on the doc links.
+
+const features: { icon: LucideIcon; title: string; text: string }[] = [
+  { icon: Mail, title: "Email sending", text: "Send transactional and marketing emails with HTML, attachments and templates." },
+  { icon: Users, title: "Contact management", text: "Create, update, and manage contacts efficiently. Built-in validation and deduplication." },
+  { icon: Target, title: "Audiences", text: "Organize contacts into targeted audiences for better segmentation and campaign management." },
+  { icon: LayoutTemplate, title: "Email templates", text: "Create reusable email templates with variable substitution and responsive design support." },
+  { icon: FormInput, title: "Form builder", text: "Build custom forms with our drag-and-drop form builder. Collect submissions automatically." },
+  { icon: Webhook, title: "Webhooks", text: "Get real-time notifications about email events, form submissions, and more via webhooks." },
+]
+
+const paths: { title: string; text: string; href: string }[] = [
+  { title: "Installation", href: "/docs/installation", text: "Get started by installing the Metigan SDK in your project. Works with npm, yarn, and pnpm." },
+  { title: "Quick start", href: "/docs/quick-start", text: "Send your first email in 5 minutes with our quick start guide. Perfect for developers new to Metigan." },
+  { title: "API reference", href: "/docs/api/email", text: "Every SDK method, type and option, with examples." },
+  { title: "Guides & tutorials", href: "/docs/guides/sending-emails", text: "Step-by-step guides for OTP codes, transactional email, SMTP, templates and webhooks." },
+]
+
+// After the first email: a reading path that goes past Get Started
+const next = [
+  { title: "Authenticate your requests", text: "Create an API key, keep it in an environment variable and pass it to the client.", href: "/docs/authentication" },
+  { title: "Handle errors and limits", text: "What each error code means, when to retry and how rate limits are applied.", href: "/docs/concepts/error-handling" },
+  { title: "Listen for events", text: "Receive delivered, opened and bounced events on your server with webhooks.", href: "/docs/guides/webhook-integration" },
+  { title: "Start from an example", text: "Working projects for Node.js, Next.js, React, Python, Go and PHP.", href: "/docs/examples/nodejs" },
+]
+
+function Head({ label, title, sub }: { label: string; title: string; sub: string }) {
+  return (
+    <div className="flex flex-col gap-3">
+      <span className="site-eyebrow">{label}</span>
+      <h2 className="m-0 text-[30px] md:text-[36px] font-medium leading-[1.08] tracking-[-0.04em] text-[var(--k-ffffff)]">{title}</h2>
+      <p className="m-0 text-[15px] font-light leading-[1.7] text-muted-foreground">{sub}</p>
+    </div>
+  )
+}
+
+// the icon tile, round as on the rest of the docs
+const tile = "mb-7 flex h-10 w-10 items-center justify-center rounded-full bg-[var(--k-a159103255014)] text-[var(--k-d2c0ff)]"
 
 export default function DocsPage() {
   return (
-    <div className="space-y-12">
-      {/* Hero Section */}
-      <div className="space-y-6 pb-6 border-b">
-        <div className="space-y-3">
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight">
-            Welcome to Metigan
-          </h1>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-3xl leading-relaxed">
-            Metigan is a powerful email infrastructure platform that provides everything you need to send transactional and marketing emails at scale. 
-            Our SDK makes it easy to integrate Metigan into your applications with just a few lines of code.
-          </p>
+    <div className="not-prose flex flex-col gap-20">
+      <header className="flex flex-col gap-5">
+        <h1 className="m-0 text-[44px] md:text-[56px] font-medium leading-[1.02] tracking-[-0.04em] text-[var(--k-ffffff)]">
+          Welcome to <em className="text-gradient-brand not-italic">Metigan</em>
+        </h1>
+        <p className="m-0 max-w-[680px] text-[17px] font-light leading-[1.7] text-[var(--k-a6a1b5)]">
+          Metigan sends transactional and marketing email through an API, an SMTP relay and SDKs for Node.js, Python, Go and PHP.
+          These docs cover setup, every endpoint and the common tasks.
+        </p>
+        <div className="flex flex-wrap gap-3 pt-2">
+          <Link href="/docs/quick-start" className="site-btn !h-11 !px-5">Quick start <ArrowRight className="h-4 w-4" /></Link>
+          <Link href="/docs/api/email" className="site-btn-ghost !h-11 !px-5">API reference</Link>
         </div>
-      </div>
+      </header>
 
-      {/* Features Grid */}
-      <div className="space-y-6">
-        <div>
-          <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-2">Key Features</h2>
-          <p className="text-muted-foreground">
-            Everything you need to build powerful email experiences
-          </p>
+      <section className="flex flex-col gap-8">
+        <Head label="Features" title="Key features" sub="What you can build with the API and the SDKs" />
+        <div className="grid gap-px border-y border-[var(--gl)] bg-[var(--gl)] sm:grid-cols-2 lg:grid-cols-3">
+          {features.map(({ icon: Icon, title, text }) => (
+            <div key={title} className="flex flex-col bg-background px-6 py-8 lg:p-8">
+              <span className={tile}><Icon className="h-5 w-5" strokeWidth={1.5} /></span>
+              <h3 className="m-0 text-[18px] font-medium leading-[1.3] tracking-[-0.02em] text-[var(--k-ffffff)]">{title}</h3>
+              <p className="mb-0 mt-2 text-[15px] font-light leading-[1.65] text-[var(--k-958fa6)]">{text}</p>
+            </div>
+          ))}
         </div>
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <Card className="group hover:shadow-lg transition-all duration-300 border-2 hover:border-primary">
-            <CardHeader>
-              <div className="h-12 w-12 rounded-lg bg-muted flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                <Mail className="h-6 w-6" />
-              </div>
-              <CardTitle className="text-lg mb-2">Email Sending</CardTitle>
-              <CardDescription className="text-sm leading-relaxed">
-                Send transactional and marketing emails with ease. Support for HTML, attachments, templates, and more.
-              </CardDescription>
-            </CardHeader>
-          </Card>
+      </section>
 
-          <Card className="group hover:shadow-lg transition-all duration-300 border-2 hover:border-primary">
-            <CardHeader>
-              <div className="h-12 w-12 rounded-lg bg-muted flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                <Users className="h-6 w-6" />
-              </div>
-              <CardTitle className="text-lg mb-2">Contact Management</CardTitle>
-              <CardDescription className="text-sm leading-relaxed">
-                Create, update, and manage contacts efficiently. Built-in validation and deduplication.
-              </CardDescription>
-            </CardHeader>
-          </Card>
-
-          <Card className="group hover:shadow-lg transition-all duration-300 border-2 hover:border-primary">
-            <CardHeader>
-              <div className="h-12 w-12 rounded-lg bg-muted flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                <Target className="h-6 w-6" />
-              </div>
-              <CardTitle className="text-lg mb-2">Audiences</CardTitle>
-              <CardDescription className="text-sm leading-relaxed">
-                Organize contacts into targeted audiences for better segmentation and campaign management.
-              </CardDescription>
-            </CardHeader>
-          </Card>
-
-          <Card className="group hover:shadow-lg transition-all duration-300 border-2 hover:border-primary">
-            <CardHeader>
-              <div className="h-12 w-12 rounded-lg bg-muted flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                <LayoutTemplate className="h-6 w-6" />
-              </div>
-              <CardTitle className="text-lg mb-2">Email Templates</CardTitle>
-              <CardDescription className="text-sm leading-relaxed">
-                Create reusable email templates with variable substitution and responsive design support.
-              </CardDescription>
-            </CardHeader>
-          </Card>
-
-          <Card className="group hover:shadow-lg transition-all duration-300 border-2 hover:border-primary">
-            <CardHeader>
-              <div className="h-12 w-12 rounded-lg bg-muted flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                <FormInput className="h-6 w-6" />
-              </div>
-              <CardTitle className="text-lg mb-2">Form Builder</CardTitle>
-              <CardDescription className="text-sm leading-relaxed">
-                Build custom forms with our drag-and-drop form builder. Collect submissions automatically.
-              </CardDescription>
-            </CardHeader>
-          </Card>
-
-          <Card className="group hover:shadow-lg transition-all duration-300 border-2 hover:border-primary">
-            <CardHeader>
-              <div className="h-12 w-12 rounded-lg bg-muted flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                <Webhook className="h-6 w-6" />
-              </div>
-              <CardTitle className="text-lg mb-2">Webhooks</CardTitle>
-              <CardDescription className="text-sm leading-relaxed">
-                Get real-time notifications about email events, form submissions, and more via webhooks.
-              </CardDescription>
-            </CardHeader>
-          </Card>
+      <section className="flex flex-col gap-8">
+        <Head label="Start here" title="Get started" sub="Choose your path to start building with Metigan" />
+        <div className="grid gap-px border-y border-[var(--gl)] bg-[var(--gl)] md:grid-cols-2">
+          {paths.map(({ title, text, href }) => (
+            <Link key={href} href={href} className="group flex flex-col bg-background px-6 py-8 transition-colors hover:bg-[var(--k-a255255255004)] lg:p-8">
+              <h3 className="m-0 text-[18px] font-medium leading-[1.3] tracking-[-0.02em] text-[var(--k-ffffff)]">{title}</h3>
+              <p className="mb-0 mt-2 text-[15px] font-light leading-[1.65] text-[var(--k-958fa6)]">{text}</p>
+              <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[13px] text-[var(--k-d2c0ff)]">
+                Open <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+              </span>
+            </Link>
+          ))}
         </div>
-      </div>
+      </section>
 
-      {/* Quick Links */}
-      <div className="space-y-6">
-        <div>
-          <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-2">Get Started</h2>
-          <p className="text-muted-foreground">
-            Choose your path to start building with Metigan
-          </p>
-        </div>
-        <div className="grid gap-6 md:grid-cols-2">
-          <Link href="/docs/installation" className="group">
-            <Card className="h-full hover:shadow-lg transition-all duration-300 border-2 hover:border-primary hover:bg-muted">
-              <CardHeader>
-                <div className="flex items-start justify-between mb-2">
-                  <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-lg bg-muted flex items-center justify-center group-hover:scale-110 transition-transform">
-                      <Rocket className="h-5 w-5" />
-                    </div>
-                    <CardTitle className="text-xl group-hover:text-primary transition-colors">
-                      Installation
-                    </CardTitle>
-                  </div>
-                  <ArrowRight className="h-5 w-5 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" />
-                </div>
-                <CardDescription className="text-sm leading-relaxed pl-[52px]">
-                  Get started by installing the Metigan SDK in your project. Works with npm, yarn, and pnpm.
-                </CardDescription>
-              </CardHeader>
-            </Card>
-          </Link>
-
-          <Link href="/docs/quick-start" className="group">
-            <Card className="h-full hover:shadow-lg transition-all duration-300 border-2 hover:border-primary hover:bg-muted">
-              <CardHeader>
-                <div className="flex items-start justify-between mb-2">
-                  <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-lg bg-muted flex items-center justify-center group-hover:scale-110 transition-transform">
-                      <Rocket className="h-5 w-5" />
-                    </div>
-                    <CardTitle className="text-xl group-hover:text-primary transition-colors">
-                      Quick Start
-                    </CardTitle>
-                  </div>
-                  <ArrowRight className="h-5 w-5 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" />
-                </div>
-                <CardDescription className="text-sm leading-relaxed pl-[52px]">
-                  Send your first email in 5 minutes with our quick start guide. Perfect for developers new to Metigan.
-                </CardDescription>
-              </CardHeader>
-            </Card>
-          </Link>
-
-          <Link href="/docs/api/email" className="group">
-            <Card className="h-full hover:shadow-lg transition-all duration-300 border-2 hover:border-primary hover:bg-muted">
-              <CardHeader>
-                <div className="flex items-start justify-between mb-2">
-                  <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-lg bg-muted flex items-center justify-center group-hover:scale-110 transition-transform">
-                      <Code className="h-5 w-5" />
-                    </div>
-                    <CardTitle className="text-xl group-hover:text-primary transition-colors">
-                      API Reference
-                    </CardTitle>
-                  </div>
-                  <ArrowRight className="h-5 w-5 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" />
-                </div>
-                <CardDescription className="text-sm leading-relaxed pl-[52px]">
-                  Complete API reference for all Metigan SDK methods, types, and options. Comprehensive documentation with examples.
-                </CardDescription>
-              </CardHeader>
-            </Card>
-          </Link>
-
-          <Link href="/docs/guides/sending-emails" className="group">
-            <Card className="h-full hover:shadow-lg transition-all duration-300 border-2 hover:border-primary hover:bg-muted">
-              <CardHeader>
-                <div className="flex items-start justify-between mb-2">
-                  <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-lg bg-muted flex items-center justify-center group-hover:scale-110 transition-transform">
-                      <BookOpen className="h-5 w-5" />
-                    </div>
-                    <CardTitle className="text-xl group-hover:text-primary transition-colors">
-                      Guides & Tutorials
-                    </CardTitle>
-                  </div>
-                  <ArrowRight className="h-5 w-5 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" />
-                </div>
-                <CardDescription className="text-sm leading-relaxed pl-[52px]">
-                  Step-by-step guides for common use cases and best practices. Learn how to build powerful email workflows.
-                </CardDescription>
-              </CardHeader>
-            </Card>
-          </Link>
-        </div>
-      </div>
-
-      {/* Basic Example */}
-      <div className="space-y-6">
-        <div>
-          <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-2">Quick Example</h2>
-          <p className="text-muted-foreground leading-relaxed">
-            Here's a simple example to get you started. This example initializes the SDK and sends an email in just a few lines of code.
-          </p>
-        </div>
+      <section className="flex flex-col gap-6">
+        <Head label="Example" title="Quick example" sub="Here's a simple example to get you started. This example initializes the SDK and sends an email in just a few lines of code." />
         <CodeBlock
           language="typescript"
           fileName="example.ts"
@@ -237,56 +123,25 @@ async function sendEmail() {
 
 sendEmail();`}
         />
-      </div>
+      </section>
 
-      {/* Next Steps */}
-      <div className="rounded-xl border-2 bg-muted/50 p-8 space-y-6">
-        <div>
-          <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-2">What's Next?</h2>
-          <p className="text-muted-foreground">
-            Continue your journey with these recommended guides
-          </p>
-        </div>
-        <div className="grid gap-4 md:grid-cols-2">
-          <div className="space-y-2">
-            <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10 text-primary text-xs font-bold">1</span>
-              <span>Install the SDK</span>
-            </div>
-            <p className="text-sm text-muted-foreground ml-8 leading-relaxed">
-              Read the <Link href="/docs/installation" className="text-primary hover:underline font-medium">Installation Guide</Link> to set up the SDK in your project
-            </p>
-          </div>
-          <div className="space-y-2">
-            <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10 text-primary text-xs font-bold">2</span>
-              <span>Send Your First Email</span>
-            </div>
-            <p className="text-sm text-muted-foreground ml-8 leading-relaxed">
-              Follow the <Link href="/docs/quick-start" className="text-primary hover:underline font-medium">Quick Start</Link> to send your first email in minutes
-            </p>
-          </div>
-          <div className="space-y-2">
-            <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10 text-primary text-xs font-bold">3</span>
-              <span>Explore the API</span>
-            </div>
-            <p className="text-sm text-muted-foreground ml-8 leading-relaxed">
-              Explore the <Link href="/docs/api/email" className="text-primary hover:underline font-medium">API Reference</Link> for detailed documentation of all methods
-            </p>
-          </div>
-          <div className="space-y-2">
-            <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10 text-primary text-xs font-bold">4</span>
-              <span>Learn Best Practices</span>
-            </div>
-            <p className="text-sm text-muted-foreground ml-8 leading-relaxed">
-              Check out our <Link href="/docs/guides/sending-emails" className="text-primary hover:underline font-medium">Guides</Link> for best practices and advanced techniques
-            </p>
-          </div>
-        </div>
-      </div>
+      <section className="flex flex-col gap-8">
+        <Head label="Next" title="What's next?" sub="Once your first email is out, these are the pages to read in order" />
+        <ol className="m-0 grid list-none gap-px border-y border-[var(--gl)] bg-[var(--gl)] p-0 md:grid-cols-2">
+          {next.map((n, i) => (
+            <li key={n.title} className="m-0 bg-background p-0">
+              <Link href={n.href} className="group flex h-full flex-col px-6 py-8 transition-colors hover:bg-[var(--k-a255255255004)] lg:p-8">
+                <StepNumber n={i + 1} />
+                <h3 className="mb-0 mt-5 text-[18px] font-medium leading-[1.3] tracking-[-0.02em] text-[var(--k-ffffff)]">{n.title}</h3>
+                <p className="mb-0 mt-2 text-[15px] font-light leading-[1.65] text-[var(--k-958fa6)]">{n.text}</p>
+                <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[13px] text-[var(--k-d2c0ff)]">
+                  Read <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </section>
     </div>
   )
 }
-

@@ -5,7 +5,7 @@ export default function FormBuilderGuidePage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4 pb-6 border-b">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Form Builder Guide</h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Form builder guide</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Build custom forms for collecting leads, subscriptions, and customer information. 
           Forms can be embedded on your website and automatically sync with your contact database.
@@ -13,7 +13,7 @@ export default function FormBuilderGuidePage() {
       </div>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Creating Forms</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Creating forms</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           Use the visual form builder in your dashboard or create forms programmatically via the API.
         </p>
@@ -34,10 +34,9 @@ console.log('Embed code:', form.embedCode);`}
         />
       </section>
 
-      <Callout variant="tip" title="Auto-Sync">
+      <Callout variant="tip" title="Send submissions to an audience">
         <p>
-          Configure forms to automatically add submissions to specific audiences. This streamlines 
-          your lead collection and contact management workflow.
+          A form can add every submission to an audience automatically. Set this per form.
         </p>
       </Callout>
     </div>

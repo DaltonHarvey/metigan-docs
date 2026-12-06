@@ -13,7 +13,7 @@ export default function AudiencesApiPage() {
       </div>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Create Audience</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Create audience</h2>
         <CodeBlock
           language="typescript"
           fileName="create-audience.ts"
@@ -35,7 +35,7 @@ console.log('Audience created:', audience.id);`}
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Add Contacts to Audience</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Add contacts to audience</h2>
         <CodeBlock
           language="typescript"
           fileName="add-contacts.ts"
@@ -51,10 +51,9 @@ await metigan.audiences.addContactsByEmail('audience_123', {
         />
       </section>
 
-      <Callout variant="tip" title="Audience Segmentation">
+      <Callout variant="note">
         <p>
-          Use audiences to segment your contacts for targeted campaigns. Audiences can be created 
-          based on tags, custom fields, or specific contact criteria.
+          Audiences can be built from tags, custom fields, or other contact criteria.
         </p>
       </Callout>
     </div>

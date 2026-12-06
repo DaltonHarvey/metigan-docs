@@ -6,7 +6,7 @@ export default function EmailTemplatesGuidePage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4 pb-6 border-b">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Email Templates Guide</h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Email templates guide</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Learn how to create responsive, beautiful email templates with Metigan. Templates make it 
           easy to maintain consistent branding and design across all your emails.
@@ -14,7 +14,7 @@ export default function EmailTemplatesGuidePage() {
       </div>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Creating Templates</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Creating templates</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           Templates support HTML, CSS, and variables. See the <Link href="/docs/api/templates" className="text-primary hover:underline font-medium">Templates API</Link> for details.
         </p>
@@ -76,10 +76,9 @@ export default function EmailTemplatesGuidePage() {
         />
       </section>
 
-      <Callout variant="tip" title="Responsive Design">
+      <Callout variant="tip">
         <p>
-          Always test your templates on different devices and email clients. Use media queries and 
-          inline styles for maximum compatibility.
+          Test templates in several email clients and on mobile. Inline your CSS and use media queries for small screens.
         </p>
       </Callout>
     </div>

@@ -34,7 +34,7 @@ export interface DocItem {
 
 export const docsConfig: DocSection[] = [
   {
-    title: "Getting Started",
+    title: "Getting started",
     items: [
       {
         title: "Introduction",
@@ -49,7 +49,7 @@ export const docsConfig: DocSection[] = [
         icon: Settings,
       },
       {
-        title: "Quick Start",
+        title: "Quick start",
         href: "/docs/quick-start",
         description: "Send your first email in 5 minutes",
         icon: Rocket,
@@ -63,7 +63,7 @@ export const docsConfig: DocSection[] = [
     ],
   },
   {
-    title: "Core Concepts",
+    title: "Core concepts",
     items: [
       {
         title: "Overview",
@@ -72,13 +72,13 @@ export const docsConfig: DocSection[] = [
         icon: BookOpen,
       },
       {
-        title: "Error Handling",
+        title: "Error handling",
         href: "/docs/concepts/error-handling",
-        description: "Comprehensive error handling guide",
+        description: "Error types, responses and retries",
         icon: Code,
       },
       {
-        title: "Rate Limits",
+        title: "Rate limits",
         href: "/docs/concepts/rate-limits",
         description: "Understanding rate limits and quotas",
         icon: Settings,
@@ -96,7 +96,7 @@ export const docsConfig: DocSection[] = [
     description: "Complete REST API reference for direct HTTP integration",
     items: [
       {
-        title: "REST API Overview",
+        title: "REST API overview",
         href: "/docs/rest-api",
         description: "Complete REST API reference",
         icon: Globe,
@@ -109,31 +109,31 @@ export const docsConfig: DocSection[] = [
         icon: Key,
       },
       {
-        title: "Email Endpoints",
+        title: "Email endpoints",
         href: "/docs/rest-api/email",
         description: "Send emails, OTP, and transactional",
         icon: Mail,
       },
       {
-        title: "Contacts Endpoints",
+        title: "Contacts endpoints",
         href: "/docs/rest-api/contacts",
         description: "CRUD operations for contacts",
         icon: Users,
       },
       {
-        title: "Audiences Endpoints",
+        title: "Audiences endpoints",
         href: "/docs/rest-api/audiences",
         description: "Manage audiences and lists",
         icon: Target,
       },
       {
-        title: "Templates Endpoints",
+        title: "Templates endpoints",
         href: "/docs/rest-api/templates",
         description: "Email template management",
         icon: LayoutTemplate,
       },
       {
-        title: "Forms Endpoints",
+        title: "Forms endpoints",
         href: "/docs/rest-api/forms",
         description: "Form submission and management",
         icon: FormInput,
@@ -141,7 +141,7 @@ export const docsConfig: DocSection[] = [
     ],
   },
   {
-    title: "SDK Reference",
+    title: "SDK reference",
     items: [
       {
         title: "Email",
@@ -185,52 +185,52 @@ export const docsConfig: DocSection[] = [
     title: "Guides",
     items: [
       {
-        title: "Sending Emails",
+        title: "Sending emails",
         href: "/docs/guides/sending-emails",
         description: "Complete guide to sending emails",
         icon: Mail,
       },
       {
-        title: "OTP Emails",
+        title: "OTP emails",
         href: "/docs/guides/otp-emails",
         description: "Send verification codes with rate limiting",
         icon: ShieldCheck,
         badge: "New",
       },
       {
-        title: "Transactional Emails",
+        title: "Transactional emails",
         href: "/docs/guides/transactional-emails",
         description: "Welcome, password reset, orders, and more",
         icon: Zap,
         badge: "New",
       },
       {
-        title: "SMTP Relay",
+        title: "SMTP relay",
         href: "/docs/guides/smtp",
         description: "Send from any app that speaks SMTP",
         icon: Server,
         badge: "New",
       },
       {
-        title: "Contact Management",
+        title: "Contact management",
         href: "/docs/guides/contact-management",
         description: "Best practices for managing contacts",
         icon: Users,
       },
       {
-        title: "Email Templates",
+        title: "Email templates",
         href: "/docs/guides/email-templates",
         description: "Creating responsive email templates",
         icon: LayoutTemplate,
       },
       {
-        title: "Form Builder",
+        title: "Form builder",
         href: "/docs/guides/form-builder",
         description: "Building forms with the form builder",
         icon: FormInput,
       },
       {
-        title: "Webhook Integration",
+        title: "Webhook integration",
         href: "/docs/guides/webhook-integration",
         description: "Integrating webhooks in your application",
         icon: Webhook,

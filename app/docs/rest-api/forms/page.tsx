@@ -11,15 +11,7 @@ export default function FormsEndpointsPage() {
     <div className="space-y-12">
       {/* Header */}
       <div className="space-y-4 pb-6 border-b">
-        <div className="flex items-center gap-2">
-          <span className="px-2 py-1 text-xs font-medium bg-emerald-500/10 text-emerald-500 rounded-full">
-            REST API
-          </span>
-          <span className="px-2 py-1 text-xs font-medium bg-cyan-500/10 text-cyan-500 rounded-full">
-            Forms
-          </span>
-        </div>
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Forms Endpoints</h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Forms endpoints</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Submit form data and manage form configurations via the REST API.
         </p>
@@ -28,23 +20,22 @@ export default function FormsEndpointsPage() {
       {/* Submit Form */}
       <section className="space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 text-sm font-mono font-bold bg-emerald-500/10 text-emerald-500 rounded">POST</span>
-          <code className="text-lg font-mono">/api/forms/:formId/submit</code>
+          <span className="font-mono text-sm font-semibold text-emerald-400">POST</span>
+          <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/forms/:formId/submit</span>
         </div>
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Submit Form</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Submit form</h2>
         <p className="text-muted-foreground">
           Submit data to a published form. This endpoint is public and does not require authentication 
           for forms that allow public submissions.
         </p>
 
-        <Callout variant="info" title="Public Endpoint">
+        <Callout variant="note" title="No API key needed">
           <p>
-            Form submission is designed to work from client-side code without exposing your API key.
-            The <code className="bg-muted px-1 rounded">formId</code> can be either the form ID or the form slug.
+            Form submission works from client-side code without your API key. <code>formId</code> can be the form ID or its slug.
           </p>
         </Callout>
 
-        <h3 className="text-xl font-semibold mt-6">Request Body</h3>
+        <h3 className="text-xl font-semibold mt-6">Request body</h3>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
@@ -64,7 +55,7 @@ export default function FormsEndpointsPage() {
           </table>
         </div>
 
-        <h3 className="text-xl font-semibold mt-6">Example Request</h3>
+        <h3 className="text-xl font-semibold mt-6">Example request</h3>
         <CodeBlock
           language="bash"
           fileName="curl"
@@ -89,7 +80,7 @@ export default function FormsEndpointsPage() {
 }`}
         />
 
-        <h3 className="text-xl font-semibold mt-6">JavaScript Example (Client-side)</h3>
+        <h3 className="text-xl font-semibold mt-6">JavaScript example (client-side)</h3>
         <CodeBlock
           language="javascript"
           fileName="form-submit.js"
@@ -117,15 +108,15 @@ if (result.success) {
       {/* List Forms */}
       <section className="space-y-6 pt-8 border-t">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 text-sm font-mono font-bold bg-blue-500/10 text-blue-500 rounded">GET</span>
-          <code className="text-lg font-mono">/api/forms</code>
+          <span className="font-mono text-sm font-semibold text-blue-400">GET</span>
+          <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/forms</span>
         </div>
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">List Forms</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">List forms</h2>
         <p className="text-muted-foreground">
           Retrieve all forms with pagination. Requires API key authentication.
         </p>
 
-        <h3 className="text-xl font-semibold mt-6">Query Parameters</h3>
+        <h3 className="text-xl font-semibold mt-6">Query parameters</h3>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
@@ -155,7 +146,7 @@ if (result.success) {
           </table>
         </div>
 
-        <h3 className="text-xl font-semibold mt-6">Example Request</h3>
+        <h3 className="text-xl font-semibold mt-6">Example request</h3>
         <CodeBlock
           language="bash"
           fileName="curl"
@@ -198,15 +189,15 @@ if (result.success) {
       {/* Get Form */}
       <section className="space-y-6 pt-8 border-t">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 text-sm font-mono font-bold bg-blue-500/10 text-blue-500 rounded">GET</span>
-          <code className="text-lg font-mono">/api/forms/:id</code>
+          <span className="font-mono text-sm font-semibold text-blue-400">GET</span>
+          <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/forms/:id</span>
         </div>
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Get Form</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Get form</h2>
         <p className="text-muted-foreground">
           Retrieve a form's configuration including all fields and settings.
         </p>
 
-        <h3 className="text-xl font-semibold mt-6">Example Request</h3>
+        <h3 className="text-xl font-semibold mt-6">Example request</h3>
         <CodeBlock
           language="bash"
           fileName="curl"
@@ -271,15 +262,15 @@ if (result.success) {
       {/* Get Public Form */}
       <section className="space-y-6 pt-8 border-t">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 text-sm font-mono font-bold bg-blue-500/10 text-blue-500 rounded">GET</span>
-          <code className="text-lg font-mono">/api/forms/public/:slug</code>
+          <span className="font-mono text-sm font-semibold text-blue-400">GET</span>
+          <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/forms/public/:slug</span>
         </div>
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Get Public Form</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Get public form</h2>
         <p className="text-muted-foreground">
           Retrieve a published form by its slug for public rendering. No authentication required.
         </p>
 
-        <h3 className="text-xl font-semibold mt-6">Example Request</h3>
+        <h3 className="text-xl font-semibold mt-6">Example request</h3>
         <CodeBlock
           language="bash"
           fileName="curl"
@@ -333,15 +324,15 @@ if (result.success) {
       {/* Get Form Submissions */}
       <section className="space-y-6 pt-8 border-t">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 text-sm font-mono font-bold bg-blue-500/10 text-blue-500 rounded">GET</span>
-          <code className="text-lg font-mono">/api/forms/:id/submissions</code>
+          <span className="font-mono text-sm font-semibold text-blue-400">GET</span>
+          <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/forms/:id/submissions</span>
         </div>
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Get Form Submissions</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Get form submissions</h2>
         <p className="text-muted-foreground">
           Retrieve all submissions for a form with pagination.
         </p>
 
-        <h3 className="text-xl font-semibold mt-6">Query Parameters</h3>
+        <h3 className="text-xl font-semibold mt-6">Query parameters</h3>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
@@ -376,7 +367,7 @@ if (result.success) {
           </table>
         </div>
 
-        <h3 className="text-xl font-semibold mt-6">Example Request</h3>
+        <h3 className="text-xl font-semibold mt-6">Example request</h3>
         <CodeBlock
           language="bash"
           fileName="curl"
@@ -413,7 +404,7 @@ if (result.success) {
 
       {/* Field Types */}
       <section className="space-y-6 pt-8 border-t">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Form Field Types</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Form field types</h2>
         <p className="text-muted-foreground">
           Available field types for form configuration:
         </p>
@@ -423,7 +414,7 @@ if (result.success) {
               <tr className="border-b">
                 <th className="text-left py-3 px-4 font-semibold">Type</th>
                 <th className="text-left py-3 px-4 font-semibold">Description</th>
-                <th className="text-left py-3 px-4 font-semibold">Data Type</th>
+                <th className="text-left py-3 px-4 font-semibold">Data type</th>
               </tr>
             </thead>
             <tbody>

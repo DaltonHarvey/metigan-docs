@@ -1,5 +1,13 @@
 ﻿import { CodeBlock } from "@/components/code-block"
+import { Steps } from "@/components/site/open-list"
 import { Callout } from "@/components/callout"
+
+const steps: { title: string; description: string; link?: string }[] = [
+  { title: "Log in to dashboard", description: "Log in to your Metigan Dashboard", link: "https://app.metigan.io" },
+  { title: "Navigate to API keys", description: "Go to Settings → API Keys section" },
+  { title: "Create API key", description: "Click the 'Create API key' button" },
+  { title: "Copy your key", description: "Copy your API key immediately (you'll only see it once!)" },
+]
 
 export default function AuthenticationPage() {
   return (
@@ -14,7 +22,7 @@ export default function AuthenticationPage() {
 
       <div className="space-y-8">
         <section>
-          <h2 className="text-3xl font-bold tracking-tight mb-4 scroll-mt-20">API Keys</h2>
+          <h2 className="text-3xl font-bold tracking-tight mb-4 scroll-mt-20">API keys</h2>
           <p className="text-muted-foreground mb-6 leading-relaxed">
             Metigan uses API keys to authenticate requests. You can create and manage your API keys in your <a href="https://app.metigan.io/api-keys" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">Metigan Dashboard</a>. 
             API keys are scoped to your account and provide access to all features based on your plan.
@@ -22,40 +30,15 @@ export default function AuthenticationPage() {
         </section>
 
         <section>
-          <h3 className="text-2xl font-semibold mb-4 scroll-mt-20">Getting Your API Key</h3>
+          <h3 className="text-2xl font-semibold mb-4 scroll-mt-20">Getting your API key</h3>
           <p className="text-muted-foreground mb-6 leading-relaxed">
             Follow these steps to get your API key:
           </p>
-          <div className="space-y-4">
-            {[
-              { step: 1, title: "Log in to Dashboard", description: "Log in to your Metigan Dashboard", link: "https://app.metigan.io" },
-              { step: 2, title: "Navigate to API Keys", description: "Go to Settings â†’ API Keys section" },
-              { step: 3, title: "Create API Key", description: "Click the 'Create API Key' button" },
-              { step: 4, title: "Copy Your Key", description: "Copy your API key immediately (you'll only see it once!)" },
-            ].map((item) => (
-              <div key={item.step} className="flex items-start gap-4 p-4 rounded-lg border bg-muted/30 hover:bg-muted/50 transition-colors">
-                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-muted text-foreground font-bold shrink-0">
-                  {item.step}
-                </div>
-                <div className="flex-1">
-                  <h4 className="font-semibold mb-1">{item.title}</h4>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {item.link ? (
-                      <>
-                        <a href={item.link} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">{item.description}</a>
-                      </>
-                    ) : (
-                      item.description
-                    )}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
+          <Steps items={steps.map((s) => ({ title: s.title, text: s.link ? <a href={s.link} target="_blank" rel="noopener noreferrer" className="font-medium text-[var(--k-d2c0ff)] hover:underline">{s.description}</a> : s.description }))} />
         </section>
 
         <section>
-          <h3 className="text-2xl font-semibold mb-4 scroll-mt-20">Initializing the Client</h3>
+          <h3 className="text-2xl font-semibold mb-4 scroll-mt-20">Initializing the client</h3>
           <p className="text-muted-foreground mb-6 leading-relaxed">
             Initialize the Metigan client with your API key. Always use environment variables in production:
           </p>
@@ -76,23 +59,22 @@ if (!process.env.METIGAN_API_KEY) {
           />
         </section>
 
-        <Callout variant="warning" title="Never Commit API Keys">
+        <Callout variant="warning">
           <p>
-            Always use environment variables for your API keys. Never commit them to version control. 
-            Use services like <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">dotenv</code> for local development 
-            and environment variables for production.
+            Keep API keys in environment variables and out of version control. Use <code>dotenv</code> in local development
+            and your host&apos;s environment variables in production.
           </p>
         </Callout>
 
         <section>
-          <h3 className="text-2xl font-semibold mb-4 scroll-mt-20">Using Environment Variables</h3>
+          <h3 className="text-2xl font-semibold mb-4 scroll-mt-20">Using environment variables</h3>
           <p className="text-muted-foreground mb-6 leading-relaxed">
             Store your API key in an environment variable for security. This is the recommended approach for all environments:
           </p>
           
           <div className="space-y-4">
             <div>
-              <p className="text-sm font-medium mb-2 text-muted-foreground">Create a <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">.env</code> file:</p>
+              <p className="text-sm font-medium mb-2 text-muted-foreground">Create a <code>.env</code> file:</p>
               <CodeBlock
                 language="bash"
                 fileName=".env"
@@ -117,45 +99,45 @@ if (!process.env.METIGAN_API_KEY) {
   throw new Error('METIGAN_API_KEY environment variable is not set');
 }
 
-console.log('âœ… Metigan client initialized successfully');`}
+console.log('Metigan client initialized successfully');`}
               />
             </div>
           </div>
         </section>
 
         <section>
-          <h3 className="text-2xl font-semibold mb-4 scroll-mt-20">API Key Permissions</h3>
+          <h3 className="text-2xl font-semibold mb-4 scroll-mt-20">API key permissions</h3>
           <p className="text-muted-foreground mb-6 leading-relaxed">
             API keys can have different permission levels depending on your plan and configuration:
           </p>
-          <div className="overflow-hidden rounded-lg border-2">
+          <div className="overflow-hidden rounded-lg border">
             <table className="w-full">
               <thead>
                 <tr className="border-b bg-muted">
-                  <th className="px-6 py-4 text-left font-semibold">Permission Level</th>
+                  <th className="px-6 py-4 text-left font-semibold">Permission level</th>
                   <th className="px-6 py-4 text-left font-semibold">Description</th>
                   <th className="px-6 py-4 text-left font-semibold">Access</th>
                 </tr>
               </thead>
               <tbody>
-                <tr className="border-b hover:bg-muted/30 transition-colors">
+                <tr className="border-b transition-colors">
                   <td className="px-6 py-4 font-mono text-sm font-medium">full_access</td>
                   <td className="px-6 py-4 text-sm text-muted-foreground leading-relaxed">
                     Full access to all API endpoints and resources
                   </td>
                   <td className="px-6 py-4">
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-500/10  dark:">
+                    <span className="text-sm text-emerald-400">
                       All Features
                     </span>
                   </td>
                 </tr>
-                <tr className="border-b hover:bg-muted/30 transition-colors">
+                <tr className="border-b transition-colors">
                   <td className="px-6 py-4 font-mono text-sm font-medium">sending_access</td>
                   <td className="px-6 py-4 text-sm text-muted-foreground leading-relaxed">
                     Can only send emails, cannot manage contacts or audiences
                   </td>
                   <td className="px-6 py-4">
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-500/10  dark:">
+                    <span className="text-sm text-blue-400">
                       Email Only
                     </span>
                   </td>
@@ -165,16 +147,15 @@ console.log('âœ… Metigan client initialized successfully');`}
           </div>
         </section>
 
-        <Callout variant="tip" title="Best Practice: Principle of Least Privilege">
+        <Callout variant="tip" title="One key per environment">
           <p>
-            Use the principle of least privilege. Create separate API keys for different environments 
-            (development, staging, production) and use the minimum permissions required for each use case. 
-            This limits the impact if a key is compromised.
+            Create separate keys for development, staging and production, each with only the permissions it needs.
+            A leaked key then exposes as little as possible.
           </p>
         </Callout>
 
         <section>
-          <h3 className="text-2xl font-semibold mb-4 scroll-mt-20">Error Handling</h3>
+          <h3 className="text-2xl font-semibold mb-4 scroll-mt-20">Error handling</h3>
           <p className="text-muted-foreground mb-6 leading-relaxed">
             If your API key is invalid or missing, the SDK will throw an error. Here's how to handle authentication errors:
           </p>
@@ -200,13 +181,13 @@ try {
 } catch (error) {
   if (error instanceof MetiganError) {
     if (error.message.includes('API key') || error.message.includes('authentication')) {
-      console.error('âŒ Authentication failed. Please check your API key.');
+      console.error('Authentication failed. Please check your API key.');
       console.error('Make sure METIGAN_API_KEY environment variable is set correctly.');
     } else {
-      console.error('âŒ Metigan error:', error.message);
+      console.error('Metigan error:', error.message);
     }
   } else {
-    console.error('âŒ Unexpected error:', error);
+    console.error('Unexpected error:', error);
   }
   throw error;
 }`}

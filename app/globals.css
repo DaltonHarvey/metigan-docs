@@ -3,59 +3,59 @@
 @tailwind utilities;
 
 /* ============================================================================
-   METIGAN DOCS - PROFESSIONAL DARK THEME
-   Inspired by Resend's elegant, minimal design
+   METIGAN DOCS - night by default, light when the device is in light mode
    ============================================================================ */
 
 @layer base {
   :root {
-    --background: 0 0% 0%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 3%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 3%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 0%;
-    --secondary: 0 0% 10%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 10%;
-    --muted-foreground: 0 0% 55%;
-    --accent: 0 0% 10%;
-    --accent-foreground: 0 0% 98%;
+    --background: 255 29% 3%;
+    --foreground: 260 33% 96%;
+    --card: 255 22% 5%;
+    --card-foreground: 260 33% 96%;
+    --popover: 255 22% 5%;
+    --popover-foreground: 260 33% 96%;
+    --primary: 262 83% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 255 16% 10%;
+    --secondary-foreground: 260 33% 96%;
+    --muted: 255 16% 10%;
+    --muted-foreground: 257 11% 61%;
+    --accent: 255 16% 10%;
+    --accent-foreground: 260 33% 96%;
     --destructive: 0 62% 50%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 15%;
-    --input: 0 0% 15%;
-    --ring: 0 0% 98%;
+    --border: 255 14% 14%;
+    --input: 255 14% 14%;
+    --ring: 262 83% 58%;
     --radius: 0.5rem;
     
     /* Brand colors */
-    --brand-cyan: 180 100% 50%;
-    --brand-blue: 220 100% 60%;
-    --brand-purple: 270 100% 60%;
+    --brand-purple: 262 83% 58%;
   }
 
-  .dark {
-    --background: 0 0% 0%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 3%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 3%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 0%;
-    --secondary: 0 0% 10%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 10%;
-    --muted-foreground: 0 0% 55%;
-    --accent: 0 0% 10%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62% 50%;
+  /* Light: only when the device is in light mode (next-themes follows
+     prefers-color-scheme and sets .light or .dark on <html>, no switch on
+     the page). Same values as the landing and the login in light. */
+  .light {
+    --background: 255 33% 98%;
+    --foreground: 257 30% 9%;
+    --card: 0 0% 100%;
+    --card-foreground: 257 30% 9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 257 30% 9%;
+    --primary: 262 83% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 257 24% 94%;
+    --secondary-foreground: 257 30% 9%;
+    --muted: 257 24% 94%;
+    --muted-foreground: 256 12% 38%;
+    --accent: 257 24% 94%;
+    --accent-foreground: 257 30% 9%;
+    --destructive: 0 72% 45%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 15%;
-    --input: 0 0% 15%;
-    --ring: 0 0% 98%;
+    --border: 260 18% 90%;
+    --input: 260 18% 90%;
+    --ring: 262 83% 58%;
   }
 }
 
@@ -74,7 +74,13 @@
   }
 
   ::selection {
-    @apply bg-white/20;
+    background: rgba(124, 58, 237, 0.35);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading), "Inter Tight", Inter, sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.03em;
   }
 }
 
@@ -94,10 +100,10 @@
 .text-gradient-brand {
   @apply bg-clip-text text-transparent;
   background-image: linear-gradient(
-    135deg,
-    hsl(180, 100%, 70%) 0%,
-    hsl(220, 100%, 70%) 50%,
-    hsl(270, 100%, 70%) 100%
+    100deg,
+    #d9ccff 0%,
+    #a783ff 55%,
+    #8b5cf6 100%
   );
 }
 
@@ -347,7 +353,7 @@ pre code.hljs {
 .hljs-keyword,
 .hljs-selector-tag,
 .hljs-addition {
-  @apply text-cyan-400;
+  @apply text-violet-300;
 }
 
 .hljs-number,
@@ -478,11 +484,11 @@ pre code.hljs {
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-white/10 rounded-full;
+  @apply bg-[var(--k-a25525525501)] rounded-full;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-white/20;
+  @apply bg-[var(--k-a25525525502)];
 }
 
 /* ============================================================================
@@ -503,48 +509,118 @@ pre code.hljs {
   @apply text-base leading-7;
 }
 
-.prose h1 {
-  @apply text-4xl md:text-5xl font-bold tracking-tight mb-6 mt-0;
+/* One type scale for every docs page, taken from the docs home and the
+   landing: headings in medium weight with tight tracking, body in light.
+   These win over the size classes each page still carries, so all pages read
+   the same. Blocks marked not-prose keep their own sizes. */
+.prose h1:where(:not(.not-prose, .not-prose *)) {
+  @apply mb-6 mt-0;
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
 }
 
-.prose h2 {
-  @apply text-3xl md:text-4xl font-bold tracking-tight mt-12 mb-6 scroll-mt-20;
+.prose h2:where(:not(.not-prose, .not-prose *)) {
+  @apply mt-12 mb-6 scroll-mt-20;
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
 }
 
-.prose h3 {
-  @apply text-2xl md:text-3xl font-semibold tracking-tight mt-8 mb-4 scroll-mt-20;
+.prose h3:where(:not(.not-prose, .not-prose *)) {
+  @apply mt-8 mb-4 scroll-mt-20;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
 }
 
-.prose h4 {
-  @apply text-xl md:text-2xl font-semibold tracking-tight mt-6 mb-3;
+.prose h4:where(:not(.not-prose, .not-prose *)) {
+  @apply mt-6 mb-3;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
 }
 
-.prose p {
-  @apply mb-6 leading-relaxed;
+@media (min-width: 768px) {
+  .prose h1:where(:not(.not-prose, .not-prose *)) {
+    font-size: 56px;
+  }
+  .prose h2:where(:not(.not-prose, .not-prose *)) {
+    font-size: 36px;
+  }
 }
 
-.prose ul,
-.prose ol {
+.prose p:where(:not(.not-prose, .not-prose *)) {
+  @apply mb-6;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.75;
+}
+
+/* the lead paragraph under each page title */
+.prose h1:where(:not(.not-prose, .not-prose *)) + p {
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+/* Lists in running text only: grids and numbered rows marked not-prose lay
+   themselves out (the old rules added gaps that showed as thick grey bars). */
+.prose ul:where(:not(.not-prose, .not-prose *)),
+.prose ol:where(:not(.not-prose, .not-prose *)) {
   @apply mb-6 ml-6 space-y-2;
 }
 
-.prose ul {
+.prose ul:where(:not(.not-prose, .not-prose *)) {
   @apply list-disc;
 }
 
-.prose ol {
-  @apply list-decimal;
+/* numbered lists: the round step tile (components/site/step-number.tsx) in
+   place of the plain 1. 2. 3., centred on each item's first line */
+.prose ol:where(:not(.not-prose, .not-prose *)) {
+  margin-left: 0;
+  padding-left: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.prose ol:where(:not(.not-prose, .not-prose *)) > li {
+  position: relative;
+  padding-left: 36px;
+  counter-increment: step;
+}
+.prose ol:where(:not(.not-prose, .not-prose *)) > li::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: calc((1lh - 24px) / 2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--k-a159103255014);
+  color: var(--k-d2c0ff);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
-.prose li {
+.prose li:where(:not(.not-prose, .not-prose *)) {
   @apply leading-relaxed;
 }
 
-.prose a {
-  @apply text-white hover:underline font-medium;
+.prose a:where(:not(.not-prose, .not-prose *)) {
+  @apply text-[var(--k-ffffff)] hover:underline font-medium;
 }
 
-.prose code {
+/* Inline code only: code inside a <pre> belongs to the code window and must
+   not get a chip on every line. */
+.prose :not(pre) > code {
   @apply bg-muted px-1.5 py-0.5 rounded text-sm font-mono;
 }
 
@@ -556,16 +632,44 @@ pre code.hljs {
   @apply border-l-4 border-muted pl-4 italic my-6;
 }
 
+/* Tables in the landing's language: no box around them, thin lines between
+   rows, small mono headers. These beat the per-page classes (rounded border
+   wrappers, grey header rows) so every table in the docs looks the same. */
+.prose div:has(> table) {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  overflow-x: auto;
+  margin-bottom: 24px;
+}
 .prose table {
-  @apply w-full border-collapse mb-6;
+  @apply w-full border-collapse mb-0;
+  border-top: 1px solid var(--gl);
+  border-bottom: 1px solid var(--gl);
+  font-size: 14.5px;
 }
-
+.prose thead tr,
+.prose tbody tr {
+  background: transparent !important;
+}
 .prose th {
-  @apply border-b border-border p-3 text-left font-semibold;
+  padding: 12px 16px 12px 0 !important;
+  border-bottom: 1px solid var(--gl) !important;
+  text-align: left;
+  font-family: var(--font-mono), JetBrains Mono, monospace;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  color: var(--k-8d899c);
 }
-
 .prose td {
-  @apply border-b border-border p-3;
+  padding: 14px 16px 14px 0 !important;
+  border-bottom: 1px solid var(--gl) !important;
+  vertical-align: top;
+  font-weight: 300;
+  color: var(--k-a6a1b5);
+}
+.prose tbody tr:last-child td {
+  border-bottom: 0 !important;
 }
 
 .prose img {
@@ -606,4 +710,533 @@ pre code.hljs {
 
 .animate-marquee:hover {
   animation-play-state: paused;
+}
+
+/* ============================================================================
+   LANDING FRAME (metigan.io, home/v4; same as the app's login)
+   Thin lines frame the page and split sidebar from content, "+" marks sit
+   where lines cross, hatched bands run under the header and above the footer.
+   Nothing is a closed box.
+   ============================================================================ */
+
+:root {
+  --gl: rgba(255, 255, 255, 0.08);
+  --cross: rgba(255, 255, 255, 0.35);
+  --hatch: rgba(196, 186, 236, 0.09);
+  --sidebar-w: 16rem;
+}
+
+.site-hb {
+  position: relative;
+  height: 32px;
+  border-bottom: 1px solid var(--gl);
+  background: repeating-linear-gradient(135deg, var(--hatch) 0 1px, transparent 1px 7px);
+}
+
+/* a "+" centred on a crossing: place it with left/top */
+.site-x {
+  position: absolute;
+  z-index: 2;
+  width: 11px;
+  height: 11px;
+  translate: -50% -50%;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--cross), var(--cross)) center / 11px 1px no-repeat,
+    linear-gradient(var(--cross), var(--cross)) center / 1px 11px no-repeat;
+}
+
+/* the arch of the "m" before a section label, as on the landing */
+.site-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--k-b9a4ff);
+}
+.site-eyebrow::before {
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: 16px;
+  height: 11px;
+  border: 4px solid #8b5cf6;
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+}
+
+/* Side notes (components/callout.tsx). Open like the grids: no box, thin lines
+   above and below, a narrow strip of the landing's hatched band on the left,
+   and the landing's eyebrow (arc + small caps) in the note's colour. */
+.doc-note {
+  --tone: #8b5cf6;
+  --tone-ink: var(--k-b9a4ff);
+  position: relative;
+  margin: 28px 0;
+  padding: 20px 0 20px 34px;
+  border-top: 1px solid var(--gl);
+  border-bottom: 1px solid var(--gl);
+}
+/* the landing's hatched band, turned on its side as a narrow strip on the left */
+.doc-note::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 12px;
+  border-right: 1px solid var(--gl);
+  background: repeating-linear-gradient(135deg, var(--hatch) 0 1px, transparent 1px 7px);
+}
+.doc-note[data-tone="tip"] {
+  --tone: #34d399;
+  --tone-ink: var(--k-7ee6be);
+}
+.doc-note[data-tone="careful"] {
+  --tone: #f5b84a;
+  --tone-ink: var(--k-warn);
+}
+.doc-note[data-tone="error"] {
+  --tone: #f87171;
+  --tone-ink: var(--k-fca5a5);
+}
+.doc-note-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tone-ink);
+}
+.doc-note-label::before {
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: 14px;
+  height: 9px;
+  border: 3.5px solid var(--tone);
+  border-bottom: 0;
+  border-radius: 7px 7px 0 0;
+}
+.doc-note-title {
+  margin: 12px 0 0;
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  color: var(--k-ffffff);
+}
+.doc-note-body {
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--k-a6a1b5);
+}
+.doc-note-label + .doc-note-body {
+  margin-top: 10px;
+}
+.doc-note-body p + p { margin-top: 8px; }
+.doc-note-body ul { margin-top: 8px; padding-left: 0; list-style: none; }
+.doc-note-body li { position: relative; margin-top: 6px; padding-left: 18px; }
+.doc-note-body li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.72em;
+  width: 6px;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--tone);
+  opacity: 0.8;
+}
+.doc-note-body a { font-weight: 500; color: var(--k-d2c0ff); }
+.doc-note-body a:hover { text-decoration: underline; }
+.doc-note-body strong { font-weight: 500; color: var(--k-ffffff); }
+.doc-note-body code {
+  border-radius: 6px;
+  background: var(--k-a255255255006);
+  padding: 2px 6px;
+  font-family: var(--font-mono), JetBrains Mono, monospace;
+  font-size: 13px;
+  color: var(--k-d6d3e0);
+}
+
+/* the landing's primary button */
+.site-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: #fff;
+  background: linear-gradient(180deg, #a47bff, #7c3aed);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -1px 0 rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(124, 58, 237, 0.6), 0 8px 24px rgba(124, 58, 237, 0.35);
+}
+.site-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: hsl(var(--foreground));
+  box-shadow: inset 0 0 0 1px var(--gl);
+}
+
+/* The landing's button hover (metigan-home-v2 .btn): lift 1px, the primary's
+   glow grows and a light sweeps across it, the ghost fills a little, a press
+   sinks back. Buttons never take the prose link underline. */
+.site-btn,
+.site-btn-ghost {
+  text-decoration: none !important;
+  transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+}
+.site-btn:hover,
+.site-btn-ghost:hover {
+  transform: translateY(-1px);
+}
+.site-btn:hover {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -1px 0 rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(124, 58, 237, 0.7), 0 12px 36px rgba(124, 58, 237, 0.5);
+}
+.site-btn-ghost:hover {
+  background: var(--k-a255255255008);
+}
+.site-btn:active,
+.site-btn-ghost:active {
+  transform: translateY(0) scale(0.98);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-btn {
+    position: relative;
+    overflow: hidden;
+  }
+  .site-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+    translate: -120% 0;
+    transition: translate 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .site-btn:hover::after {
+    translate: 120% 0;
+  }
+}
+
+/* Links laid out as blocks (cards, grid cells, list rows) don't underline
+   either; only links inside running text do. */
+.prose a:is(.flex, .block, .grid, .inline-flex):hover {
+  text-decoration: none;
+}
+
+/* The landing's cursor: a white arrow tagged "You" with a purple ripple on
+   each click (components/site/site-cursor.tsx). Mouse only; text fields and
+   code keep the I-beam. */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+html.has-cursor input,
+html.has-cursor textarea,
+html.has-cursor select,
+html.has-cursor pre,
+html.has-cursor pre *,
+html.has-cursor [contenteditable=""],
+html.has-cursor [contenteditable="true"] {
+  cursor: auto !important;
+}
+.site-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9999;
+  width: 24px;
+  height: 24px;
+  margin: -3px 0 0 -4px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+  will-change: transform;
+}
+.site-cursor svg {
+  display: block;
+  position: relative;
+}
+.site-tag {
+  position: absolute;
+  left: 18px;
+  top: 20px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: #7c3aed;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.45);
+}
+.site-click {
+  position: absolute;
+  left: -15px;
+  top: -16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 99px;
+  border: 2.5px solid #a78bfa;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.55), rgba(139, 92, 246, 0.15) 55%, rgba(139, 92, 246, 0) 72%);
+  box-shadow: 0 0 18px rgba(139, 92, 246, 0.45);
+  opacity: 0;
+  scale: 0.3;
+}
+.site-click.go {
+  animation: siteClick 0.9s ease-out;
+}
+@keyframes siteClick {
+  0% { opacity: 0.95; scale: 0.3; }
+  100% { opacity: 0; scale: 1.6; }
+}
+
+/* The landing's closing call to action (components/site/final-cta.tsx) */
+.silver {
+  background: linear-gradient(180deg, var(--k-ffffff) 30%, var(--k-a7a2b8) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.site-cta {
+  overflow: hidden;
+  padding: 112px 0 104px;
+  border-bottom: 1px solid var(--gl);
+}
+.site-cta-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 72% 115% at 50% 118%, #8b5cf6 0%, #7444e6 14%, #5a2ec2 26%, #3b1a80 40%, #241250 54%, #140c26 70%, rgba(17, 16, 22, 0) 100%);
+  -webkit-mask-image: radial-gradient(ellipse 58% 50% at 50% 50%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 58% 50% at 50% 50%, #000 30%, transparent 100%);
+}
+.site-cta-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  background-image: linear-gradient(var(--k-a2552552550035) 1px, transparent 1px), linear-gradient(90deg, var(--k-a2552552550035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 55% 60% at 50% 45%, #000 10%, transparent 75%);
+  mask-image: radial-gradient(ellipse 55% 60% at 50% 45%, #000 10%, transparent 75%);
+}
+.site-cta-m {
+  position: absolute;
+  left: 50%;
+  bottom: -150px;
+  width: 640px;
+  height: 524px;
+  max-width: none;
+  transform: translateX(-50%);
+  color: var(--k-ffffff);
+  opacity: 0.07;
+  -webkit-mask-image: radial-gradient(ellipse 50% 60% at 50% 40%, #000 30%, transparent 90%);
+  mask-image: radial-gradient(ellipse 50% 60% at 50% 40%, #000 30%, transparent 90%);
+}
+@media (max-width: 760px) {
+  .site-cta { padding: 72px 0 64px; }
+  .site-cta-m { width: 420px; height: 344px; bottom: -110px; }
+}
+
+/* windows that run on and fade out at the bottom (no bottom edge) */
+.site-fade {
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 72px), transparent);
+  mask-image: linear-gradient(180deg, #000 calc(100% - 72px), transparent);
+}
+
+/* ============================================================================
+   COLOR TOKENS
+   Named after their night value, as on the landing (metigan-home-v2,
+   src/index.css): night is the original design, light is the landing's own
+   light value where it has one, or the login's (metigan-mvp, auth-shell.css).
+   Text on colour that must stay white (purple buttons) does not use them.
+   ============================================================================ */
+
+:root {
+  --k-ffffff: #ffffff;
+  --k-0b0a10: #0b0a10;
+  --k-1e1033: #1e1033;
+  --k-34d399: #34d399;
+  --k-4e4a5c: #4e4a5c;
+  --k-6f6a80: #6f6a80;
+  --k-7c3aed: #7c3aed;
+  --k-7ee6be: #7ee6be;
+  --k-8b5cf6: #8b5cf6;
+  --k-8d899c: #8d899c;
+  --k-958fa6: #958fa6;
+  --k-a47bff: #a47bff;
+  --k-a6a1b5: #a6a1b5;
+  --k-a7a2b8: #a7a2b8;
+  --k-a9a5b6: #a9a5b6;
+  --k-b9a4ff: #b9a4ff;
+  --k-b9b5c6: #b9b5c6;
+  --k-c9c5d6: #c9c5d6;
+  --k-cdb8ff: #cdb8ff;
+  --k-d2c0ff: #d2c0ff;
+  --k-d6d3e0: #d6d3e0;
+  --k-d9d3ea: #d9d3ea;
+  --k-ece6ff: #ece6ff;
+  --k-edeaf5: #edeaf5;
+  --k-9ee6c4: #9ee6c4;
+  --k-f87171: #f87171;
+  --k-fca5a5: #fca5a5;
+  --k-warn: #f5c46b;
+  --k-fcd34d: #fcd34d;
+  --k-a000035: rgba(0, 0, 0, 0.35);
+  --k-a159103255007: rgba(159, 103, 255, 0.07);
+  --k-a159103255014: rgba(159, 103, 255, 0.14);
+  --k-a159103255018: rgba(159, 103, 255, 0.18);
+  --k-a248113113007: rgba(248, 113, 113, 0.07);
+  --k-a248113113012: rgba(248, 113, 113, 0.12);
+  --k-a25221177006: rgba(252, 211, 77, 0.06);
+  --k-a52211153007: rgba(52, 211, 153, 0.07);
+  --k-a52211153012: rgba(52, 211, 153, 0.12);
+  --k-a2552552550025: rgba(255, 255, 255, 0.025);
+  --k-a2552552550035: rgba(255, 255, 255, 0.035);
+  --k-a255255255004: rgba(255, 255, 255, 0.04);
+  --k-a255255255006: rgba(255, 255, 255, 0.06);
+  --k-a255255255007: rgba(255, 255, 255, 0.07);
+  --k-a255255255008: rgba(255, 255, 255, 0.08);
+  --k-a25525525501: rgba(255, 255, 255, 0.1);
+  --k-a255255255012: rgba(255, 255, 255, 0.12);
+  --k-a25525525502: rgba(255, 255, 255, 0.2);
+  --k-a25525525507: rgba(255, 255, 255, 0.7);
+}
+
+.light {
+  --k-ffffff: #0f0f0f;
+  --k-0b0a10: #ffffff;
+  --k-1e1033: #f1ecf9;
+  --k-34d399: #10b981;
+  --k-4e4a5c: #b5b1c0;
+  --k-6f6a80: #918da1;
+  --k-7c3aed: #7c3aed;
+  --k-7ee6be: #047857;
+  --k-8b5cf6: #8b5cf6;
+  --k-8d899c: #736f84;
+  --k-958fa6: #6b647e;
+  --k-a47bff: #a47bff;
+  --k-a6a1b5: #5b556c;
+  --k-a7a2b8: #58526b;
+  --k-a9a5b6: #595468;
+  --k-b9a4ff: #7860c7;
+  --k-b9b5c6: #494458;
+  --k-c9c5d6: #393449;
+  --k-cdb8ff: #7f60c7;
+  --k-d2c0ff: #7e60c7;
+  --k-d6d3e0: #2e2a3b;
+  --k-d9d3ea: #8b82a6;
+  --k-ece6ff: #14101e;
+  --k-edeaf5: #181226;
+  --k-9ee6c4: #2caa6f;
+  --k-f87171: #dc2626;
+  --k-fca5a5: #b91c1c;
+  --k-warn: #b45309;
+  --k-fcd34d: #b45309;
+  --k-a000035: rgba(40, 24, 90, 0.087);
+  --k-a159103255007: rgba(139, 92, 246, 0.045);
+  --k-a159103255014: rgba(139, 92, 246, 0.08);
+  --k-a159103255018: rgba(139, 92, 246, 0.1);
+  --k-a248113113007: rgba(220, 38, 38, 0.045);
+  --k-a248113113012: rgba(220, 38, 38, 0.08);
+  --k-a25221177006: rgba(234, 179, 8, 0.07);
+  --k-a52211153007: rgba(16, 185, 129, 0.06);
+  --k-a52211153012: rgba(16, 185, 129, 0.12);
+  --k-a2552552550025: rgba(20, 16, 40, 0.028);
+  --k-a2552552550035: rgba(20, 16, 40, 0.039);
+  --k-a255255255004: rgba(20, 16, 40, 0.044);
+  --k-a255255255006: rgba(20, 16, 40, 0.066);
+  --k-a255255255007: rgba(20, 16, 40, 0.077);
+  --k-a255255255008: rgba(20, 16, 40, 0.088);
+  --k-a25525525501: rgba(20, 16, 40, 0.11);
+  --k-a255255255012: rgba(20, 16, 40, 0.132);
+  --k-a25525525502: rgba(20, 16, 40, 0.22);
+  --k-a25525525507: rgba(20, 16, 40, 0.77);
+
+  /* the frame: guides, "+" marks and hatched bands in ink (login values) */
+  --gl: rgba(11, 10, 16, 0.08);
+  --cross: rgba(11, 10, 16, 0.3);
+  --hatch: rgba(91, 70, 160, 0.13);
+}
+
+/* light: page text in the landing's ink instead of the night greys */
+.light .prose-invert {
+  --tw-prose-invert-body: #393449;
+  --tw-prose-invert-headings: #14101e;
+  --tw-prose-invert-lead: #5b556c;
+  --tw-prose-invert-links: #7860c7;
+  --tw-prose-invert-bold: #14101e;
+  --tw-prose-invert-counters: #6b647e;
+  --tw-prose-invert-bullets: #b5b1c0;
+  --tw-prose-invert-hr: rgba(11, 10, 16, 0.08);
+  --tw-prose-invert-quotes: #14101e;
+  --tw-prose-invert-quote-borders: #dddae3;
+  --tw-prose-invert-captions: #6b647e;
+  --tw-prose-invert-kbd: #14101e;
+  --tw-prose-invert-code: #14101e;
+  --tw-prose-invert-pre-code: #393449;
+  --tw-prose-invert-pre-bg: transparent;
+  --tw-prose-invert-th-borders: #dddae3;
+  --tw-prose-invert-td-borders: #ebe8f0;
+}
+
+/* light: accent words in a calmer violet (the night version runs lilac to purple) */
+.light .text-gradient-brand {
+  background-image: linear-gradient(100deg, #8a76c4 0%, #7b62c9 55%, #7452d0 100%);
+}
+
+/* light: the closing CTA keeps one soft purple light instead of the
+   night-sky ramp, and the solid "m" gives way to a drafted one (landing) */
+.light .site-cta-bg {
+  background: radial-gradient(ellipse 72% 115% at 50% 118%, rgba(139, 92, 246, 0.18) 0%, rgba(139, 92, 246, 0.08) 30%, rgba(139, 92, 246, 0.02) 55%, transparent 75%);
+}
+.site-cta-m-draft { display: none; overflow: visible; }
+.light .site-cta-m:not(.site-cta-m-draft) { display: none; }
+.light .site-cta-m-draft {
+  display: block;
+  opacity: 1;
+  width: 440px;
+  height: 360px;
+  bottom: 0;
+  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 96%);
+  mask-image: linear-gradient(180deg, #000 55%, transparent 96%);
+}
+.site-cta-m-draft .cmd-front { fill: rgba(139, 92, 246, 0.05); stroke: rgba(124, 58, 237, 0.45); stroke-width: 1.25; }
+.site-cta-m-draft .cmd-guide * { fill: none; stroke: rgba(20, 16, 40, 0.07); stroke-width: 1; stroke-dasharray: 2 6; }
+@media (max-width: 760px) {
+  .light .site-cta-m-draft { width: 300px; height: 246px; }
+}
+
+/* light: the cursor's shadow is lighter on the pale page (login) */
+.light .site-cursor { filter: drop-shadow(0 2px 4px rgba(40, 24, 90, 0.25)); }
+.light ::selection { background: rgba(124, 58, 237, 0.18); }
+
+/* the device switched light/dark: colours ease for a moment instead of
+   jumping (ThemeFade in components/theme-provider.tsx adds the class) */
+html.theming,
+html.theming *,
+html.theming *::before,
+html.theming *::after {
+  transition: background-color 0.6s ease, color 0.6s ease, border-color 0.6s ease, box-shadow 0.6s ease, fill 0.6s ease, stroke 0.6s ease !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.theming,
+  html.theming * { transition: none !important; }
 }

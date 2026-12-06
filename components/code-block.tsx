@@ -1,13 +1,30 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useState } from "react"
 import { Copy, Check } from "lucide-react"
-import { toast } from "sonner"
+import hljs from "highlight.js/lib/core"
+import typescript from "highlight.js/lib/languages/typescript"
+import javascript from "highlight.js/lib/languages/javascript"
+import bash from "highlight.js/lib/languages/bash"
+import json from "highlight.js/lib/languages/json"
+import xml from "highlight.js/lib/languages/xml"
+import css from "highlight.js/lib/languages/css"
+import python from "highlight.js/lib/languages/python"
+import php from "highlight.js/lib/languages/php"
+import java from "highlight.js/lib/languages/java"
+import go from "highlight.js/lib/languages/go"
 import { cn } from "@/lib/utils"
-import { useTheme } from "next-themes"
 
-// Importar CSS do highlight.js
-import "highlight.js/styles/atom-one-light.css"
+hljs.registerLanguage("typescript", typescript)
+hljs.registerLanguage("javascript", javascript)
+hljs.registerLanguage("bash", bash)
+hljs.registerLanguage("json", json)
+hljs.registerLanguage("html", xml)
+hljs.registerLanguage("css", css)
+hljs.registerLanguage("python", python)
+hljs.registerLanguage("php", php)
+hljs.registerLanguage("java", java)
+hljs.registerLanguage("go", go)
 
 interface CodeBlockProps {
   code: string
@@ -17,91 +34,71 @@ interface CodeBlockProps {
   fileName?: string
 }
 
-export function CodeBlock({ code, language, className, showLineNumbers = true, fileName }: CodeBlockProps) {
-  const codeRef = useRef<HTMLElement>(null)
-  const [copied, setCopied] = useState(false)
-  const [isHighlighted, setIsHighlighted] = useState(false)
-  const [mounted, setMounted] = useState(false)
-  const { theme } = useTheme()
-  const isDark = theme === "dark"
+const escapeHtml = (text: string) =>
+  text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
 
-  // Garantir que só renderize diferenças após mount para evitar hydration mismatch
-  useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  useEffect(() => {
-    // Carregar e aplicar highlighting apenas no cliente
-    if (typeof window === "undefined" || !mounted) return
-
-    const highlightCode = async () => {
-      try {
-        // Importar dinamicamente apenas no cliente
-        const hljs = (await import("highlight.js")).default
-        
-        // Carregar linguagens dinamicamente (com cache para não recarregar)
-        if (!isHighlighted) {
-          const languages = await Promise.all([
-            import("highlight.js/lib/languages/typescript"),
-            import("highlight.js/lib/languages/javascript"),
-            import("highlight.js/lib/languages/bash"),
-            import("highlight.js/lib/languages/json"),
-            import("highlight.js/lib/languages/xml"),
-            import("highlight.js/lib/languages/css"),
-            import("highlight.js/lib/languages/python"),
-            import("highlight.js/lib/languages/php"),
-            import("highlight.js/lib/languages/java"),
-            import("highlight.js/lib/languages/go"),
-          ])
-
-          // Registrar linguagens apenas uma vez
-          hljs.registerLanguage("typescript", languages[0].default)
-          hljs.registerLanguage("javascript", languages[1].default)
-          hljs.registerLanguage("bash", languages[2].default)
-          hljs.registerLanguage("json", languages[3].default)
-          hljs.registerLanguage("html", languages[4].default)
-          hljs.registerLanguage("css", languages[5].default)
-          hljs.registerLanguage("python", languages[6].default)
-          hljs.registerLanguage("php", languages[7].default)
-          hljs.registerLanguage("java", languages[8].default)
-          hljs.registerLanguage("go", languages[9].default)
-          
-          setIsHighlighted(true)
-        }
-
-        // Sempre reaplicar highlighting quando code ou language mudarem
-        if (codeRef.current) {
-          // Remover highlight anterior antes de reaplicar
-          delete codeRef.current.dataset.highlighted
-          // Limpar classes de highlight anteriores
-          codeRef.current.textContent = code
-          hljs.highlightElement(codeRef.current)
-        }
-      } catch (error) {
-        console.error("Error loading highlight.js:", error)
-      }
+// Highlighted HTML split into one string per line. A token that spans lines
+// (a block comment, a template string) is closed at each line end and opened
+// again on the next line, so every line stands on its own.
+function highlightLines(code: string, language: string): string[] {
+  const html = hljs.getLanguage(language)
+    ? hljs.highlight(code, { language, ignoreIllegals: true }).value
+    : escapeHtml(code)
+  const lines: string[] = []
+  const open: string[] = []
+  let line = ""
+  for (const part of html.split(/(<span[^>]*>|<\/span>|\n)/)) {
+    if (!part) continue
+    if (part === "\n") {
+      lines.push(line + "</span>".repeat(open.length))
+      line = open.join("")
+    } else if (part.startsWith("<span")) {
+      open.push(part)
+      line += part
+    } else if (part === "</span>") {
+      open.pop()
+      line += part
+    } else {
+      line += part
     }
+  }
+  lines.push(line + "</span>".repeat(open.length))
+  return lines
+}
 
-    highlightCode()
-  }, [code, language, isHighlighted, mounted])
+// Colours and line numbers are worked out while rendering, on the server too,
+// so code arrives coloured. Long lines wrap inside the window instead of
+// scrolling, and each number sits on the first row of its line.
+export function CodeBlock({ code, language, className, showLineNumbers = true, fileName }: CodeBlockProps) {
+  const [copied, setCopied] = useState<"idle" | "copied" | "failed">("idle")
+  const lines = highlightLines(code, language)
 
   const copyToClipboard = async () => {
     try {
-      await navigator.clipboard.writeText(code)
-      setCopied(true)
-      toast.success("Code copied to clipboard!")
-
-      setTimeout(() => {
-        setCopied(false)
-      }, 2000)
+      try {
+        await navigator.clipboard.writeText(code)
+      } catch {
+        // Where the Clipboard API is refused (embedded browsers, http pages),
+        // fall back to a hidden textarea and the copy command.
+        const area = document.createElement("textarea")
+        area.value = code
+        area.setAttribute("readonly", "")
+        area.style.cssText = "position:fixed;opacity:0;pointer-events:none"
+        document.body.appendChild(area)
+        area.select()
+        const ok = document.execCommand("copy")
+        area.remove()
+        if (!ok) throw new Error("copy command refused")
+      }
+      // The button itself says it worked; no toast.
+      setCopied("copied")
     } catch (err) {
-      toast.error("Failed to copy code")
+      setCopied("failed")
       console.error("Failed to copy: ", err)
     }
+    setTimeout(() => setCopied("idle"), 2000)
   }
 
-  // Dividir o código em linhas para numeração
-  const codeLines = code.split("\n")
 
   // Determinar o rótulo da linguagem para exibição
   const languageLabels: Record<string, string> = {
@@ -115,165 +112,31 @@ export function CodeBlock({ code, language, className, showLineNumbers = true, f
 
   const displayLanguage = languageLabels[language] || language.charAt(0).toUpperCase() + language.slice(1)
 
-  // Estilos personalizados para o tema escuro - estilo Resend
-  const darkCustomStyles = `
-    .dark .hljs {
-      background: transparent !important;
-      color: #e6edf3 !important;
-    }
-    .dark .hljs-keyword,
-    .dark .hljs-selector-tag,
-    .dark .hljs-built_in {
-      color: #ff7b72;
-      font-weight: 500;
-    }
-    .dark .hljs-string,
-    .dark .hljs-template-string {
-      color: #a5d6ff;
-    }
-    .dark .hljs-title.function_,
-    .dark .hljs-function {
-      color: #d2a8ff;
-      font-weight: 500;
-    }
-    .dark .hljs-attr,
-    .dark .hljs-name,
-    .dark .hljs-tag {
-      color: #79c0ff;
-    }
-    .dark .hljs-selector-class,
-    .dark .hljs-selector-id {
-      color: #ffa657;
-    }
-    .dark .hljs-comment,
-    .dark .hljs-quote {
-      color: #8b949e;
-      font-style: italic;
-    }
-    .dark .hljs-variable,
-    .dark .hljs-template-variable {
-      color: #ffa657;
-    }
-    .dark .hljs-literal,
-    .dark .hljs-number {
-      color: #79c0ff;
-    }
-    .dark .hljs-title,
-    .dark .hljs-class .hljs-title {
-      color: #79c0ff;
-      font-weight: 500;
-    }
-    .dark .hljs-section,
-    .dark .hljs-property {
-      color: #79c0ff;
-    }
-    .dark .hljs-punctuation {
-      color: #e6edf3;
-    }
-    .dark .hljs-operator {
-      color: #ff7b72;
-    }
-    .dark .hljs-regexp {
-      color: #a5d6ff;
-    }
-    .dark .hljs-meta {
-      color: #8b949e;
-    }
-    .dark .hljs-deletion {
-      background-color: rgba(248,81,73,.16);
-      color: #f85149;
-    }
-    .dark .hljs-addition {
-      background-color: rgba(63,185,80,.16);
-      color: #3fb950;
-    }
-  `
-
-  // Estilos personalizados para o tema claro - estilo moderno
-  const lightCustomStyles = `
-    .hljs {
-      background: transparent !important;
-      color: #24292f !important;
-    }
-    .hljs-keyword,
-    .hljs-selector-tag,
-    .hljs-built_in {
-      color: #cf222e;
-      font-weight: 600;
-    }
-    .hljs-string,
-    .hljs-template-string {
-      color: #0a3069;
-    }
-    .hljs-title.function_,
-    .hljs-function {
-      color: #8250df;
-      font-weight: 600;
-    }
-    .hljs-attr,
-    .hljs-name,
-    .hljs-tag {
-      color: #1168e3;
-    }
-    .hljs-selector-class,
-    .hljs-selector-id {
-      color: #953800;
-    }
-    .hljs-comment,
-    .hljs-quote {
-      color: #656d76;
-      font-style: italic;
-    }
-    .hljs-variable,
-    .hljs-template-variable {
-      color: #953800;
-    }
-    .hljs-literal,
-    .hljs-number {
-      color: #0550ae;
-      font-weight: 500;
-    }
-    .hljs-title,
-    .hljs-class .hljs-title {
-      color: #8250df;
-      font-weight: 600;
-    }
-    .hljs-section,
-    .hljs-property {
-      color: #1168e3;
-    }
-    .hljs-punctuation {
-      color: #24292f;
-    }
-    .hljs-operator {
-      color: #cf222e;
-    }
-    .hljs-regexp {
-      color: #1168e3;
-    }
-    .hljs-meta {
-      color: #656d76;
-    }
-    .hljs-deletion {
-      background-color: #ffebe9;
-      color: #82071e;
-    }
-    .hljs-addition {
-      background-color: #dafbe1;
-      color: #1a7f37;
-    }
+  // The landing's code colours (metigan.io code window): soft grey text,
+  // violet keywords, green strings, dim line numbers. Tokens, so light mode
+  // (device in light) gets the landing's light values.
+  const codeStyles = `
+    .hljs-keyword, .hljs-selector-tag, .hljs-built_in, .hljs-operator { color: var(--k-cdb8ff); }
+    .hljs-string, .hljs-template-string, .hljs-regexp { color: var(--k-9ee6c4); }
+    .hljs-title.function_, .hljs-function, .hljs-title, .hljs-class .hljs-title { color: var(--k-ece6ff); }
+    .hljs-attr, .hljs-name, .hljs-tag, .hljs-section, .hljs-property { color: var(--k-c9c5d6); }
+    .hljs-literal, .hljs-number, .hljs-variable, .hljs-template-variable, .hljs-selector-class, .hljs-selector-id { color: var(--k-d2c0ff); }
+    .hljs-comment, .hljs-quote, .hljs-meta { color: var(--k-6f6a80); font-style: normal; }
+    .hljs-punctuation { color: var(--k-a9a5b6); }
+    .hljs-deletion { background-color: var(--k-a248113113012); color: var(--k-fca5a5); }
+    .hljs-addition { background-color: var(--k-a52211153012); color: var(--k-7ee6be); }
   `
 
   return (
-    <div className={cn("overflow-hidden rounded-lg border shadow-sm my-4", className, mounted && isDark && "dark:border-gray-700")}>
+    <div className={cn("not-prose my-5 overflow-hidden rounded-[16px] bg-[var(--k-0b0a10)] shadow-[inset_0_0_0_1px_var(--k-a255255255007)]", className)}>
       {/* Estilos personalizados */}
-      <style dangerouslySetInnerHTML={{ __html: mounted && isDark ? darkCustomStyles : lightCustomStyles }} />
+      <style dangerouslySetInnerHTML={{ __html: codeStyles }} />
 
       {/* Cabeçalho do bloco de código */}
-      <div className="flex items-center justify-between px-4 py-2 bg-transparent border-b border-gray-700">
+      <div className="flex items-center justify-between gap-3 border-b border-[var(--k-a255255255006)] px-3 py-2.5">
         <div className="flex items-center space-x-2">
-          {fileName && (
-            <span className="text-xs font-medium text-gray-400 mr-2 flex items-center">
+          {fileName && fileName !== displayLanguage && (
+            <span className="mr-1 flex items-center pl-1 font-mono text-[12px] text-[var(--k-8d899c)]">
               <svg className="w-3.5 h-3.5 mr-1" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path
                   d="M13 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V9L13 2Z"
@@ -293,24 +156,28 @@ export function CodeBlock({ code, language, className, showLineNumbers = true, f
               {fileName}
             </span>
           )}
-          <span className="text-xs font-medium text-gray-400 px-2 py-1 rounded-md bg-gray-700">
+          <span className="inline-flex h-[26px] items-center rounded-full bg-[var(--k-a255255255006)] px-3 text-[12px] font-medium text-[var(--k-d6d3e0)]">
             {displayLanguage}
           </span>
         </div>
         <button
           onClick={copyToClipboard}
-          className="p-1.5 rounded-md hover:bg-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-opacity-50 group"
+          className="group inline-flex h-[26px] items-center rounded-full px-2.5 transition-colors hover:bg-[var(--k-a255255255006)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--k-8b5cf6)]"
           aria-label="Copy code"
         >
-          {copied ? (
-            <div className="flex items-center">
-              <Check className="h-4 w-4 text-green-500" />
-              <span className="ml-1.5 text-xs text-green-500">Copied!</span>
+          {copied === "copied" ? (
+            <div className="flex items-center" role="status">
+              <Check className="h-3.5 w-3.5 text-[var(--k-7ee6be)]" />
+              <span className="ml-1.5 text-[12px] text-[var(--k-7ee6be)]">Copied</span>
+            </div>
+          ) : copied === "failed" ? (
+            <div className="flex items-center" role="status">
+              <span className="text-[12px] text-[var(--k-fca5a5)]">Couldn&apos;t copy</span>
             </div>
           ) : (
             <div className="flex items-center">
-              <Copy className="h-4 w-4 text-gray-400 group-hover:text-gray-300" />
-              <span className="ml-1.5 text-xs text-gray-400 group-hover:text-gray-300">
+              <Copy className="h-3.5 w-3.5 text-[var(--k-8d899c)] group-hover:text-[var(--k-ffffff)]" />
+              <span className="ml-1.5 text-[12px] text-[var(--k-8d899c)] group-hover:text-[var(--k-ffffff)]">
                 Copy
               </span>
             </div>
@@ -318,28 +185,26 @@ export function CodeBlock({ code, language, className, showLineNumbers = true, f
         </button>
       </div>
 
-      {/* Conteúdo do código com numeração de linha opcional */}
-      <div className="relative overflow-auto">
-        {showLineNumbers && (
-          <div className="absolute left-0 top-0 bottom-0 flex flex-col py-4 pr-3 pl-4 text-right bg-transparent border-r border-gray-700 select-none z-10">
-            {codeLines.map((_, i) => (
-              <div key={i} className="text-xs text-gray-500 leading-5 select-none">
-                {i + 1}
-              </div>
-            ))}
-          </div>
-        )}
-        <pre
-          className={cn(
-            "overflow-x-auto p-4 text-sm bg-transparent",
-            showLineNumbers && "pl-[3.5rem]"
-          )}
-        >
-          <code ref={codeRef} className={`language-${language}`}>
-            {code}
-          </code>
-        </pre>
-      </div>
+      {/* Code: one row per line, the number beside it, long lines wrap */}
+      <pre className="!m-0 bg-transparent !px-0 py-5 font-mono text-[13px] leading-[1.85] text-[var(--k-a9a5b6)]">
+        <code className={`language-${language} grid grid-cols-[auto_1fr]`}>
+          {lines.map((html, i) => (
+            <div key={i} className="contents">
+              {showLineNumbers ? (
+                <span aria-hidden className="select-none pl-4 pr-4 text-right text-[12px] leading-[calc(13px*1.85)] text-[var(--k-4e4a5c)]">
+                  {i + 1}
+                </span>
+              ) : (
+                <span className="pl-5" />
+              )}
+              <span
+                className="whitespace-pre-wrap break-words pl-[2ch] pr-5 -indent-[2ch]"
+                dangerouslySetInnerHTML={{ __html: html || "\u200b" }}
+              />
+            </div>
+          ))}
+        </code>
+      </pre>
     </div>
   )
 }

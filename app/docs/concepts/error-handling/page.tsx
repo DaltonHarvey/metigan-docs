@@ -1,27 +1,26 @@
 ﻿import { CodeBlock } from "@/components/code-block"
 import { Callout } from "@/components/callout"
-import Link from "next/link"
 
 export default function ErrorHandlingPage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4 pb-6 border-b">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Error Handling</h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Error handling</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Learn how to handle errors effectively when working with the Metigan API. This guide covers 
-          error types, response formats, and best practices for robust error handling.
+          error types, response formats, and best practices for handling errors.
         </p>
       </div>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Error Response Types</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Error response types</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           Metigan API uses consistent error response formats to help you handle errors gracefully:
         </p>
 
         <div className="space-y-6">
           <div>
-            <h3 className="text-xl font-semibold mb-4">API Error Response</h3>
+            <h3 className="text-xl font-semibold mb-4">API error response</h3>
             <CodeBlock
               language="typescript"
               fileName="error-response.ts"
@@ -51,7 +50,7 @@ interface ApiErrorResponse {
           </div>
 
           <div>
-            <h3 className="text-xl font-semibold mb-4">Validation Error Response</h3>
+            <h3 className="text-xl font-semibold mb-4">Validation error response</h3>
             <CodeBlock
               language="typescript"
               fileName="validation-error.ts"
@@ -88,7 +87,7 @@ interface ValidationErrorResponse {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Handling Errors</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Handling errors</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           Here's how to properly handle errors in your application:
         </p>
@@ -114,7 +113,7 @@ async function sendEmailWithErrorHandling() {
 
     // Check if the response indicates success
     if ('success' in result && result.success === true) {
-      console.log('âœ… Email sent successfully!');
+      console.log('Email sent successfully!');
       console.log('Tracking ID:', result.successfulEmails[0]?.trackingId);
       return result;
     } else {
@@ -136,16 +135,16 @@ function handleApiError(error: EmailApiResponse) {
 
   switch (error.error) {
     case 'invalid_api_key':
-      console.error('âŒ Authentication failed. Check your API key.');
+      console.error('Authentication failed. Check your API key.');
       break;
     
     case 'rate_limit_exceeded':
-      console.error('âŒ Rate limit exceeded. Please wait before retrying.');
+      console.error('Rate limit exceeded. Please wait before retrying.');
       // Implement retry logic with exponential backoff
       break;
     
     case 'validation_error':
-      console.error('âŒ Validation error:', error.message);
+      console.error('Validation error:', error.message);
       if ('validationErrors' in error && error.validationErrors) {
         error.validationErrors.forEach(err => {
           console.error(\`  - \${err.field}: \${err.message}\`);
@@ -154,17 +153,17 @@ function handleApiError(error: EmailApiResponse) {
       break;
     
     case 'insufficient_quota':
-      console.error('âŒ Insufficient quota. Please upgrade your plan.');
+      console.error('Insufficient quota. Please upgrade your plan.');
       break;
     
     default:
-      console.error('âŒ API Error:', error.error, error.message);
+      console.error('API Error:', error.error, error.message);
   }
 }
 
 function handleException(error: unknown) {
   if (error instanceof Error) {
-    console.error('âŒ Exception:', error.message);
+    console.error('Exception:', error.message);
     
     // Check for network errors
     if (error.message.includes('network') || error.message.includes('fetch')) {
@@ -176,54 +175,54 @@ function handleException(error: unknown) {
       console.error('Request timeout. The server may be overloaded.');
     }
   } else {
-    console.error('âŒ Unknown error:', error);
+    console.error('Unknown error:', error);
   }
 }`}
         />
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Error Codes Reference</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Error codes reference</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           Common error codes you may encounter:
         </p>
 
-        <div className="overflow-hidden rounded-lg border-2">
+        <div className="overflow-hidden rounded-lg border">
           <table className="w-full">
             <thead>
               <tr className="border-b bg-muted">
-                <th className="px-6 py-4 text-left font-semibold">Error Code</th>
-                <th className="px-6 py-4 text-left font-semibold">HTTP Status</th>
+                <th className="px-6 py-4 text-left font-semibold">Error code</th>
+                <th className="px-6 py-4 text-left font-semibold">HTTP status</th>
                 <th className="px-6 py-4 text-left font-semibold">Description</th>
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b hover:bg-muted/30 transition-colors">
+              <tr className="border-b transition-colors">
                 <td className="px-6 py-4 font-mono text-sm">invalid_api_key</td>
                 <td className="px-6 py-4 text-sm">401</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">The API key is invalid or missing</td>
               </tr>
-              <tr className="border-b hover:bg-muted/30 transition-colors">
+              <tr className="border-b transition-colors">
                 <td className="px-6 py-4 font-mono text-sm">validation_error</td>
                 <td className="px-6 py-4 text-sm">400</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">Request validation failed</td>
               </tr>
-              <tr className="border-b hover:bg-muted/30 transition-colors">
+              <tr className="border-b transition-colors">
                 <td className="px-6 py-4 font-mono text-sm">rate_limit_exceeded</td>
                 <td className="px-6 py-4 text-sm">429</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">Rate limit exceeded</td>
               </tr>
-              <tr className="border-b hover:bg-muted/30 transition-colors">
+              <tr className="border-b transition-colors">
                 <td className="px-6 py-4 font-mono text-sm">insufficient_quota</td>
                 <td className="px-6 py-4 text-sm">402</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">Email quota exceeded</td>
               </tr>
-              <tr className="border-b hover:bg-muted/30 transition-colors">
+              <tr className="border-b transition-colors">
                 <td className="px-6 py-4 font-mono text-sm">server_error</td>
                 <td className="px-6 py-4 text-sm">500</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">Internal server error</td>
               </tr>
-              <tr className="hover:bg-muted/30 transition-colors">
+              <tr className="">
                 <td className="px-6 py-4 font-mono text-sm">service_unavailable</td>
                 <td className="px-6 py-4 text-sm">503</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">Service temporarily unavailable</td>
@@ -234,7 +233,7 @@ function handleException(error: unknown) {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Retry Logic</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Retry logic</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           For transient errors like rate limits or network issues, implement retry logic with exponential backoff:
         </p>
@@ -285,10 +284,9 @@ function handleException(error: unknown) {
         />
       </section>
 
-      <Callout variant="warning" title="Important">
+      <Callout variant="warning">
         <p>
-          Always validate and sanitize user input before sending API requests. Never expose API keys 
-          in client-side code. Use environment variables to store your API keys securely.
+          Validate and sanitize user input before it goes into an API request. Keep API keys in environment variables, never in client-side code.
         </p>
       </Callout>
     </div>

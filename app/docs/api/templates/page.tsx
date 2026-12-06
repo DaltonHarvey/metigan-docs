@@ -14,7 +14,7 @@ export default function TemplatesApiPage() {
       </div>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Create Template</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Create template</h2>
         <CodeBlock
           language="typescript"
           fileName="create-template.ts"
@@ -58,7 +58,7 @@ console.log('Template created with ID:', template.id);`}
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Use Template</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Use template</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           Send emails using a template ID. Learn more in the <Link href="/docs/api/email" className="text-primary hover:underline font-medium">Email API documentation</Link>.
         </p>
@@ -75,10 +75,9 @@ const result = await metigan.email.sendEmail({
         />
       </section>
 
-      <Callout variant="tip" title="Template Variables">
+      <Callout variant="note">
         <p>
-          Templates support variables using <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">{"{{variableName}}"}</code> syntax. 
-          These variables are replaced when sending emails. See the <Link href="/docs/api/email" className="text-primary hover:underline font-medium">Email API</Link> for details.
+          Write variables as <code>{"{{variableName}}"}</code>. They are replaced when the email is sent; see the <Link href="/docs/api/email">Email API</Link>.
         </p>
       </Callout>
     </div>

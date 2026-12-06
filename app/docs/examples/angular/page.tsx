@@ -5,7 +5,7 @@ export default function AngularExamplesPage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4 pb-6 border-b">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Angular Examples</h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Angular examples</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Angular integration examples using the Metigan SDK. Learn how to send emails, manage contacts, 
           forms, and audiences in your Angular applications using RxJS Observables.
@@ -24,7 +24,7 @@ yarn add @metigan/angular`}
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Module Configuration</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Module configuration</h2>
         <CodeBlock
           language="typescript"
           fileName="app.module.ts"
@@ -54,7 +54,7 @@ export class AppModule { }`}
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Basic Component Usage</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Basic component usage</h2>
         <CodeBlock
           language="typescript"
           fileName="email.component.ts"
@@ -115,7 +115,7 @@ export class EmailComponent implements OnInit {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Using Async Pipe</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Using async pipe</h2>
         <CodeBlock
           language="typescript"
           fileName="contacts.component.ts"
@@ -156,7 +156,7 @@ export class ContactsComponent implements OnInit {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Form Submission</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Form submission</h2>
         <CodeBlock
           language="typescript"
           fileName="form.component.ts"
@@ -227,7 +227,7 @@ export class ContactFormComponent {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Creating Contacts</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Creating contacts</h2>
         <CodeBlock
           language="typescript"
           fileName="create-contact.component.ts"
@@ -292,7 +292,7 @@ export class CreateContactComponent implements OnDestroy {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Email with Attachments</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Email with attachments</h2>
         <CodeBlock
           language="typescript"
           fileName="email-attachment.component.ts"
@@ -332,7 +332,7 @@ export class EmailAttachmentComponent {
     this.metigan.email.sendEmail({
       from: 'sender@example.com',
       recipients: ['recipient@example.com'],
-      subject: 'Email with Attachments',
+      subject: 'Email with attachments',
       content: '<p>Please find the attachments below.</p>',
       attachments: this.files
     }).subscribe({
@@ -352,7 +352,7 @@ export class EmailAttachmentComponent {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Error Handling</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Error handling</h2>
         <CodeBlock
           language="typescript"
           fileName="error-handling.component.ts"
@@ -403,7 +403,7 @@ export class ErrorHandlingComponent {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Service Injection Pattern</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Service injection pattern</h2>
         <CodeBlock
           language="typescript"
           fileName="service-example.ts"
@@ -448,18 +448,16 @@ export class UserComponent {
         />
       </section>
 
-      <Callout variant="tip" title="RxJS Observables">
+      <Callout variant="note" title="Methods return Observables">
         <p>
-          All Metigan service methods return RxJS Observables. Always subscribe to handle responses 
-          and errors. Don't forget to unsubscribe in <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">ngOnDestroy</code> 
-          or use the <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">async</code> pipe in templates.
+          Every Metigan service method returns an RxJS Observable. Subscribe to get the response and errors, and
+          unsubscribe in <code>ngOnDestroy</code> or use the <code>async</code> pipe in templates.
         </p>
       </Callout>
 
-      <Callout variant="warning" title="API Key Security">
+      <Callout variant="warning" title="Keep the key out of source code">
         <p>
-          Store your API key in environment variables or a configuration service. Never hardcode API keys 
-          in your source code. Use Angular's environment files for different environments.
+          Never hardcode the API key. Read it from Angular&apos;s environment files or a configuration service, with a separate value per environment.
         </p>
       </Callout>
     </div>

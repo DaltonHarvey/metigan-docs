@@ -34,7 +34,7 @@ export default function SMTPGuidePage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4 pb-6 border-b">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">SMTP Relay</h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">SMTP relay</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Send through Metigan from anything that speaks SMTP — Supabase Auth, WordPress, Laravel, Django, legacy systems —
           with no SDK. Messages go through the same pipeline as the API: quota, verified senders, suppressions, tracking and logs.
@@ -55,11 +55,11 @@ export default function SMTPGuidePage() {
             </tbody>
           </table>
         </div>
-        <Callout variant="tip" title="Get a password">
+        <Callout variant="note" title="The password is an API key">
           <p>
-            Create an API key in the dashboard (<strong>SMTP</strong> → <strong>Create SMTP key</strong>, or <strong>API Keys</strong>) with the
-            &ldquo;Sending only&rdquo; permission. The whole key is shown once, when it is created. See{" "}
-            <Link href="/docs/authentication" className="text-primary hover:underline font-medium">Authentication</Link>.
+            Create a key with the &ldquo;Sending only&rdquo; permission in the dashboard (<strong>SMTP</strong> → <strong>Create SMTP key</strong>, or <strong>API Keys</strong>).
+            The full key is shown once, when you create it. See{" "}
+            <Link href="/docs/authentication">Authentication</Link>.
           </p>
         </Callout>
       </section>
@@ -157,8 +157,8 @@ SMTP Password:  YOUR_API_KEY`} />
             </tbody>
           </table>
         </div>
-        <Callout variant="info" title="Limits">
-          <p>Up to 1,000 recipients and 49 Cc+Bcc per message, 10 attachments of up to 7 MB, 30 MB per message, and the same sending rate as the API.</p>
+        <Callout variant="note" title="Message limits">
+          <p>Each message can have up to 1,000 recipients, 49 Cc and Bcc combined, and 10 attachments of up to 7 MB, with 30 MB in total. The sending rate is the same as the API&apos;s.</p>
         </Callout>
       </section>
     </div>

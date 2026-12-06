@@ -11,15 +11,7 @@ export default function TemplatesEndpointsPage() {
     <div className="space-y-12">
       {/* Header */}
       <div className="space-y-4 pb-6 border-b">
-        <div className="flex items-center gap-2">
-          <span className="px-2 py-1 text-xs font-medium bg-emerald-500/10 text-emerald-500 rounded-full">
-            REST API
-          </span>
-          <span className="px-2 py-1 text-xs font-medium bg-pink-500/10 text-pink-500 rounded-full">
-            Templates
-          </span>
-        </div>
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Templates Endpoints</h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Templates endpoints</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Create, manage, and use reusable email templates with dynamic variables.
         </p>
@@ -28,15 +20,15 @@ export default function TemplatesEndpointsPage() {
       {/* List Templates */}
       <section className="space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 text-sm font-mono font-bold bg-blue-500/10 text-blue-500 rounded">GET</span>
-          <code className="text-lg font-mono">/api/templates</code>
+          <span className="font-mono text-sm font-semibold text-blue-400">GET</span>
+          <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/templates</span>
         </div>
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">List Templates</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">List templates</h2>
         <p className="text-muted-foreground">
           Retrieve all email templates with pagination.
         </p>
 
-        <h3 className="text-xl font-semibold mt-6">Query Parameters</h3>
+        <h3 className="text-xl font-semibold mt-6">Query parameters</h3>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
@@ -66,7 +58,7 @@ export default function TemplatesEndpointsPage() {
           </table>
         </div>
 
-        <h3 className="text-xl font-semibold mt-6">Example Request</h3>
+        <h3 className="text-xl font-semibold mt-6">Example request</h3>
         <CodeBlock
           language="bash"
           fileName="curl"
@@ -109,15 +101,15 @@ export default function TemplatesEndpointsPage() {
       {/* Get Template */}
       <section className="space-y-6 pt-8 border-t">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 text-sm font-mono font-bold bg-blue-500/10 text-blue-500 rounded">GET</span>
-          <code className="text-lg font-mono">/api/templates/:id</code>
+          <span className="font-mono text-sm font-semibold text-blue-400">GET</span>
+          <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/templates/:id</span>
         </div>
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Get Template</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Get template</h2>
         <p className="text-muted-foreground">
           Retrieve a single template with all its components and styles.
         </p>
 
-        <h3 className="text-xl font-semibold mt-6">Example Request</h3>
+        <h3 className="text-xl font-semibold mt-6">Example request</h3>
         <CodeBlock
           language="bash"
           fileName="curl"
@@ -182,15 +174,15 @@ export default function TemplatesEndpointsPage() {
       {/* Render Template */}
       <section className="space-y-6 pt-8 border-t">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 text-sm font-mono font-bold bg-emerald-500/10 text-emerald-500 rounded">POST</span>
-          <code className="text-lg font-mono">/api/templates/:id/render</code>
+          <span className="font-mono text-sm font-semibold text-emerald-400">POST</span>
+          <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/templates/:id/render</span>
         </div>
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Render Template</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Render template</h2>
         <p className="text-muted-foreground">
           Render a template with variables to preview the final HTML output.
         </p>
 
-        <h3 className="text-xl font-semibold mt-6">Request Body</h3>
+        <h3 className="text-xl font-semibold mt-6">Request body</h3>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
@@ -210,7 +202,7 @@ export default function TemplatesEndpointsPage() {
           </table>
         </div>
 
-        <h3 className="text-xl font-semibold mt-6">Example Request</h3>
+        <h3 className="text-xl font-semibold mt-6">Example request</h3>
         <CodeBlock
           language="bash"
           fileName="curl"
@@ -240,7 +232,7 @@ export default function TemplatesEndpointsPage() {
 
       {/* Template Variables */}
       <section className="space-y-6 pt-8 border-t">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Template Variables</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Template variables</h2>
         <p className="text-muted-foreground">
           Use double curly braces to define variables in your templates:
         </p>
@@ -263,7 +255,7 @@ export default function TemplatesEndpointsPage() {
 <p>Company: {{company|"Not specified"}}</p>`}
         />
 
-        <h3 className="text-xl font-semibold mt-6">Built-in Variables</h3>
+        <h3 className="text-xl font-semibold mt-6">Built-in variables</h3>
         <p className="text-muted-foreground mb-4">
           These variables are automatically available in all templates:
         </p>
@@ -299,10 +291,10 @@ export default function TemplatesEndpointsPage() {
 
       {/* Using Templates with Email */}
       <section className="space-y-6 pt-8 border-t">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Using Templates with Email</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Using templates with email</h2>
         <p className="text-muted-foreground">
-          To send an email using a template, pass the <code className="bg-muted px-1 rounded">templateId</code> and 
-          <code className="bg-muted px-1 rounded">variables</code> to the email send endpoint:
+          To send an email using a template, pass the <code>templateId</code> and 
+          <code>variables</code> to the email send endpoint:
         </p>
 
         <CodeBlock
@@ -324,10 +316,9 @@ export default function TemplatesEndpointsPage() {
   }'`}
         />
 
-        <Callout variant="info" title="Subject Override">
+        <Callout variant="note">
           <p>
-            If you provide a <code className="bg-muted px-1 rounded">subject</code> in the request, 
-            it will override the template's default subject. The subject can also contain variables.
+            A <code>subject</code> in the request overrides the template&apos;s default subject, and can contain variables too.
           </p>
         </Callout>
       </section>
@@ -335,15 +326,15 @@ export default function TemplatesEndpointsPage() {
       {/* Delete Template */}
       <section className="space-y-6 pt-8 border-t">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 text-sm font-mono font-bold bg-red-500/10 text-red-500 rounded">DELETE</span>
-          <code className="text-lg font-mono">/api/templates/:id</code>
+          <span className="font-mono text-sm font-semibold text-red-400">DELETE</span>
+          <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/templates/:id</span>
         </div>
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Delete Template</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Delete template</h2>
         <p className="text-muted-foreground">
           Delete an email template.
         </p>
 
-        <h3 className="text-xl font-semibold mt-6">Example Request</h3>
+        <h3 className="text-xl font-semibold mt-6">Example request</h3>
         <CodeBlock
           language="bash"
           fileName="curl"

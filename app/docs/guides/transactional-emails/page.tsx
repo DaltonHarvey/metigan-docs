@@ -1,13 +1,83 @@
+import { StepNumber } from "@/components/site/step-number"
 import { CodeBlock } from "@/components/code-block"
 import { Callout } from "@/components/callout"
 import Link from "next/link"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Cells, type CellItem } from "@/components/site/open-list"
+
+const traits: CellItem[] = [
+  { title: "Triggered", text: "Sent automatically based on user actions like signing up, making a purchase, or resetting a password." },
+  { title: "Personalized", text: "Contain information specific to the recipient like their name, order details, or account information." },
+  { title: "Time-Sensitive", text: "Expected immediately after the action. Delivery speed is critical for user experience." },
+]
+
+const bullets = (items: string[]) => (
+  <ul className="space-y-2">
+    {items.map((item) => (
+      <li key={item}>• {item}</li>
+    ))}
+  </ul>
+)
+
+const practices: CellItem[] = [
+  {
+    title: "Email design",
+    children: bullets([
+      "Keep emails simple and focused",
+      "Use inline CSS for compatibility",
+      "Test on multiple email clients",
+      "Mobile-first design (600px max-width)",
+      "Clear call-to-action buttons",
+      "Include plain text fallback",
+    ]),
+  },
+  {
+    title: "Delivery",
+    children: bullets([
+      "Send immediately after trigger event",
+      "Use verified sender domains",
+      "Implement retry logic for failures",
+      "Monitor delivery rates",
+      "Use tracking IDs for debugging",
+      "Set up webhooks for status updates",
+    ]),
+  },
+  {
+    title: "Security",
+    children: bullets([
+      "Never include passwords in emails",
+      "Use short expiry for sensitive links",
+      "Generate secure random tokens",
+      "Validate email addresses",
+      "Implement rate limiting",
+      "Log sending events (not content)",
+    ]),
+  },
+  {
+    title: "Tracking",
+    children: bullets([
+      "Use tracking IDs for each email",
+      "Set up webhooks for open/click events",
+      "Monitor bounce and complaint rates",
+      "A/B test subject lines",
+      "Track conversion rates",
+      "Analyze engagement metrics",
+    ]),
+  },
+]
+
+const related: CellItem[] = [
+  { title: "OTP emails", href: "/docs/guides/otp-emails", text: "Send verification codes with built-in rate limiting" },
+  { title: "Email templates", href: "/docs/guides/email-templates", text: "Create reusable templates with variables" },
+  { title: "Email API reference", href: "/docs/api/email", text: "Complete API documentation" },
+  { title: "Webhook integration", href: "/docs/guides/webhook-integration", text: "Track delivery, opens, and clicks" },
+]
 
 export default function TransactionalEmailsGuidePage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4 pb-6 border-b">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Transactional Emails</h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Transactional emails</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Send transactional emails for user actions: welcome emails, password resets, order confirmations, 
           receipts, and more. Built for reliability with tracking and analytics.
@@ -16,36 +86,17 @@ export default function TransactionalEmailsGuidePage() {
 
       {/* What are Transactional Emails */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">What are Transactional Emails?</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">What are transactional emails?</h2>
         <p className="text-muted-foreground leading-relaxed">
           Transactional emails are triggered by user actions and contain information specific to that user. 
           Unlike marketing emails (broadcasts), they are:
         </p>
-        <div className="grid gap-4 md:grid-cols-3 mt-6">
-          <div className="p-6 rounded-lg border bg-muted/30">
-            <h3 className="text-lg font-semibold mb-2">🎯 Triggered</h3>
-            <p className="text-sm text-muted-foreground">
-              Sent automatically based on user actions like signing up, making a purchase, or resetting a password.
-            </p>
-          </div>
-          <div className="p-6 rounded-lg border bg-muted/30">
-            <h3 className="text-lg font-semibold mb-2">👤 Personalized</h3>
-            <p className="text-sm text-muted-foreground">
-              Contain information specific to the recipient like their name, order details, or account information.
-            </p>
-          </div>
-          <div className="p-6 rounded-lg border bg-muted/30">
-            <h3 className="text-lg font-semibold mb-2">⚡ Time-Sensitive</h3>
-            <p className="text-sm text-muted-foreground">
-              Expected immediately after the action. Delivery speed is critical for user experience.
-            </p>
-          </div>
-        </div>
+        <Cells items={traits} cols={3} />
       </section>
 
       {/* Common Types */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Common Transactional Email Types</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Common transactional email types</h2>
         
         <div className="space-y-4">
           <div className="overflow-hidden rounded-lg border">
@@ -101,10 +152,10 @@ export default function TransactionalEmailsGuidePage() {
 
       {/* Quick Examples */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Quick Examples</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Quick examples</h2>
         
         <Tabs defaultValue="welcome" className="w-full">
-          <TabsList className="grid w-full grid-cols-2 md:grid-cols-4">
+          <TabsList>
             <TabsTrigger value="welcome">Welcome</TabsTrigger>
             <TabsTrigger value="password">Password Reset</TabsTrigger>
             <TabsTrigger value="order">Order Confirm</TabsTrigger>
@@ -125,13 +176,13 @@ async function sendWelcomeEmail(user: { email: string; name: string }) {
   const result = await metigan.email.sendEmail({
     from: 'Welcome Team <welcome@myapp.com>',
     recipients: [user.email],
-    subject: \`Welcome to MyApp, \${user.name}! 🎉\`,
+    subject: \`Welcome to MyApp, \${user.name}! \`,
     content: \`
       <!DOCTYPE html>
       <html>
         <body style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
           <div style="text-align: center; padding: 40px 0;">
-            <h1 style="color: #2563eb; margin: 0;">Welcome, \${user.name}! 👋</h1>
+            <h1 style="color: #2563eb; margin: 0;">Welcome, \${user.name}! </h1>
           </div>
           
           <p style="font-size: 16px; line-height: 1.6; color: #374151;">
@@ -199,7 +250,7 @@ async function sendPasswordResetEmail(user: { email: string; name: string }) {
       <html>
         <body style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
           <div style="border-bottom: 3px solid #ef4444; padding-bottom: 20px;">
-            <h1 style="color: #1f2937; margin: 0;">🔐 Password Reset</h1>
+            <h1 style="color: #1f2937; margin: 0;">Password Reset</h1>
           </div>
           
           <p style="font-size: 16px; line-height: 1.6; color: #374151; margin-top: 20px;">
@@ -220,7 +271,7 @@ async function sendPasswordResetEmail(user: { email: string; name: string }) {
           
           <div style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; padding: 15px; margin: 20px 0;">
             <p style="margin: 0; color: #991b1b; font-size: 14px;">
-              ⚠️ This link expires in <strong>1 hour</strong>. If you didn't request this, 
+              This link expires in <strong>1 hour</strong>. If you didn't request this, 
               please ignore this email or contact support immediately.
             </p>
           </div>
@@ -287,7 +338,7 @@ async function sendOrderConfirmation(order: Order) {
           <div style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
             <!-- Header -->
             <div style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); padding: 30px; text-align: center;">
-              <h1 style="color: white; margin: 0; font-size: 28px;">✅ Order Confirmed!</h1>
+              <h1 style="color: white; margin: 0; font-size: 28px;">Order Confirmed!</h1>
               <p style="color: rgba(255,255,255,0.9); margin: 10px 0 0 0;">Order #\${order.id}</p>
             </div>
             
@@ -321,7 +372,7 @@ async function sendOrderConfirmation(order: Order) {
               
               <!-- Shipping Address -->
               <div style="background: #f3f4f6; border-radius: 8px; padding: 15px; margin-top: 20px;">
-                <h3 style="margin: 0 0 10px 0; font-size: 14px; color: #6b7280;">📦 Shipping to:</h3>
+                <h3 style="margin: 0 0 10px 0; font-size: 14px; color: #6b7280;">Shipping to:</h3>
                 <p style="margin: 0; color: #374151;">\${order.shippingAddress}</p>
               </div>
               
@@ -446,7 +497,7 @@ async function sendPaymentReceipt(payment: Payment) {
             <a href="https://myservice.com/receipts/\${payment.id}/download" 
                style="display: inline-block; padding: 12px 24px; background: #374151; color: white; 
                       text-decoration: none; border-radius: 8px; font-weight: 500;">
-              📄 Download PDF Receipt
+              Download PDF Receipt
             </a>
           </div>
           
@@ -479,7 +530,7 @@ sendPaymentReceipt({
 
       {/* Using Templates */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Using Templates with Variables</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Using templates with variables</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           For cleaner code and easier maintenance, use templates with dynamic variables. 
           Create the template once, then just pass the data when sending.
@@ -487,7 +538,7 @@ sendPaymentReceipt({
 
         <div className="space-y-8">
           <div>
-            <h3 className="text-xl font-semibold mb-4">Step 1: Create Template</h3>
+            <h3 className="flex items-center gap-3 text-xl font-semibold mb-4"><StepNumber n={1} />Create template</h3>
             <CodeBlock
               language="typescript"
               fileName="create-transactional-template.ts"
@@ -500,12 +551,12 @@ const metigan = new Metigan({
 // Create a welcome email template with variables
 const template = await metigan.templates.create({
   name: 'Welcome Email',
-  subject: 'Welcome to {{appName}}, {{firstName}}! 🎉',
+  subject: 'Welcome to {{appName}}, {{firstName}}! ',
   content: \`
     <!DOCTYPE html>
     <html>
       <body style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
-        <h1>Welcome, {{firstName}} {{lastName}}! 👋</h1>
+        <h1>Welcome, {{firstName}} {{lastName}}! </h1>
         
         <p>Thank you for joining {{appName}}!</p>
         
@@ -534,7 +585,7 @@ console.log('Template ID:', template.id);
           </div>
 
           <div>
-            <h3 className="text-xl font-semibold mb-4">Step 2: Send with Variables</h3>
+            <h3 className="flex items-center gap-3 text-xl font-semibold mb-4"><StepNumber n={2} />Send with variables</h3>
             <CodeBlock
               language="typescript"
               fileName="send-with-variables.ts"
@@ -581,73 +632,23 @@ sendWelcomeEmail({
           </div>
         </div>
 
-        <Callout variant="tip" title="Template Variables">
+        <Callout variant="note">
           <p>
-            Use <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">{"{{variableName}}"}</code> syntax in your templates. 
-            All variables passed in the <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">variables</code> object 
-            will be automatically replaced when sending.
+            Write variables as <code>{"{{variableName}}"}</code>. Each key in the <code>variables</code> object replaces the matching placeholder when the email is sent.
           </p>
         </Callout>
       </section>
 
       {/* Best Practices */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Best Practices</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Best practices</h2>
         
-        <div className="grid gap-6 md:grid-cols-2">
-          <div className="p-6 rounded-lg border bg-muted/30 space-y-4">
-            <h3 className="text-lg font-semibold">📧 Email Design</h3>
-            <ul className="text-sm text-muted-foreground space-y-2">
-              <li>• Keep emails simple and focused</li>
-              <li>• Use inline CSS for compatibility</li>
-              <li>• Test on multiple email clients</li>
-              <li>• Mobile-first design (600px max-width)</li>
-              <li>• Clear call-to-action buttons</li>
-              <li>• Include plain text fallback</li>
-            </ul>
-          </div>
-          
-          <div className="p-6 rounded-lg border bg-muted/30 space-y-4">
-            <h3 className="text-lg font-semibold">⚡ Delivery</h3>
-            <ul className="text-sm text-muted-foreground space-y-2">
-              <li>• Send immediately after trigger event</li>
-              <li>• Use verified sender domains</li>
-              <li>• Implement retry logic for failures</li>
-              <li>• Monitor delivery rates</li>
-              <li>• Use tracking IDs for debugging</li>
-              <li>• Set up webhooks for status updates</li>
-            </ul>
-          </div>
-          
-          <div className="p-6 rounded-lg border bg-muted/30 space-y-4">
-            <h3 className="text-lg font-semibold">🔒 Security</h3>
-            <ul className="text-sm text-muted-foreground space-y-2">
-              <li>• Never include passwords in emails</li>
-              <li>• Use short expiry for sensitive links</li>
-              <li>• Generate secure random tokens</li>
-              <li>• Validate email addresses</li>
-              <li>• Implement rate limiting</li>
-              <li>• Log sending events (not content)</li>
-            </ul>
-          </div>
-          
-          <div className="p-6 rounded-lg border bg-muted/30 space-y-4">
-            <h3 className="text-lg font-semibold">📊 Tracking</h3>
-            <ul className="text-sm text-muted-foreground space-y-2">
-              <li>• Use tracking IDs for each email</li>
-              <li>• Set up webhooks for open/click events</li>
-              <li>• Monitor bounce and complaint rates</li>
-              <li>• A/B test subject lines</li>
-              <li>• Track conversion rates</li>
-              <li>• Analyze engagement metrics</li>
-            </ul>
-          </div>
-        </div>
+        <Cells items={practices} />
       </section>
 
       {/* Webhooks */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Tracking with Webhooks</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Tracking with webhooks</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           Set up webhooks to receive real-time notifications about email events:
         </p>
@@ -690,35 +691,17 @@ app.post('/webhooks/metigan', (req, res) => {
 });`}
         />
 
-        <Callout variant="tip" title="Learn More">
+        <Callout variant="note">
           <p>
-            See the <Link href="/docs/guides/webhook-integration" className="text-primary hover:underline font-medium">Webhook Integration Guide</Link> 
-            {" "}for complete setup instructions and event types.
+            Setup steps and the full list of event types are in the <Link href="/docs/guides/webhook-integration">Webhook Integration guide</Link>.
           </p>
         </Callout>
       </section>
 
       {/* Related Guides */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Related Guides</h2>
-        <div className="grid gap-4 md:grid-cols-2">
-          <Link href="/docs/guides/otp-emails" className="block p-6 rounded-lg border hover:border-primary transition-colors">
-            <h3 className="font-semibold mb-2">OTP Emails →</h3>
-            <p className="text-sm text-muted-foreground">Send verification codes with built-in rate limiting</p>
-          </Link>
-          <Link href="/docs/guides/email-templates" className="block p-6 rounded-lg border hover:border-primary transition-colors">
-            <h3 className="font-semibold mb-2">Email Templates →</h3>
-            <p className="text-sm text-muted-foreground">Create reusable templates with variables</p>
-          </Link>
-          <Link href="/docs/api/email" className="block p-6 rounded-lg border hover:border-primary transition-colors">
-            <h3 className="font-semibold mb-2">Email API Reference →</h3>
-            <p className="text-sm text-muted-foreground">Complete API documentation</p>
-          </Link>
-          <Link href="/docs/guides/webhook-integration" className="block p-6 rounded-lg border hover:border-primary transition-colors">
-            <h3 className="font-semibold mb-2">Webhook Integration →</h3>
-            <p className="text-sm text-muted-foreground">Track delivery, opens, and clicks</p>
-          </Link>
-        </div>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Related guides</h2>
+        <Cells items={related} />
       </section>
     </div>
   )

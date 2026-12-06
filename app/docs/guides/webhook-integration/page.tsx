@@ -1,12 +1,92 @@
 ﻿import { CodeBlock } from "@/components/code-block"
 import { Callout } from "@/components/callout"
 import Link from "next/link"
+import { Cells, Steps, type CellItem } from "@/components/site/open-list"
+
+const overviewSteps = [
+  { title: "Create webhook", text: "Set up a webhook endpoint in your Metigan dashboard or via API" },
+  { title: "Receive events", text: "Your endpoint receives POST requests with event data" },
+  { title: "Verify & process", text: "Verify the signature and process the event in your app" },
+]
+
+const useCases: CellItem[] = [
+  {
+    title: "Track email engagement",
+    text: (
+      <>
+        Use <code>email.opened</code> and <code>email.clicked</code> events to track user engagement and update your analytics.
+      </>
+    ),
+    children: (
+      <CodeBlock
+        language="typescript"
+        fileName="track-engagement.ts"
+        code={`// Update user engagement score when they interact with emails
+switch (event.event) {
+  case 'email.opened':
+    await db.users.updateEngagement(event.data.userId, { opens: 1 });
+    break;
+  case 'email.clicked':
+    await db.users.updateEngagement(event.data.userId, { clicks: 1 });
+    break;
+}`}
+      />
+    ),
+  },
+  {
+    title: "Handle bounces",
+    text: "Automatically clean your mailing list when emails bounce.",
+    children: (
+      <CodeBlock
+        language="typescript"
+        fileName="handle-bounces.ts"
+        code={`if (event.event === 'email.bounced') {
+  const { recipient, bounceType } = event.data;
+  
+  if (bounceType === 'hard') {
+    // Permanently invalid address - remove from list
+    await db.contacts.markInvalid(recipient);
+  } else {
+    // Soft bounce - retry later
+    await db.contacts.incrementBounceCount(recipient);
+  }
+}`}
+      />
+    ),
+  },
+  {
+    title: "Monitor spam complaints",
+    text: "Handle spam complaints to maintain sender reputation.",
+    children: (
+      <CodeBlock
+        language="typescript"
+        fileName="handle-complaints.ts"
+        code={`if (event.event === 'email.complained') {
+  const { recipient } = event.data;
+  
+  // Unsubscribe user immediately
+  await db.contacts.unsubscribe(recipient, 'spam_complaint');
+  
+  // Alert your team
+  await slack.notify(\`Spam complaint from \${recipient}\`);
+}`}
+      />
+    ),
+  },
+]
+
+const bestPractices: CellItem[] = [
+  { title: "Always verify signatures", text: "Never process webhook data without verifying the HMAC signature first." },
+  { title: "Respond quickly", text: "Return a 2xx response within 30 seconds. For long operations, queue the work and respond immediately." },
+  { title: "Use HTTPS only", text: "Webhook endpoints must use HTTPS to ensure data is encrypted in transit." },
+  { title: "Handle idempotency", text: "Use the messageId to ensure you don't process the same event twice if retries occur." },
+]
 
 export default function WebhookIntegrationGuidePage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4 pb-6 border-b">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Webhook Integration Guide</h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Webhook integration guide</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Learn how to integrate webhooks into your application to receive real-time notifications 
           about email events and other actions.
@@ -20,30 +100,11 @@ export default function WebhookIntegrationGuidePage() {
           Metigan. Instead of polling for updates, webhooks push data to your server as soon as 
           events happen.
         </p>
-        <div className="grid md:grid-cols-3 gap-4 mt-6">
-          <div className="p-4 rounded-lg border bg-muted/20">
-            <h3 className="font-semibold mb-2">1. Create Webhook</h3>
-            <p className="text-sm text-muted-foreground">
-              Set up a webhook endpoint in your Metigan dashboard or via API
-            </p>
-          </div>
-          <div className="p-4 rounded-lg border bg-muted/20">
-            <h3 className="font-semibold mb-2">2. Receive Events</h3>
-            <p className="text-sm text-muted-foreground">
-              Your endpoint receives POST requests with event data
-            </p>
-          </div>
-          <div className="p-4 rounded-lg border bg-muted/20">
-            <h3 className="font-semibold mb-2">3. Verify & Process</h3>
-            <p className="text-sm text-muted-foreground">
-              Verify the signature and process the event in your app
-            </p>
-          </div>
-        </div>
+        <Steps items={overviewSteps} />
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Quick Start</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Quick start</h2>
         <p className="text-muted-foreground leading-relaxed mb-4">
           Here&apos;s a minimal example to get started with webhooks in Node.js:
         </p>
@@ -115,141 +176,37 @@ app.listen(3000, () => console.log('Webhook server running on port 3000'));`}
         />
       </section>
 
-      <Callout variant="info" title="Signature Verification">
+      <Callout variant="note" title="Signature format">
         <p>
-          The signature uses HMAC-SHA256 with the format <code className="bg-muted px-1 rounded">t=timestamp,v1=signature</code>. 
-          The signed payload is <code className="bg-muted px-1 rounded">timestamp.payload</code> (timestamp dot raw JSON body).
+          Signatures use HMAC-SHA256 and look like <code>t=timestamp,v1=signature</code>. The signed string is <code>timestamp.payload</code>: the timestamp, a dot, then the raw JSON body.
         </p>
       </Callout>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Common Use Cases</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Common use cases</h2>
         
-        <div className="space-y-4">
-          <div className="p-4 rounded-lg border">
-            <h3 className="font-semibold mb-2">📊 Track Email Engagement</h3>
-            <p className="text-sm text-muted-foreground mb-3">
-              Use <code>email.opened</code> and <code>email.clicked</code> events to track user engagement 
-              and update your analytics.
-            </p>
-            <CodeBlock
-              language="typescript"
-              fileName="track-engagement.ts"
-              code={`// Update user engagement score when they interact with emails
-switch (event.event) {
-  case 'email.opened':
-    await db.users.updateEngagement(event.data.userId, { opens: 1 });
-    break;
-  case 'email.clicked':
-    await db.users.updateEngagement(event.data.userId, { clicks: 1 });
-    break;
-}`}
-            />
-          </div>
-
-          <div className="p-4 rounded-lg border">
-            <h3 className="font-semibold mb-2">🚫 Handle Bounces</h3>
-            <p className="text-sm text-muted-foreground mb-3">
-              Automatically clean your mailing list when emails bounce.
-            </p>
-            <CodeBlock
-              language="typescript"
-              fileName="handle-bounces.ts"
-              code={`if (event.event === 'email.bounced') {
-  const { recipient, bounceType } = event.data;
-  
-  if (bounceType === 'hard') {
-    // Permanently invalid address - remove from list
-    await db.contacts.markInvalid(recipient);
-  } else {
-    // Soft bounce - retry later
-    await db.contacts.incrementBounceCount(recipient);
-  }
-}`}
-            />
-          </div>
-
-          <div className="p-4 rounded-lg border">
-            <h3 className="font-semibold mb-2">⚠️ Monitor Spam Complaints</h3>
-            <p className="text-sm text-muted-foreground mb-3">
-              Handle spam complaints to maintain sender reputation.
-            </p>
-            <CodeBlock
-              language="typescript"
-              fileName="handle-complaints.ts"
-              code={`if (event.event === 'email.complained') {
-  const { recipient } = event.data;
-  
-  // Unsubscribe user immediately
-  await db.contacts.unsubscribe(recipient, 'spam_complaint');
-  
-  // Alert your team
-  await slack.notify(\`⚠️ Spam complaint from \${recipient}\`);
-}`}
-            />
-          </div>
-        </div>
+        <Cells items={useCases} />
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Best Practices</h2>
-        <div className="space-y-4">
-          <div className="flex gap-3 p-4 rounded-lg border">
-            <span className="text-2xl">✅</span>
-            <div>
-              <h3 className="font-semibold">Always verify signatures</h3>
-              <p className="text-sm text-muted-foreground">
-                Never process webhook data without verifying the HMAC signature first.
-              </p>
-            </div>
-          </div>
-          <div className="flex gap-3 p-4 rounded-lg border">
-            <span className="text-2xl">⚡</span>
-            <div>
-              <h3 className="font-semibold">Respond quickly</h3>
-              <p className="text-sm text-muted-foreground">
-                Return a 2xx response within 30 seconds. For long operations, queue the work and respond immediately.
-              </p>
-            </div>
-          </div>
-          <div className="flex gap-3 p-4 rounded-lg border">
-            <span className="text-2xl">🔒</span>
-            <div>
-              <h3 className="font-semibold">Use HTTPS only</h3>
-              <p className="text-sm text-muted-foreground">
-                Webhook endpoints must use HTTPS to ensure data is encrypted in transit.
-              </p>
-            </div>
-          </div>
-          <div className="flex gap-3 p-4 rounded-lg border">
-            <span className="text-2xl">🔄</span>
-            <div>
-              <h3 className="font-semibold">Handle idempotency</h3>
-              <p className="text-sm text-muted-foreground">
-                Use the messageId to ensure you don&apos;t process the same event twice if retries occur.
-              </p>
-            </div>
-          </div>
-        </div>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Best practices</h2>
+        <Cells items={bestPractices} />
       </section>
 
-      <Callout variant="warning" title="Security">
+      <Callout variant="warning">
         <p>
-          Always verify webhook signatures to ensure requests are authentic. Never process webhook 
-          payloads without verification. See the{" "}
-          <Link href="/docs/api/webhooks" className="text-primary hover:underline font-medium">
-            Webhooks API documentation
-          </Link>{" "}
-          for complete code examples.
+          Reject any request whose signature doesn&apos;t verify. The{" "}
+          <Link href="/docs/api/webhooks">Webhooks API reference</Link>{" "}
+          has verification code.
         </p>
       </Callout>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Testing Webhooks</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Testing webhooks</h2>
         <p className="text-muted-foreground leading-relaxed">
           You can test your webhook integration directly from the Metigan dashboard:
         </p>
-        <ol className="list-decimal list-inside space-y-2 text-muted-foreground">
+        <ol className="space-y-2 text-muted-foreground">
           <li>Go to <strong>Settings → Webhooks</strong> in your dashboard</li>
           <li>Select the webhook you want to test</li>
           <li>Click the <strong>&quot;Test Webhook&quot;</strong> button</li>
