@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/button"
 import { MetiganSymbol } from "@/components/site/brand"
 import { Crosses } from "@/components/site/crosses"
 import { DocsSearch } from "@/components/docs-search"
-import { AskAI } from "@/components/ask-ai"
 import {
   Sheet,
   SheetContent,
@@ -86,7 +85,6 @@ export function DocsHeader({ sidebar }: { sidebar?: boolean }) {
 
         {/* Actions */}
         <div className="flex items-center space-x-2">
-          <AskAI />
           <Link href="https://app.metigan.io" className="site-btn hidden sm:inline-flex">
             Go to App
           </Link>
