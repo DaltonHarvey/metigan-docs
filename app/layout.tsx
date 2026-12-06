@@ -3,7 +3,6 @@ import type { Metadata, Viewport } from "next"
 import { Inter, Inter_Tight, JetBrains_Mono } from "next/font/google"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
-import { SonnerProvider } from "@/components/sonner-provider"
 import { SiteCursor } from "@/components/site/site-cursor"
 import { cn } from "@/lib/utils"
 
@@ -122,7 +121,6 @@ export default function RootLayout({
         <ThemeProvider>
           <SiteCursor />
           {children}
-          <SonnerProvider />
         </ThemeProvider>
       </body>
     </html>

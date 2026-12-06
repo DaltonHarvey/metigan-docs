@@ -2,7 +2,6 @@
 
 import { useState } from "react"
 import { Copy, Check } from "lucide-react"
-import { toast } from "sonner"
 import hljs from "highlight.js/lib/core"
 import typescript from "highlight.js/lib/languages/typescript"
 import javascript from "highlight.js/lib/languages/javascript"
@@ -71,7 +70,7 @@ function highlightLines(code: string, language: string): string[] {
 // so code arrives coloured. Long lines wrap inside the window instead of
 // scrolling, and each number sits on the first row of its line.
 export function CodeBlock({ code, language, className, showLineNumbers = true, fileName }: CodeBlockProps) {
-  const [copied, setCopied] = useState(false)
+  const [copied, setCopied] = useState<"idle" | "copied" | "failed">("idle")
   const lines = highlightLines(code, language)
 
   const copyToClipboard = async () => {
@@ -91,16 +90,13 @@ export function CodeBlock({ code, language, className, showLineNumbers = true, f
         area.remove()
         if (!ok) throw new Error("copy command refused")
       }
-      setCopied(true)
-      toast.success("Code copied to clipboard!")
-
-      setTimeout(() => {
-        setCopied(false)
-      }, 2000)
+      // The button itself says it worked; no toast.
+      setCopied("copied")
     } catch (err) {
-      toast.error("Failed to copy code")
+      setCopied("failed")
       console.error("Failed to copy: ", err)
     }
+    setTimeout(() => setCopied("idle"), 2000)
   }
 
 
@@ -169,10 +165,14 @@ export function CodeBlock({ code, language, className, showLineNumbers = true, f
           className="group inline-flex h-[26px] items-center rounded-full px-2.5 transition-colors hover:bg-[var(--k-a255255255006)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--k-8b5cf6)]"
           aria-label="Copy code"
         >
-          {copied ? (
-            <div className="flex items-center">
+          {copied === "copied" ? (
+            <div className="flex items-center" role="status">
               <Check className="h-3.5 w-3.5 text-[var(--k-7ee6be)]" />
-              <span className="ml-1.5 text-[12px] text-[var(--k-7ee6be)]">Copied!</span>
+              <span className="ml-1.5 text-[12px] text-[var(--k-7ee6be)]">Copied</span>
+            </div>
+          ) : copied === "failed" ? (
+            <div className="flex items-center" role="status">
+              <span className="text-[12px] text-[var(--k-fca5a5)]">Couldn&apos;t copy</span>
             </div>
           ) : (
             <div className="flex items-center">
