@@ -4,52 +4,54 @@ import { Frame } from "@/components/site/frame"
 import { CodeWindow } from "@/components/site/code-window"
 import { docsConfig, type DocItem } from "@/lib/docs-config"
 
-// The docs home, in the landing's language: a plain hero with the code that
-// sends an email, then the docs themselves as open grids (lines only between
-// items, no hover), all taken from the sidebar's own list (lib/docs-config).
+// The docs home, laid out like metigan.io's home (metigan-home-v2): the
+// landing's 1160px container (.wrap), 136px between sections (.sec), centred
+// section heads (eyebrow, 50px title, 17px lead, 64px to the grid), hatched
+// bands between groups, and grids of 40px cells divided by thin lines, four
+// or three across like the landing's .kc-row4 / .kc-row3, one below 980px.
+// Every item comes from the sidebar's own list (lib/docs-config).
 
 const section = (title: string) => docsConfig.find((s) => s.title === title)?.items ?? []
 
+const wrap = "mx-auto w-full max-w-[1160px] px-5 min-[981px]:px-10"
+const sec = "py-20 min-[861px]:py-[88px] min-[981px]:py-[136px]"
+const grid = "mt-16 grid gap-px border-y border-[var(--gl)] bg-[var(--gl)]"
+
 function Head({ label, title, sub }: { label: string; title: string; sub?: string }) {
   return (
-    <div className="flex flex-col gap-3">
+    <div className="mx-auto flex max-w-[760px] flex-col items-center gap-4 text-center">
       <span className="site-eyebrow">{label}</span>
-      <h2 className="m-0 text-[32px] md:text-[44px] font-medium leading-[1.06] tracking-[-0.04em] text-[var(--k-ffffff)]">{title}</h2>
-      {sub && <p className="m-0 max-w-[560px] text-[15px] font-light leading-[1.7] text-[var(--k-a6a1b5)]">{sub}</p>}
+      <h2 className="m-0 text-[32px] font-medium leading-[1.06] tracking-[-0.04em] text-[var(--k-ffffff)] min-[861px]:text-[36px] min-[981px]:text-[50px]">{title}</h2>
+      {sub && <p className="m-0 text-[17px] font-light leading-[1.7] text-[var(--k-a6a1b5)]">{sub}</p>}
     </div>
   )
 }
 
+function Band() {
+  return <div className="site-hb border-t border-[var(--gl)]" aria-hidden />
+}
+
+// the landing's cell (.kc-item): 40px, 32px by 24px on phones
 function Item({ item, icon = true }: { item: DocItem; icon?: boolean }) {
   const Icon = item.icon as LucideIcon | undefined
   return (
-    <Link href={item.href} className="flex flex-col gap-2.5 bg-background p-7">
-      <span className="flex items-center gap-3">
-        {icon && Icon && (
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--k-a159103255014)] text-[var(--k-d2c0ff)]">
-            <Icon className="h-4 w-4" strokeWidth={1.8} />
-          </span>
-        )}
-        <b className="text-[16px] font-medium tracking-[-0.015em] text-[var(--k-ffffff)]">{item.title}</b>
-        <ArrowRight className="ml-auto h-4 w-4 text-[var(--k-b9a4ff)]" />
+    <Link href={item.href} className="group flex flex-col bg-background px-6 py-8 transition-colors hover:bg-[var(--k-a255255255004)] min-[981px]:p-10">
+      {icon && Icon && (
+        <span className="mb-7 flex h-10 w-10 items-center justify-center rounded-full bg-[var(--k-a159103255014)] text-[var(--k-d2c0ff)]">
+          <Icon className="h-5 w-5" strokeWidth={1.5} />
+        </span>
+      )}
+      <b className="text-[18px] font-medium leading-[1.3] tracking-[-0.015em] text-[var(--k-ffffff)]">{item.title}</b>
+      {item.description && <p className="mb-0 mt-2 text-[15px] font-light leading-[1.65] text-[var(--k-958fa6)]">{item.description}</p>}
+      <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-[13px] text-[var(--k-d2c0ff)]">
+        Open <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
       </span>
-      {item.description && <p className="m-0 text-[14px] font-light leading-[1.65] text-[var(--k-958fa6)]">{item.description}</p>}
     </Link>
   )
 }
 
-function Grid({ items, cols, icon }: { items: DocItem[]; cols: string; icon?: boolean }) {
-  return (
-    <div className={`grid gap-px border-y border-[var(--gl)] bg-[var(--gl)] ${cols}`}>
-      {items.map((i) => (
-        <Item key={i.href} item={i} icon={icon} />
-      ))}
-    </div>
-  )
-}
-
 export default function Home() {
-  const start = section("Getting Started").filter((i) => i.href !== "/docs")
+  const start = section("Getting Started")
   const guides = section("Guides")
   const sdks = section("Examples")
   const api = section("REST API")
@@ -57,67 +59,74 @@ export default function Home() {
   return (
     <Frame>
       <main className="min-w-0 flex-1">
-        <section className="grid items-center gap-12 px-5 py-16 sm:px-10 md:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)] lg:px-14">
-          <div className="flex flex-col gap-6">
-            <span className="site-eyebrow">Documentation</span>
-            <h1 className="m-0 text-[44px] md:text-[68px] font-medium leading-[1.02] tracking-[-0.04em]">
-              <span className="silver">Send your first email</span> <em className="text-gradient-brand not-italic">in minutes</em>
-            </h1>
-            <p className="m-0 max-w-[520px] text-[17px] font-light leading-[1.7] text-[var(--k-a6a1b5)]">
-              Guides, SDKs and the REST API for Metigan: transactional email, campaigns, SMTP relay, templates, forms and webhooks.
-            </p>
-            <div className="flex flex-wrap gap-3 pt-1">
-              <Link href="/docs/quick-start" className="site-btn !h-12 !px-6 !text-[14.5px]">
-                Quick Start <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link href="/docs" className="site-btn-ghost !h-12 !px-6 !text-[14.5px]">
-                Read the docs
-              </Link>
-            </div>
-          </div>
-          <CodeWindow />
-        </section>
-
-        <section className="flex flex-col gap-10 pt-8">
-          <div className="px-5 sm:px-10 lg:px-14">
-            <Head label="Start here" title="Getting started" sub="Install the SDK, get an API key and send a first email." />
-          </div>
-          <Grid items={start} cols="md:grid-cols-3" />
-        </section>
-
-        <div className="site-hb my-24 border-t border-[var(--gl)]" aria-hidden />
-
-        <section className="flex flex-col gap-10">
-          <div className="px-5 sm:px-10 lg:px-14">
-            <Head label="Guides" title="Guides" sub="How to do the common things, step by step." />
-          </div>
-          <Grid items={guides} cols="sm:grid-cols-2 lg:grid-cols-4" icon={false} />
-        </section>
-
-        <section className="mt-24 grid gap-px border-t border-[var(--gl)] bg-[var(--gl)] lg:grid-cols-2">
-          <div className="flex flex-col gap-8 bg-background pt-10">
-            <div className="px-5 sm:px-10 lg:px-14">
-              <Head label="SDKs" title="Your language" />
-            </div>
-            <div className="grid grid-cols-2 gap-px border-t border-[var(--gl)] bg-[var(--gl)] sm:grid-cols-3">
-              {sdks.map((i) => (
-                <Link key={i.href} href={i.href} className="flex items-center justify-between bg-background px-7 py-5 text-[14.5px] text-[var(--k-ffffff)]">
-                  {i.title}
-                  <ArrowRight className="h-4 w-4 text-[var(--k-b9a4ff)]" />
+        {/* hero, centred like the landing's: title, lead, buttons, then the code */}
+        <section>
+          <div className={`${wrap} flex flex-col items-center pb-16 pt-20 min-[981px]:pb-24 min-[981px]:pt-32`}>
+            <div className="flex flex-col items-center gap-7 text-center">
+              <span className="site-eyebrow">Documentation</span>
+              <h1 className="m-0 text-[44px] font-medium leading-[1.02] tracking-[-0.035em] min-[861px]:text-[46px] min-[981px]:text-[74px]">
+                <span className="silver">Send your first email</span>
+                <br />
+                <em className="text-gradient-brand not-italic">in minutes</em>
+              </h1>
+              <p className="m-0 max-w-[620px] text-[18px] font-light leading-[1.7] text-[var(--k-a6a1b5)]">
+                Guides, SDKs and the REST API for Metigan: transactional email, campaigns, SMTP relay, templates, forms and webhooks.
+              </p>
+              <div className="flex flex-wrap justify-center gap-3">
+                <Link href="/docs/quick-start" className="site-btn !h-[52px] !px-7 !text-[14.5px]">
+                  Quick Start <ArrowRight className="h-4 w-4" />
                 </Link>
-              ))}
+                <Link href="/docs" className="site-btn-ghost !h-[52px] !px-6 !text-[14.5px]">
+                  Read the docs
+                </Link>
+              </div>
+            </div>
+            <div className="mt-[72px] w-full max-w-[860px] text-left">
+              <CodeWindow />
             </div>
           </div>
-          <div className="flex flex-col gap-8 bg-background pt-10">
-            <div className="px-5 sm:px-10 lg:px-14">
-              <Head label="REST API" title="Any stack, over HTTP" />
+        </section>
+
+        <Band />
+
+        <section className={sec}>
+          <div className={wrap}>
+            <Head label="Start here" title="Getting started" sub="Install the SDK, get an API key and send a first email." />
+            <div className={`${grid} min-[981px]:grid-cols-4`}>
+              {start.map((i) => <Item key={i.href} item={i} />)}
             </div>
-            <div className="flex flex-col gap-px border-t border-[var(--gl)] bg-[var(--gl)]">
+          </div>
+        </section>
+
+        <section className={`${sec} border-t border-[var(--gl)]`}>
+          <div className={wrap}>
+            <Head label="Guides" title="Guides" sub="How to do the common things, step by step." />
+            <div className={`${grid} min-[981px]:grid-cols-4`}>
+              {guides.map((i) => <Item key={i.href} item={i} icon={false} />)}
+            </div>
+          </div>
+        </section>
+
+        <Band />
+
+        <section className={sec}>
+          <div className={wrap}>
+            <Head label="SDKs" title="Your language" sub="Working examples for each SDK and framework." />
+            <div className={`${grid} min-[981px]:grid-cols-3`}>
+              {sdks.map((i) => <Item key={i.href} item={i} icon={false} />)}
+            </div>
+          </div>
+        </section>
+
+        <section className={`${sec} border-t border-[var(--gl)]`}>
+          <div className={wrap}>
+            <Head label="REST API" title="Any stack, over HTTP" sub="Every endpoint, with the request and the response." />
+            <div className="mt-16 flex flex-col gap-px border-y border-[var(--gl)] bg-[var(--gl)]">
               {api.map((i) => (
-                <Link key={i.href} href={i.href} className="flex items-center gap-4 bg-background px-7 py-[18px]">
-                  <span className="text-[14.5px] text-[var(--k-ffffff)]">{i.title}</span>
-                  <span className="hidden text-[13.5px] font-light text-[var(--k-8d899c)] sm:inline">{i.description}</span>
-                  <ArrowRight className="ml-auto h-4 w-4 flex-none text-[var(--k-b9a4ff)]" />
+                <Link key={i.href} href={i.href} className="group flex items-center gap-4 bg-background px-6 py-5 transition-colors hover:bg-[var(--k-a255255255004)] min-[981px]:px-10">
+                  <span className="text-[15px] font-medium text-[var(--k-ffffff)]">{i.title}</span>
+                  <span className="hidden text-[14px] font-light text-[var(--k-8d899c)] sm:inline">{i.description}</span>
+                  <ArrowRight className="ml-auto h-4 w-4 flex-none text-[var(--k-b9a4ff)] transition-transform group-hover:translate-x-0.5" />
                 </Link>
               ))}
             </div>
