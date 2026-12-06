@@ -4,6 +4,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Cells } from "@/components/site/open-list"
 import Link from "next/link"
 
+// The step number in a small round tile, like the round icon tiles on the docs home.
+const stepNum =
+  "flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--k-a159103255014)] font-mono text-[12px] text-[var(--k-d2c0ff)]"
+
 export default function QuickStartPage() {
   return (
     <div className="space-y-12">
@@ -17,9 +21,9 @@ export default function QuickStartPage() {
 
       {/* Step 1 */}
       <section className="space-y-6">
-        <div className="flex items-baseline gap-4">
-          <span className="w-6 shrink-0 font-mono text-[13px] text-[var(--k-b9a4ff)]">01</span>
-          <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Get Your API Key</h2>
+        <div className="flex items-center gap-4 pb-6 pt-12">
+          <span className={stepNum}>01</span>
+          <h2 className="!m-0 text-3xl font-bold tracking-tight scroll-mt-20">Get Your API Key</h2>
         </div>
         <div className="space-y-4">
           <p className="text-muted-foreground leading-relaxed">
@@ -35,9 +39,9 @@ export default function QuickStartPage() {
 
       {/* Step 2 */}
       <section className="space-y-6">
-        <div className="flex items-baseline gap-4">
-          <span className="w-6 shrink-0 font-mono text-[13px] text-[var(--k-b9a4ff)]">02</span>
-          <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Install the SDK</h2>
+        <div className="flex items-center gap-4 pb-6 pt-12">
+          <span className={stepNum}>02</span>
+          <h2 className="!m-0 text-3xl font-bold tracking-tight scroll-mt-20">Install the SDK</h2>
         </div>
         <div className="space-y-4">
           <p className="text-muted-foreground leading-relaxed">
@@ -60,9 +64,9 @@ pnpm add metigan`}
 
       {/* Step 3 */}
       <section className="space-y-6">
-        <div className="flex items-baseline gap-4">
-          <span className="w-6 shrink-0 font-mono text-[13px] text-[var(--k-b9a4ff)]">03</span>
-          <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Initialize the Client</h2>
+        <div className="flex items-center gap-4 pb-6 pt-12">
+          <span className={stepNum}>03</span>
+          <h2 className="!m-0 text-3xl font-bold tracking-tight scroll-mt-20">Initialize the Client</h2>
         </div>
         <div className="space-y-4">
           <p className="text-muted-foreground leading-relaxed">
@@ -83,9 +87,9 @@ const metigan = new Metigan({
 
       {/* Step 4 */}
       <section className="space-y-6">
-        <div className="flex items-baseline gap-4">
-          <span className="w-6 shrink-0 font-mono text-[13px] text-[var(--k-b9a4ff)]">04</span>
-          <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Send Your First Email</h2>
+        <div className="flex items-center gap-4 pb-6 pt-12">
+          <span className={stepNum}>04</span>
+          <h2 className="!m-0 text-3xl font-bold tracking-tight scroll-mt-20">Send Your First Email</h2>
         </div>
         
         <div className="space-y-6">
