@@ -123,7 +123,7 @@ export default function AuthenticationPage() {
         <p className="text-muted-foreground">
           To get your API key:
         </p>
-        <ol className="list-decimal list-inside space-y-2 text-muted-foreground">
+        <ol className="space-y-2 text-muted-foreground">
           <li>Log in to your <Link href="https://app.metigan.io" className="text-primary hover:underline">Metigan Dashboard</Link></li>
           <li>Navigate to <strong>Settings → API Keys</strong></li>
           <li>Click <strong>Create API Key</strong></li>
@@ -312,7 +312,7 @@ METIGAN_API_KEY=mtg_test_xxxxxxxxxxxxxxxxxxxxxxxxxxxx`}
         <p className="text-muted-foreground">
           If you suspect your API key has been compromised:
         </p>
-        <ol className="list-decimal list-inside space-y-2 text-muted-foreground">
+        <ol className="space-y-2 text-muted-foreground">
           <li>Go to <Link href="https://app.metigan.io/settings/api-keys" className="text-primary hover:underline">Settings → API Keys</Link> in your dashboard</li>
           <li>Find the compromised key</li>
           <li>Click the <strong>Revoke</strong> button</li>

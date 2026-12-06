@@ -1,3 +1,4 @@
+import { StepNumber } from "@/components/site/step-number"
 import type { ReactNode } from "react"
 import Link from "next/link"
 import { ArrowRight, type LucideIcon } from "lucide-react"
@@ -13,14 +14,16 @@ export type StepItem = {
   link?: string
 }
 
-// Numbered rows (01, 02, ...): purple mono number on the title's baseline,
+// Numbered rows (01, 02, ...): the round step tile beside the title's line,
 // title, text and an optional link, thin lines between rows.
 export function Steps({ items, className }: { items: StepItem[]; className?: string }) {
   return (
     <ol className={cn("not-prose my-6 grid list-none gap-px border-y border-[var(--gl)] bg-[var(--gl)] p-0", className)}>
       {items.map((item, i) => (
-        <li key={item.title} className="m-0 flex items-baseline gap-4 bg-background py-6">
-          <span className="w-6 shrink-0 font-mono text-[13px] text-[var(--k-b9a4ff)]">{String(i + 1).padStart(2, "0")}</span>
+        <li key={item.title} className="m-0 flex items-start gap-4 bg-background py-6">
+          <span className="flex h-[22.4px] shrink-0 items-center">
+            <StepNumber n={i + 1} />
+          </span>
           <span className="flex min-w-0 flex-col gap-1.5">
             <span className="text-[16px] font-medium leading-[1.4] tracking-[-0.015em] text-[var(--k-ffffff)]">{item.title}</span>
             {item.text && <span className="text-[14px] font-light leading-[1.65] text-[var(--k-958fa6)]">{item.text}</span>}

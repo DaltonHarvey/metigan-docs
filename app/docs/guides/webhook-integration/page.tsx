@@ -206,7 +206,7 @@ app.listen(3000, () => console.log('Webhook server running on port 3000'));`}
         <p className="text-muted-foreground leading-relaxed">
           You can test your webhook integration directly from the Metigan dashboard:
         </p>
-        <ol className="list-decimal list-inside space-y-2 text-muted-foreground">
+        <ol className="space-y-2 text-muted-foreground">
           <li>Go to <strong>Settings → Webhooks</strong> in your dashboard</li>
           <li>Select the webhook you want to test</li>
           <li>Click the <strong>&quot;Test Webhook&quot;</strong> button</li>

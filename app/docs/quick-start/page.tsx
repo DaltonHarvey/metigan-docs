@@ -1,12 +1,9 @@
-﻿import { CodeBlock } from "@/components/code-block"
+﻿import { StepNumber } from "@/components/site/step-number"
+import { CodeBlock } from "@/components/code-block"
 import { Callout } from "@/components/callout"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Cells } from "@/components/site/open-list"
 import Link from "next/link"
-
-// The step number in a small round tile, like the round icon tiles on the docs home.
-const stepNum =
-  "flex h-6 w-6 shrink-0 translate-y-[3px] items-center justify-center rounded-full bg-[var(--k-a159103255014)] text-[11px] font-medium tabular-nums text-[var(--k-d2c0ff)]"
 
 export default function QuickStartPage() {
   return (
@@ -22,7 +19,7 @@ export default function QuickStartPage() {
       {/* Step 1 */}
       <section className="space-y-6">
         <div className="flex items-center gap-4 pb-6 pt-12">
-          <span className={stepNum}>01</span>
+          <StepNumber n={1} className="translate-y-[3px]" />
           <h2 className="!m-0 text-3xl font-bold tracking-tight scroll-mt-20">Get Your API Key</h2>
         </div>
         <div className="space-y-4">
@@ -40,7 +37,7 @@ export default function QuickStartPage() {
       {/* Step 2 */}
       <section className="space-y-6">
         <div className="flex items-center gap-4 pb-6 pt-12">
-          <span className={stepNum}>02</span>
+          <StepNumber n={2} className="translate-y-[3px]" />
           <h2 className="!m-0 text-3xl font-bold tracking-tight scroll-mt-20">Install the SDK</h2>
         </div>
         <div className="space-y-4">
@@ -65,7 +62,7 @@ pnpm add metigan`}
       {/* Step 3 */}
       <section className="space-y-6">
         <div className="flex items-center gap-4 pb-6 pt-12">
-          <span className={stepNum}>03</span>
+          <StepNumber n={3} className="translate-y-[3px]" />
           <h2 className="!m-0 text-3xl font-bold tracking-tight scroll-mt-20">Initialize the Client</h2>
         </div>
         <div className="space-y-4">
@@ -88,7 +85,7 @@ const metigan = new Metigan({
       {/* Step 4 */}
       <section className="space-y-6">
         <div className="flex items-center gap-4 pb-6 pt-12">
-          <span className={stepNum}>04</span>
+          <StepNumber n={4} className="translate-y-[3px]" />
           <h2 className="!m-0 text-3xl font-bold tracking-tight scroll-mt-20">Send Your First Email</h2>
         </div>
         

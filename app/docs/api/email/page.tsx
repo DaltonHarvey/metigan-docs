@@ -1,4 +1,5 @@
-﻿import Link from "next/link"
+﻿import { StepNumber } from "@/components/site/step-number"
+import Link from "next/link"
 import { CodeBlock } from "@/components/code-block"
 import { Callout } from "@/components/callout"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -201,7 +202,7 @@ const result = await metigan.email.sendEmail({
           <TabsContent value="template" className="space-y-4">
             <div className="space-y-4">
               <div>
-                <h3 className="text-lg font-semibold mb-2">Step 1: Create a Template</h3>
+                <h3 className="flex items-center gap-3 text-lg font-semibold mb-2"><StepNumber n={1} />Create a Template</h3>
                 <p className="text-sm text-muted-foreground mb-4">
                   First, create a template in your Metigan dashboard or using the Templates API. Templates can contain variables that will be replaced when sending.
                 </p>
@@ -237,7 +238,7 @@ console.log('Template ID:', template.id);
               </div>
 
               <div>
-                <h3 className="text-lg font-semibold mb-2">Step 2: Send Email Using Template</h3>
+                <h3 className="flex items-center gap-3 text-lg font-semibold mb-2"><StepNumber n={2} />Send Email Using Template</h3>
                 <p className="text-sm text-muted-foreground mb-4">
                   Use the <code>templateId</code> to send emails. 
                   The template's subject and content will be used, and variables will be replaced.

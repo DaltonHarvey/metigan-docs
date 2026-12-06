@@ -578,8 +578,36 @@ pre code.hljs {
   @apply list-disc;
 }
 
+/* numbered lists: the round step tile (components/site/step-number.tsx) in
+   place of the plain 1. 2. 3., centred on each item's first line */
 .prose ol:where(:not(.not-prose, .not-prose *)) {
-  @apply list-decimal;
+  margin-left: 0;
+  padding-left: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.prose ol:where(:not(.not-prose, .not-prose *)) > li {
+  position: relative;
+  padding-left: 36px;
+  counter-increment: step;
+}
+.prose ol:where(:not(.not-prose, .not-prose *)) > li::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: calc((1lh - 24px) / 2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--k-a159103255014);
+  color: var(--k-d2c0ff);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
 .prose li:where(:not(.not-prose, .not-prose *)) {

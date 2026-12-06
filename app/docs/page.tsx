@@ -1,3 +1,4 @@
+import { StepNumber } from "@/components/site/step-number"
 import Link from "next/link"
 import { CodeBlock } from "@/components/code-block"
 import { ArrowRight, Mail, Users, Target, LayoutTemplate, FormInput, Webhook, type LucideIcon } from "lucide-react"
@@ -130,7 +131,7 @@ sendEmail();`}
           {next.map((n, i) => (
             <li key={n.title} className="m-0 bg-background p-0">
               <Link href={n.href} className="group flex h-full flex-col px-6 py-8 transition-colors hover:bg-[var(--k-a255255255004)] lg:p-8">
-                <span className="font-mono text-[13px] text-[var(--k-b9a4ff)]">0{i + 1}</span>
+                <StepNumber n={i + 1} />
                 <h3 className="mb-0 mt-5 text-[18px] font-medium leading-[1.3] tracking-[-0.02em] text-[var(--k-ffffff)]">{n.title}</h3>
                 <p className="mb-0 mt-2 text-[15px] font-light leading-[1.65] text-[var(--k-958fa6)]">{n.text}</p>
                 <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[13px] text-[var(--k-d2c0ff)]">

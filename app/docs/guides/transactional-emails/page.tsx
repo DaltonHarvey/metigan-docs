@@ -1,3 +1,4 @@
+import { StepNumber } from "@/components/site/step-number"
 import { CodeBlock } from "@/components/code-block"
 import { Callout } from "@/components/callout"
 import Link from "next/link"
@@ -537,7 +538,7 @@ sendPaymentReceipt({
 
         <div className="space-y-8">
           <div>
-            <h3 className="text-xl font-semibold mb-4">Step 1: Create Template</h3>
+            <h3 className="flex items-center gap-3 text-xl font-semibold mb-4"><StepNumber n={1} />Create Template</h3>
             <CodeBlock
               language="typescript"
               fileName="create-transactional-template.ts"
@@ -584,7 +585,7 @@ console.log('Template ID:', template.id);
           </div>
 
           <div>
-            <h3 className="text-xl font-semibold mb-4">Step 2: Send with Variables</h3>
+            <h3 className="flex items-center gap-3 text-xl font-semibold mb-4"><StepNumber n={2} />Send with Variables</h3>
             <CodeBlock
               language="typescript"
               fileName="send-with-variables.ts"

@@ -1,3 +1,4 @@
+import { StepNumber } from "@/components/site/step-number"
 import { CodeBlock } from "@/components/code-block"
 import { Callout } from "@/components/callout"
 import Link from "next/link"
@@ -314,7 +315,7 @@ sendVerificationCode("user@example.com");`}
 
         <div className="space-y-8">
           <div>
-            <h3 className="text-xl font-semibold mb-4">Step 1: Create an OTP Template</h3>
+            <h3 className="flex items-center gap-3 text-xl font-semibold mb-4"><StepNumber n={1} />Create an OTP Template</h3>
             <p className="text-sm text-muted-foreground mb-4">
               Create a template with OTP-specific variables. Supported variables:
             </p>
@@ -418,7 +419,7 @@ console.log('Template ID:', template.id);
           </div>
 
           <div>
-            <h3 className="text-xl font-semibold mb-4">Step 2: Send OTP Using Template</h3>
+            <h3 className="flex items-center gap-3 text-xl font-semibold mb-4"><StepNumber n={2} />Send OTP Using Template</h3>
             <p className="text-sm text-muted-foreground mb-4">
               Reference your template by ID when sending. Variables will be automatically replaced:
             </p>
