@@ -23,7 +23,7 @@ export function DocsHeader({ sidebar }: { sidebar?: boolean }) {
   const pathname = usePathname()
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-[var(--gl)] bg-background/85 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 w-full border-b border-[var(--gl)] bg-background/85 backdrop-blur-xl after:pointer-events-none after:absolute after:-bottom-px after:left-1/2 after:h-px after:w-screen after:-translate-x-1/2 after:bg-[var(--gl)]">
       <div className="flex h-16 items-center justify-between px-5 sm:px-10 lg:px-14">
         {/* Logo and Mobile Menu */}
         <div className="flex items-center space-x-4">

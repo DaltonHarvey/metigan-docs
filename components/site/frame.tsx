@@ -5,13 +5,16 @@ import { SiteFooter } from "@/components/site/site-footer"
 import { Crosses } from "@/components/site/crosses"
 import { DocsEnd } from "@/components/site/docs-end"
 
-// The landing's frame, shared by every page: side guides, "+" where lines
+// The landing's frame, shared by every page: side guides at the landing's
+// width, "+" where lines
 // cross, hatched bands under the header and before the closing CTA, then the
 // landing's CTA and footer.
 export function Frame({ sidebar, children }: { sidebar?: boolean; children: ReactNode }) {
   return (
-    <div className="min-h-screen bg-background">
-      <div className="relative flex min-h-screen flex-col border-[var(--gl)] lg:mx-8 lg:border-x">
+    <div className="min-h-screen overflow-x-clip bg-background">
+      {/* the side guides sit where the landing's do: a 1208px column centred on
+          the page (--guide-w in metigan-home-v2), gone at 1240px and below */}
+      <div className="relative mx-auto flex min-h-screen w-full max-w-[1208px] flex-col border-[var(--gl)] min-[1241px]:border-x">
         <DocsHeader sidebar={sidebar} />
         <div className="site-hb flex-none" aria-hidden />
         <div className="flex flex-1">{children}</div>
