@@ -1,6 +1,13 @@
 ﻿import { CodeBlock } from "@/components/code-block"
 import { Callout } from "@/components/callout"
 
+const steps: { title: string; description: string; link?: string }[] = [
+  { title: "Log in to Dashboard", description: "Log in to your Metigan Dashboard", link: "https://app.metigan.io" },
+  { title: "Navigate to API Keys", description: "Go to Settings → API Keys section" },
+  { title: "Create API Key", description: "Click the 'Create API Key' button" },
+  { title: "Copy Your Key", description: "Copy your API key immediately (you'll only see it once!)" },
+]
+
 export default function AuthenticationPage() {
   return (
     <div className="space-y-12">
@@ -26,32 +33,23 @@ export default function AuthenticationPage() {
           <p className="text-muted-foreground mb-6 leading-relaxed">
             Follow these steps to get your API key:
           </p>
-          <div className="space-y-4">
-            {[
-              { step: 1, title: "Log in to Dashboard", description: "Log in to your Metigan Dashboard", link: "https://app.metigan.io" },
-              { step: 2, title: "Navigate to API Keys", description: "Go to Settings → API Keys section" },
-              { step: 3, title: "Create API Key", description: "Click the 'Create API Key' button" },
-              { step: 4, title: "Copy Your Key", description: "Copy your API key immediately (you'll only see it once!)" },
-            ].map((item) => (
-              <div key={item.step} className="flex items-start gap-4 p-4 rounded-lg border bg-muted/30 transition-colors">
-                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-muted text-foreground font-bold shrink-0">
-                  {item.step}
-                </div>
-                <div className="flex-1">
-                  <h4 className="font-semibold mb-1">{item.title}</h4>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
+          <ol className="not-prose !m-0 grid !list-none gap-px bg-[var(--gl)] !p-0 [&>li]:!mt-0">
+            {steps.map((item, i) => (
+              <li key={item.title} className="flex gap-4 bg-background py-6">
+                <span className="font-mono text-[13px] text-[var(--k-b9a4ff)]">0{i + 1}</span>
+                <span className="flex flex-col gap-1.5">
+                  <h4 className="!m-0 !text-[16px] !leading-[1.4] !font-medium !tracking-[-0.015em] text-[var(--k-ffffff)]">{item.title}</h4>
+                  <span className="text-[14px] font-light leading-[1.65] text-[var(--k-958fa6)]">
                     {item.link ? (
-                      <>
-                        <a href={item.link} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">{item.description}</a>
-                      </>
+                      <a href={item.link} target="_blank" rel="noopener noreferrer" className="font-medium text-[var(--k-d2c0ff)] hover:underline">{item.description}</a>
                     ) : (
                       item.description
                     )}
-                  </p>
-                </div>
-              </div>
+                  </span>
+                </span>
+              </li>
             ))}
-          </div>
+          </ol>
         </section>
 
         <section>
