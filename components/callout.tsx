@@ -1,8 +1,9 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 
-// A side note with the Metigan identity: a flat soft panel like the landing's code
-// window, labelled with the landing's eyebrow, the arc drawn in the note's colour.
+// A side note with the Metigan identity: open like the grids (no box, thin lines
+// above and below, a narrow strip of the landing's hatched band on the left),
+// labelled with the landing's eyebrow, the arc drawn in the note's colour.
 // Note is purple, Tip green, Careful amber, Error red. No icon, no grey box.
 // Styles: .doc-note in app/globals.css.
 type Variant = "default" | "note" | "info" | "warning" | "error" | "success" | "tip"

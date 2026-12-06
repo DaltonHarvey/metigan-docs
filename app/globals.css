@@ -740,16 +740,26 @@ pre code.hljs {
   border-radius: 8px 8px 0 0;
 }
 
-/* Side notes (components/callout.tsx). A flat soft panel like the code window,
-   labelled with the landing's eyebrow (arc + small caps) in the note's colour. */
+/* Side notes (components/callout.tsx). Open like the grids: no box, thin lines
+   above and below, a narrow strip of the landing's hatched band on the left,
+   and the landing's eyebrow (arc + small caps) in the note's colour. */
 .doc-note {
   --tone: #8b5cf6;
   --tone-ink: var(--k-b9a4ff);
+  position: relative;
   margin: 28px 0;
-  padding: 20px 22px 20px;
-  border-radius: 16px;
-  background: var(--k-a2552552550025);
-  box-shadow: inset 0 0 0 1px var(--gl);
+  padding: 20px 0 20px 34px;
+  border-top: 1px solid var(--gl);
+  border-bottom: 1px solid var(--gl);
+}
+/* the landing's hatched band, turned on its side as a narrow strip on the left */
+.doc-note::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 12px;
+  border-right: 1px solid var(--gl);
+  background: repeating-linear-gradient(135deg, var(--hatch) 0 1px, transparent 1px 7px);
 }
 .doc-note[data-tone="tip"] {
   --tone: #34d399;
@@ -825,9 +835,6 @@ pre code.hljs {
   font-family: var(--font-mono), JetBrains Mono, monospace;
   font-size: 13px;
   color: var(--k-d6d3e0);
-}
-.light .doc-note {
-  background: rgba(255, 255, 255, 0.7);
 }
 
 /* the landing's primary button */
