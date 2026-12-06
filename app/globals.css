@@ -567,20 +567,22 @@ pre code.hljs {
   line-height: 1.7;
 }
 
-.prose ul,
-.prose ol {
+/* Lists in running text only: grids and numbered rows marked not-prose lay
+   themselves out (the old rules added gaps that showed as thick grey bars). */
+.prose ul:where(:not(.not-prose *)),
+.prose ol:where(:not(.not-prose *)) {
   @apply mb-6 ml-6 space-y-2;
 }
 
-.prose ul {
+.prose ul:where(:not(.not-prose *)) {
   @apply list-disc;
 }
 
-.prose ol {
+.prose ol:where(:not(.not-prose *)) {
   @apply list-decimal;
 }
 
-.prose li {
+.prose li:where(:not(.not-prose *)) {
   @apply leading-relaxed;
 }
 

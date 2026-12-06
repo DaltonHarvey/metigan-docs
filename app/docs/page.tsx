@@ -22,11 +22,12 @@ const paths: { title: string; text: string; href: string }[] = [
   { title: "Guides & Tutorials", href: "/docs/guides/sending-emails", text: "Step-by-step guides for OTP codes, transactional email, SMTP, templates and webhooks." },
 ]
 
+// After the first email: a reading path that goes past Get Started
 const next = [
-  { title: "Install the SDK", before: "Read the", link: "Installation Guide", href: "/docs/installation", after: "to set up the SDK in your project" },
-  { title: "Send Your First Email", before: "Follow the", link: "Quick Start", href: "/docs/quick-start", after: "to send your first email in minutes" },
-  { title: "Explore the API", before: "Explore the", link: "API Reference", href: "/docs/api/email", after: "for detailed documentation of all methods" },
-  { title: "Learn Best Practices", before: "Check out our", link: "Guides", href: "/docs/guides/sending-emails", after: "for best practices and advanced techniques" },
+  { title: "Authenticate your requests", text: "Create an API key, keep it in an environment variable and pass it to the client.", href: "/docs/authentication" },
+  { title: "Handle errors and limits", text: "What each error code means, when to retry and how rate limits are applied.", href: "/docs/concepts/error-handling" },
+  { title: "Listen for events", text: "Receive delivered, opened and bounced events on your server with webhooks.", href: "/docs/guides/webhook-integration" },
+  { title: "Start from an example", text: "Working projects for Node.js, Next.js, React, Python, Go and PHP.", href: "/docs/examples/nodejs" },
 ]
 
 function Head({ label, title, sub }: { label: string; title: string; sub: string }) {
@@ -124,17 +125,18 @@ sendEmail();`}
       </section>
 
       <section className="flex flex-col gap-8">
-        <Head label="Next" title="What's Next?" sub="Continue your journey with these recommended guides" />
-        <ol className="m-0 grid list-none gap-px bg-[var(--gl)] p-0 md:grid-cols-2">
+        <Head label="Next" title="What's Next?" sub="Once your first email is out, these are the pages to read in order" />
+        <ol className="m-0 grid list-none gap-px border-y border-[var(--gl)] bg-[var(--gl)] p-0 md:grid-cols-2">
           {next.map((n, i) => (
-            <li key={n.title} className="flex gap-4 bg-background py-6 md:px-7 md:[&:nth-child(odd)]:pl-0">
-              <span className="font-mono text-[13px] text-[var(--k-b9a4ff)]">0{i + 1}</span>
-              <span className="flex flex-col gap-1.5">
-                <b className="text-[15px] font-medium text-[var(--k-ffffff)]">{n.title}</b>
-                <span className="text-[14px] font-light leading-[1.65] text-[var(--k-958fa6)]">
-                  {n.before} <Link href={n.href} className="font-medium text-[var(--k-d2c0ff)] hover:underline">{n.link}</Link> {n.after}
+            <li key={n.title} className="m-0 bg-background p-0">
+              <Link href={n.href} className="group flex h-full flex-col px-6 py-8 transition-colors hover:bg-[var(--k-a255255255004)] lg:p-8">
+                <span className="font-mono text-[13px] text-[var(--k-b9a4ff)]">0{i + 1}</span>
+                <h3 className="mb-0 mt-5 text-[18px] font-medium leading-[1.3] tracking-[-0.02em] text-[var(--k-ffffff)]">{n.title}</h3>
+                <p className="mb-0 mt-2 text-[15px] font-light leading-[1.65] text-[var(--k-958fa6)]">{n.text}</p>
+                <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[13px] text-[var(--k-d2c0ff)]">
+                  Read <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                 </span>
-              </span>
+              </Link>
             </li>
           ))}
         </ol>
