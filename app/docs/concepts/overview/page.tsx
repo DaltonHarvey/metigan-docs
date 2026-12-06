@@ -2,6 +2,13 @@
 import { Callout } from "@/components/callout"
 import Link from "next/link"
 
+const principles = [
+  { title: "RESTful API", text: "Metigan uses a RESTful API design, making it easy to integrate with any programming language or framework. All operations follow standard HTTP methods and status codes." },
+  { title: "Type Safety", text: "Built with TypeScript from the ground up, Metigan provides complete type definitions and type safety out of the box. No additional type packages needed." },
+  { title: "Scalable Infrastructure", text: "Metigan's infrastructure is designed to scale automatically, handling everything from single emails to millions of messages per day." },
+  { title: "Developer Experience", text: "A simple API design with documentation, examples, and tooling to make integration as smooth as possible." },
+]
+
 const components = [
   { title: "Email API", href: "/docs/api/email", link: "View Email API", text: "Send transactional and marketing emails with support for HTML, templates, attachments, and advanced features like tracking and analytics." },
   { title: "Contact Management", href: "/docs/api/contacts", link: "View Contacts API", text: "Manage contacts, subscribers, and customer data with built-in validation, deduplication, and segmentation capabilities." },
@@ -28,38 +35,13 @@ export default function ConceptsOverviewPage() {
           operations behind the scenes.
         </p>
 
-        <div className="grid gap-6 md:grid-cols-2 mt-8">
-          <div className="p-6 rounded-lg border bg-muted">
-            <h3 className="text-xl font-semibold mb-3">RESTful API</h3>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              Metigan uses a RESTful API design, making it easy to integrate with any programming language 
-              or framework. All operations follow standard HTTP methods and status codes.
-            </p>
-          </div>
-
-          <div className="p-6 rounded-lg border bg-muted">
-            <h3 className="text-xl font-semibold mb-3">Type Safety</h3>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              Built with TypeScript from the ground up, Metigan provides complete type definitions and 
-              type safety out of the box. No additional type packages needed.
-            </p>
-          </div>
-
-          <div className="p-6 rounded-lg border bg-muted">
-            <h3 className="text-xl font-semibold mb-3">Scalable Infrastructure</h3>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              Metigan's infrastructure is designed to scale automatically, handling everything from 
-              single emails to millions of messages per day.
-            </p>
-          </div>
-
-          <div className="p-6 rounded-lg border bg-muted">
-            <h3 className="text-xl font-semibold mb-3">Developer Experience</h3>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              A simple API design with documentation, examples, and tooling to 
-              make integration as smooth as possible.
-            </p>
-          </div>
+        <div className="not-prose grid gap-px bg-[var(--gl)] md:grid-cols-2">
+          {principles.map((p) => (
+            <div key={p.title} className="flex flex-col gap-2 bg-background py-7 md:px-7 md:[&:nth-child(odd)]:pl-0">
+              <h3 className="!m-0 !text-[17px] !leading-[1.4] !font-medium !tracking-[-0.015em] text-[var(--k-ffffff)]">{p.title}</h3>
+              <p className="!m-0 text-[14px] font-light !leading-[1.65] text-[var(--k-958fa6)]">{p.text}</p>
+            </div>
+          ))}
         </div>
       </section>
 
