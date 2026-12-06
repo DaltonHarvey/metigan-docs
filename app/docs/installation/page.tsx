@@ -1,6 +1,39 @@
 ﻿import { CodeBlock } from "@/components/code-block"
 import { Callout } from "@/components/callout"
 
+const requirements: { title: string; text: React.ReactNode }[] = [
+  {
+    title: "Node.js",
+    text: (
+      <>
+        Version <code>14.0.0</code> or higher is required. You can check your version by running{" "}
+        <code>node --version</code>
+      </>
+    ),
+  },
+  {
+    title: "TypeScript (optional)",
+    text: (
+      <>
+        TypeScript <code>4.0.0</code> or higher is recommended but not required. The SDK works with plain
+        JavaScript too.
+      </>
+    ),
+  },
+  {
+    title: "API key",
+    text: (
+      <>
+        A valid Metigan API key is required. Get one from your{" "}
+        <a href="https://app.metigan.io/api-keys" target="_blank" rel="noopener noreferrer" className="font-medium text-[var(--k-d2c0ff)] hover:underline">
+          dashboard
+        </a>
+        .
+      </>
+    ),
+  },
+]
+
 export default function InstallationPage() {
   return (
     <div className="space-y-12">
@@ -21,7 +54,6 @@ export default function InstallationPage() {
           </p>
           <CodeBlock
             language="bash"
-            fileName="Terminal"
             code={`# Using npm
 npm install metigan
 
@@ -35,7 +67,7 @@ pnpm add metigan`}
 
         <Callout variant="note" title="Current Version">
           <p>
-            The current stable version is <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">2.2.1</code>.
+            The current stable version is <code>2.2.1</code>.
             Make sure you're using the latest version for the best experience and latest features.
           </p>
         </Callout>
@@ -45,43 +77,17 @@ pnpm add metigan`}
           <p className="text-muted-foreground mb-4 leading-relaxed">
             Before installing, make sure you have the following prerequisites:
           </p>
-          <div className="space-y-3">
-            <div className="flex items-start gap-3 p-4 rounded-lg border bg-muted/30">
-              <div className="h-6 w-6 rounded-full bg-blue-500/10 flex items-center justify-center shrink-0 mt-0.5">
-                <span className="text-xs font-bold  dark:">1</span>
-              </div>
-              <div>
-                <p className="font-medium mb-1">Node.js</p>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  Version <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">14.0.0</code> or higher is required. 
-                  You can check your version by running <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">node --version</code>
-                </p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3 p-4 rounded-lg border bg-muted/30">
-              <div className="h-6 w-6 rounded-full bg-purple-500/10 flex items-center justify-center shrink-0 mt-0.5">
-                <span className="text-xs font-bold  dark:">2</span>
-              </div>
-              <div>
-                <p className="font-medium mb-1">TypeScript (Optional)</p>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  TypeScript <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">4.0.0</code> or higher is recommended but not required. 
-                  The SDK works great with plain JavaScript too!
-                </p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3 p-4 rounded-lg border bg-muted/30">
-              <div className="h-6 w-6 rounded-full bg-green-500/10 flex items-center justify-center shrink-0 mt-0.5">
-                <span className="text-xs font-bold  dark:">3</span>
-              </div>
-              <div>
-                <p className="font-medium mb-1">API Key</p>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  A valid Metigan API key is required. Get one from your <a href="https://app.metigan.io/api-keys" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">dashboard</a>.
-                </p>
-              </div>
-            </div>
-          </div>
+          <ol className="not-prose !m-0 grid !list-none gap-px bg-[var(--gl)] !p-0 [&>li]:!mt-0">
+            {requirements.map((r, i) => (
+              <li key={r.title} className="flex gap-4 bg-background py-6">
+                <span className="font-mono text-[13px] text-[var(--k-b9a4ff)]">0{i + 1}</span>
+                <span className="flex flex-col gap-1.5">
+                  <h3 className="!m-0 !text-[16px] !leading-[1.4] !font-medium !tracking-[-0.015em] text-[var(--k-ffffff)]">{r.title}</h3>
+                  <span className="text-[14px] font-light leading-[1.65] text-[var(--k-958fa6)]">{r.text}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
         </section>
 
         <section>
@@ -109,7 +115,7 @@ console.log('Metigan SDK installed successfully!');`}
         <Callout variant="tip" title="TypeScript Support">
           <p>
             The Metigan SDK is written in TypeScript and includes complete type definitions out of the box. 
-            No additional <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">@types</code> package is needed. 
+            No additional <code>@types</code> package is needed. 
             You'll get full autocomplete and type checking in your IDE.
           </p>
         </Callout>
