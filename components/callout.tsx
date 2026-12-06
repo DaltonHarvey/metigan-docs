@@ -1,19 +1,21 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 
-// A side note in the landing's language: no tinted box, no icon. Thin lines
-// above and below, a small mono label in the variant's colour on the left,
-// the note on the right. A title, when there is one, opens the note.
+// A side note with the Metigan identity: a soft panel like the landing's code
+// window, lit from its top edge in the note's colour (the landing's "seam"),
+// and labelled with the landing's eyebrow, the arc drawn in that colour.
+// Note is purple, Tip green, Careful amber, Error red. No icon, no grey box.
+// Styles: .doc-note in app/globals.css.
 type Variant = "default" | "note" | "info" | "warning" | "error" | "success" | "tip"
 
-const labels: Record<Variant, { text: string; color: string }> = {
-  default: { text: "Note", color: "text-[var(--k-8d899c)]" },
-  note: { text: "Note", color: "text-[var(--k-b9a4ff)]" },
-  info: { text: "Note", color: "text-[var(--k-b9a4ff)]" },
-  tip: { text: "Tip", color: "text-[var(--k-b9a4ff)]" },
-  success: { text: "Done", color: "text-[var(--k-7ee6be)]" },
-  warning: { text: "Careful", color: "text-[var(--k-warn)]" },
-  error: { text: "Error", color: "text-[var(--k-fca5a5)]" },
+const tones: Record<Variant, { tone: "note" | "tip" | "careful" | "error"; label: string }> = {
+  default: { tone: "note", label: "Note" },
+  note: { tone: "note", label: "Note" },
+  info: { tone: "note", label: "Note" },
+  tip: { tone: "tip", label: "Tip" },
+  success: { tone: "tip", label: "Good to know" },
+  warning: { tone: "careful", label: "Careful" },
+  error: { tone: "error", label: "Error" },
 }
 
 export interface CalloutProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -22,21 +24,13 @@ export interface CalloutProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 export function Callout({ className, variant = "default", title, children, ...props }: CalloutProps) {
-  const label = labels[variant || "default"]
+  const { tone, label } = tones[variant || "default"]
 
   return (
-    <aside
-      className={cn(
-        "not-prose my-6 grid gap-x-6 gap-y-1.5 border-y border-[var(--gl)] py-5 sm:grid-cols-[72px_1fr]",
-        className
-      )}
-      {...props}
-    >
-      <span className={cn("pt-[3px] font-mono text-[12px] leading-[1.6]", label.color)}>{label.text}</span>
-      <div className="min-w-0 text-[15px] font-light leading-[1.7] text-[var(--k-a6a1b5)] [&_a]:font-medium [&_a]:text-[var(--k-d2c0ff)] hover:[&_a]:underline [&_code]:rounded-md [&_code]:bg-[var(--k-a255255255006)] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[13px] [&_li]:mt-1 [&_p+p]:mt-2 [&_strong]:font-medium [&_strong]:text-[var(--k-ffffff)] [&_ul]:mt-2 [&_ul]:list-disc [&_ul]:pl-5">
-        {title && <p className="mb-1 font-medium text-[var(--k-ffffff)]">{title}</p>}
-        {children}
-      </div>
+    <aside data-tone={tone} className={cn("doc-note not-prose", className)} {...props}>
+      <span className="doc-note-label">{label}</span>
+      {title && <p className="doc-note-title">{title}</p>}
+      <div className="doc-note-body">{children}</div>
     </aside>
   )
 }
