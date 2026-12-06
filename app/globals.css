@@ -700,6 +700,52 @@ pre code.hljs {
   box-shadow: inset 0 0 0 1px var(--gl);
 }
 
+/* The landing's button hover (metigan-home-v2 .btn): lift 1px, the primary's
+   glow grows and a light sweeps across it, the ghost fills a little, a press
+   sinks back. Buttons never take the prose link underline. */
+.site-btn,
+.site-btn-ghost {
+  text-decoration: none !important;
+  transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+}
+.site-btn:hover,
+.site-btn-ghost:hover {
+  transform: translateY(-1px);
+}
+.site-btn:hover {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -1px 0 rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(124, 58, 237, 0.7), 0 12px 36px rgba(124, 58, 237, 0.5);
+}
+.site-btn-ghost:hover {
+  background: var(--k-a255255255008);
+}
+.site-btn:active,
+.site-btn-ghost:active {
+  transform: translateY(0) scale(0.98);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-btn {
+    position: relative;
+    overflow: hidden;
+  }
+  .site-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+    translate: -120% 0;
+    transition: translate 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .site-btn:hover::after {
+    translate: 120% 0;
+  }
+}
+
+/* Links laid out as blocks (cards, grid cells, list rows) don't underline
+   either; only links inside running text do. */
+.prose a:is(.flex, .block, .grid, .inline-flex):hover {
+  text-decoration: none;
+}
+
 /* The landing's cursor: a white arrow tagged "You" with a purple ripple on
    each click (components/site/site-cursor.tsx). Mouse only; text fields and
    code keep the I-beam. */
