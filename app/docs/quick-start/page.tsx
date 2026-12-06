@@ -102,12 +102,12 @@ const metigan = new Metigan({
           </p>
           
           <Tabs defaultValue="simple" className="w-full">
-            <TabsList className="grid w-full grid-cols-2 mb-6">
-              <TabsTrigger value="simple" className="text-sm">Simple Email</TabsTrigger>
-              <TabsTrigger value="template" className="text-sm">Using Template</TabsTrigger>
+            <TabsList>
+              <TabsTrigger value="simple">Simple Email</TabsTrigger>
+              <TabsTrigger value="template">Using Template</TabsTrigger>
             </TabsList>
 
-            <TabsContent value="simple" className="space-y-4 mt-0">
+            <TabsContent value="simple" className="space-y-4">
               <CodeBlock
                 language="typescript"
                 fileName="send-email.ts"
@@ -134,7 +134,7 @@ sendWelcomeEmail();`}
               />
             </TabsContent>
 
-            <TabsContent value="template" className="space-y-4 mt-0">
+            <TabsContent value="template" className="space-y-4">
               <p className="text-sm text-muted-foreground leading-relaxed">
                 You can also send emails using pre-created templates. First create a template in your dashboard, then use its ID:
               </p>

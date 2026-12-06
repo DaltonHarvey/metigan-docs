@@ -163,7 +163,7 @@ sendEmail();`}
         <h2 className="text-2xl font-bold tracking-tight">Examples</h2>
         
         <Tabs defaultValue="basic" className="w-full">
-          <TabsList className="grid w-full grid-cols-4">
+          <TabsList>
             <TabsTrigger value="basic">Basic</TabsTrigger>
             <TabsTrigger value="template">Template</TabsTrigger>
             <TabsTrigger value="attachments">Attachments</TabsTrigger>

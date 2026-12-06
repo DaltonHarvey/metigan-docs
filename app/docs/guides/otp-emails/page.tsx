@@ -69,7 +69,7 @@ console.log(result);
         </p>
 
         <Tabs defaultValue="nodejs" className="w-full">
-          <TabsList className="grid w-full grid-cols-5">
+          <TabsList>
             <TabsTrigger value="nodejs">Node.js</TabsTrigger>
             <TabsTrigger value="typescript">TypeScript</TabsTrigger>
             <TabsTrigger value="python">Python</TabsTrigger>

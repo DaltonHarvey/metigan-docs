@@ -104,7 +104,7 @@ export default function TransactionalEmailsGuidePage() {
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Quick Examples</h2>
         
         <Tabs defaultValue="welcome" className="w-full">
-          <TabsList className="grid w-full grid-cols-2 md:grid-cols-4">
+          <TabsList>
             <TabsTrigger value="welcome">Welcome</TabsTrigger>
             <TabsTrigger value="password">Password Reset</TabsTrigger>
             <TabsTrigger value="order">Order Confirm</TabsTrigger>
