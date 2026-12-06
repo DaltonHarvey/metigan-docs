@@ -1,9 +1,10 @@
 import Link from "next/link"
 import { CodeBlock } from "@/components/code-block"
-import { ArrowRight, Rocket, BookOpen, Code, Mail, Users, Target, LayoutTemplate, FormInput, Webhook, type LucideIcon } from "lucide-react"
+import { ArrowRight, Mail, Users, Target, LayoutTemplate, FormInput, Webhook, type LucideIcon } from "lucide-react"
 
-// The landing's language: purple-arc labels before titles, open grids with
-// lines only between items, no hover on the items.
+// The landing's language: purple-arc labels before titles, and the feature
+// rows of metigan.io (.kc-item, .doc-row): equal cells closed by thin lines,
+// icon tiles, 18px titles, 15px text, an "Open" link on the doc links.
 
 const features: { icon: LucideIcon; title: string; text: string }[] = [
   { icon: Mail, title: "Email Sending", text: "Send transactional and marketing emails with HTML, attachments and templates." },
@@ -14,11 +15,11 @@ const features: { icon: LucideIcon; title: string; text: string }[] = [
   { icon: Webhook, title: "Webhooks", text: "Get real-time notifications about email events, form submissions, and more via webhooks." },
 ]
 
-const paths: { icon: LucideIcon; title: string; text: string; href: string }[] = [
-  { icon: Rocket, title: "Installation", href: "/docs/installation", text: "Get started by installing the Metigan SDK in your project. Works with npm, yarn, and pnpm." },
-  { icon: Rocket, title: "Quick Start", href: "/docs/quick-start", text: "Send your first email in 5 minutes with our quick start guide. Perfect for developers new to Metigan." },
-  { icon: Code, title: "API Reference", href: "/docs/api/email", text: "Every SDK method, type and option, with examples." },
-  { icon: BookOpen, title: "Guides & Tutorials", href: "/docs/guides/sending-emails", text: "Step-by-step guides for OTP codes, transactional email, SMTP, templates and webhooks." },
+const paths: { title: string; text: string; href: string }[] = [
+  { title: "Installation", href: "/docs/installation", text: "Get started by installing the Metigan SDK in your project. Works with npm, yarn, and pnpm." },
+  { title: "Quick Start", href: "/docs/quick-start", text: "Send your first email in 5 minutes with our quick start guide. Perfect for developers new to Metigan." },
+  { title: "API Reference", href: "/docs/api/email", text: "Every SDK method, type and option, with examples." },
+  { title: "Guides & Tutorials", href: "/docs/guides/sending-emails", text: "Step-by-step guides for OTP codes, transactional email, SMTP, templates and webhooks." },
 ]
 
 const next = [
@@ -38,7 +39,8 @@ function Head({ label, title, sub }: { label: string; title: string; sub: string
   )
 }
 
-const icon = "flex h-10 w-10 items-center justify-center rounded-full bg-[var(--k-a159103255014)] text-[var(--k-d2c0ff)]"
+// the icon tile, round as on the rest of the docs
+const tile = "mb-7 flex h-10 w-10 items-center justify-center rounded-full bg-[var(--k-a159103255014)] text-[var(--k-d2c0ff)]"
 
 export default function DocsPage() {
   return (
@@ -59,12 +61,12 @@ export default function DocsPage() {
 
       <section className="flex flex-col gap-8">
         <Head label="Features" title="Key Features" sub="What you can build with the API and the SDKs" />
-        <div className="grid gap-px bg-[var(--gl)] sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-px border-y border-[var(--gl)] bg-[var(--gl)] sm:grid-cols-2 lg:grid-cols-3">
           {features.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="flex flex-col gap-3 bg-background py-7 sm:px-7 sm:first:pl-0 lg:[&:nth-child(3n+1)]:pl-0">
-              <span className={icon}><Icon className="h-[18px] w-[18px]" strokeWidth={1.8} /></span>
-              <b className="mt-1 text-[16px] font-medium tracking-[-0.015em] text-[var(--k-ffffff)]">{title}</b>
-              <p className="m-0 text-[14px] font-light leading-[1.65] text-[var(--k-958fa6)]">{text}</p>
+            <div key={title} className="flex flex-col bg-background px-6 py-8 lg:p-8">
+              <span className={tile}><Icon className="h-5 w-5" strokeWidth={1.5} /></span>
+              <h3 className="m-0 text-[18px] font-medium leading-[1.3] tracking-[-0.02em] text-[var(--k-ffffff)]">{title}</h3>
+              <p className="mb-0 mt-2 text-[15px] font-light leading-[1.65] text-[var(--k-958fa6)]">{text}</p>
             </div>
           ))}
         </div>
@@ -72,15 +74,14 @@ export default function DocsPage() {
 
       <section className="flex flex-col gap-8">
         <Head label="Start here" title="Get Started" sub="Choose your path to start building with Metigan" />
-        <div className="grid gap-px bg-[var(--gl)] md:grid-cols-2">
-          {paths.map(({ icon: Icon, title, text, href }) => (
-            <Link key={href} href={href} className="flex flex-col gap-3 bg-background py-7 md:px-7 md:[&:nth-child(odd)]:pl-0">
-              <span className="flex items-center gap-3">
-                <span className={icon}><Icon className="h-[18px] w-[18px]" strokeWidth={1.8} /></span>
-                <b className="text-[17px] font-medium tracking-[-0.015em] text-[var(--k-ffffff)]">{title}</b>
-                <ArrowRight className="ml-auto h-4 w-4 text-[var(--k-b9a4ff)]" />
+        <div className="grid gap-px border-y border-[var(--gl)] bg-[var(--gl)] md:grid-cols-2">
+          {paths.map(({ title, text, href }) => (
+            <Link key={href} href={href} className="group flex flex-col bg-background px-6 py-8 transition-colors hover:bg-[var(--k-a255255255004)] lg:p-8">
+              <h3 className="m-0 text-[18px] font-medium leading-[1.3] tracking-[-0.02em] text-[var(--k-ffffff)]">{title}</h3>
+              <p className="mb-0 mt-2 text-[15px] font-light leading-[1.65] text-[var(--k-958fa6)]">{text}</p>
+              <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[13px] text-[var(--k-d2c0ff)]">
+                Open <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
               </span>
-              <p className="m-0 text-[14px] font-light leading-[1.65] text-[var(--k-958fa6)]">{text}</p>
             </Link>
           ))}
         </div>
