@@ -6,7 +6,7 @@ import Link from "next/link"
 
 // The step number in a small round tile, like the round icon tiles on the docs home.
 const stepNum =
-  "flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--k-a159103255014)] font-mono text-[12px] text-[var(--k-d2c0ff)]"
+  "flex h-6 w-6 shrink-0 translate-y-[3px] items-center justify-center rounded-full bg-[var(--k-a159103255014)] font-mono text-[11px] text-[var(--k-d2c0ff)]"
 
 export default function QuickStartPage() {
   return (
