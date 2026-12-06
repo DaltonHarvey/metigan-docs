@@ -550,7 +550,9 @@ pre code.hljs {
   @apply text-[var(--k-ffffff)] hover:underline font-medium;
 }
 
-.prose code {
+/* Inline code only: code inside a <pre> belongs to the code window and must
+   not get a chip on every line. */
+.prose :not(pre) > code {
   @apply bg-muted px-1.5 py-0.5 rounded text-sm font-mono;
 }
 
