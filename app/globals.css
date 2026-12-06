@@ -513,7 +513,7 @@ pre code.hljs {
    landing: headings in medium weight with tight tracking, body in light.
    These win over the size classes each page still carries, so all pages read
    the same. Blocks marked not-prose keep their own sizes. */
-.prose h1:where(:not(.not-prose *)) {
+.prose h1:where(:not(.not-prose, .not-prose *)) {
   @apply mb-6 mt-0;
   font-size: 44px;
   font-weight: 500;
@@ -521,7 +521,7 @@ pre code.hljs {
   letter-spacing: -0.04em;
 }
 
-.prose h2:where(:not(.not-prose *)) {
+.prose h2:where(:not(.not-prose, .not-prose *)) {
   @apply mt-12 mb-6 scroll-mt-20;
   font-size: 30px;
   font-weight: 500;
@@ -529,7 +529,7 @@ pre code.hljs {
   letter-spacing: -0.035em;
 }
 
-.prose h3:where(:not(.not-prose *)) {
+.prose h3:where(:not(.not-prose, .not-prose *)) {
   @apply mt-8 mb-4 scroll-mt-20;
   font-size: 22px;
   font-weight: 500;
@@ -537,7 +537,7 @@ pre code.hljs {
   letter-spacing: -0.025em;
 }
 
-.prose h4:where(:not(.not-prose *)) {
+.prose h4:where(:not(.not-prose, .not-prose *)) {
   @apply mt-6 mb-3;
   font-size: 17px;
   font-weight: 500;
@@ -546,15 +546,15 @@ pre code.hljs {
 }
 
 @media (min-width: 768px) {
-  .prose h1:where(:not(.not-prose *)) {
+  .prose h1:where(:not(.not-prose, .not-prose *)) {
     font-size: 56px;
   }
-  .prose h2:where(:not(.not-prose *)) {
+  .prose h2:where(:not(.not-prose, .not-prose *)) {
     font-size: 36px;
   }
 }
 
-.prose p:where(:not(.not-prose *)) {
+.prose p:where(:not(.not-prose, .not-prose *)) {
   @apply mb-6;
   font-size: 16px;
   font-weight: 300;
@@ -562,31 +562,31 @@ pre code.hljs {
 }
 
 /* the lead paragraph under each page title */
-.prose h1:where(:not(.not-prose *)) + p {
+.prose h1:where(:not(.not-prose, .not-prose *)) + p {
   font-size: 17px;
   line-height: 1.7;
 }
 
 /* Lists in running text only: grids and numbered rows marked not-prose lay
    themselves out (the old rules added gaps that showed as thick grey bars). */
-.prose ul:where(:not(.not-prose *)),
-.prose ol:where(:not(.not-prose *)) {
+.prose ul:where(:not(.not-prose, .not-prose *)),
+.prose ol:where(:not(.not-prose, .not-prose *)) {
   @apply mb-6 ml-6 space-y-2;
 }
 
-.prose ul:where(:not(.not-prose *)) {
+.prose ul:where(:not(.not-prose, .not-prose *)) {
   @apply list-disc;
 }
 
-.prose ol:where(:not(.not-prose *)) {
+.prose ol:where(:not(.not-prose, .not-prose *)) {
   @apply list-decimal;
 }
 
-.prose li:where(:not(.not-prose *)) {
+.prose li:where(:not(.not-prose, .not-prose *)) {
   @apply leading-relaxed;
 }
 
-.prose a {
+.prose a:where(:not(.not-prose, .not-prose *)) {
   @apply text-[var(--k-ffffff)] hover:underline font-medium;
 }
 
@@ -944,6 +944,7 @@ html.has-cursor [contenteditable="true"] {
   --k-9ee6c4: #9ee6c4;
   --k-f87171: #f87171;
   --k-fca5a5: #fca5a5;
+  --k-warn: #f5c46b;
   --k-fcd34d: #fcd34d;
   --k-a000035: rgba(0, 0, 0, 0.35);
   --k-a159103255007: rgba(159, 103, 255, 0.07);
@@ -994,6 +995,7 @@ html.has-cursor [contenteditable="true"] {
   --k-9ee6c4: #2caa6f;
   --k-f87171: #dc2626;
   --k-fca5a5: #b91c1c;
+  --k-warn: #b45309;
   --k-fcd34d: #b45309;
   --k-a000035: rgba(40, 24, 90, 0.087);
   --k-a159103255007: rgba(139, 92, 246, 0.045);

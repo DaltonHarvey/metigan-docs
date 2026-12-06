@@ -1,4 +1,5 @@
 ﻿import { CodeBlock } from "@/components/code-block"
+import { Steps } from "@/components/site/open-list"
 import { Callout } from "@/components/callout"
 import Link from "next/link"
 
@@ -51,20 +52,7 @@ export default function ConceptsOverviewPage() {
           Metigan consists of several key components that work together to provide a complete email solution:
         </p>
 
-        <ol className="not-prose !m-0 grid !list-none gap-px bg-[var(--gl)] !p-0 [&>li]:!mt-0">
-          {components.map((c, i) => (
-            <li key={c.title} className="flex gap-4 bg-background py-6">
-              <span className="font-mono text-[13px] text-[var(--k-b9a4ff)]">0{i + 1}</span>
-              <span className="flex flex-col gap-1.5">
-                <h3 className="!m-0 !text-[16px] !leading-[1.4] !font-medium !tracking-[-0.015em] text-[var(--k-ffffff)]">{c.title}</h3>
-                <span className="text-[14px] font-light leading-[1.65] text-[var(--k-958fa6)]">{c.text}</span>
-                <Link href={c.href} className="mt-1 text-[14px] font-medium text-[var(--k-d2c0ff)] hover:underline">
-                  {c.link} &rarr;
-                </Link>
-              </span>
-            </li>
-          ))}
-        </ol>
+        <Steps items={components} />
       </section>
 
       <section className="space-y-6">

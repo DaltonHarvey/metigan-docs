@@ -1,4 +1,5 @@
 ﻿import { CodeBlock } from "@/components/code-block"
+import { Steps } from "@/components/site/open-list"
 import { Callout } from "@/components/callout"
 
 const requirements: { title: string; text: React.ReactNode }[] = [
@@ -77,17 +78,7 @@ pnpm add metigan`}
           <p className="text-muted-foreground mb-4 leading-relaxed">
             Before installing, make sure you have the following prerequisites:
           </p>
-          <ol className="not-prose !m-0 grid !list-none gap-px bg-[var(--gl)] !p-0 [&>li]:!mt-0">
-            {requirements.map((r, i) => (
-              <li key={r.title} className="flex gap-4 bg-background py-6">
-                <span className="font-mono text-[13px] text-[var(--k-b9a4ff)]">0{i + 1}</span>
-                <span className="flex flex-col gap-1.5">
-                  <h3 className="!m-0 !text-[16px] !leading-[1.4] !font-medium !tracking-[-0.015em] text-[var(--k-ffffff)]">{r.title}</h3>
-                  <span className="text-[14px] font-light leading-[1.65] text-[var(--k-958fa6)]">{r.text}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
+          <Steps items={requirements} />
         </section>
 
         <section>
