@@ -7,7 +7,8 @@ import { docsConfig, type DocItem } from "@/lib/docs-config"
 // The docs home, laid out like metigan.io's home (metigan-home-v2): the
 // landing's 1160px container (.wrap), 136px between sections (.sec), centred
 // section heads (eyebrow, 50px title, 17px lead, 64px to the grid), hatched
-// bands between groups, and grids of 40px cells divided by thin lines, four
+// bands between groups, and grids of 40px cells divided by thin lines (none
+// above or below a grid), four
 // or three across like the landing's .kc-row4 / .kc-row3, one below 980px.
 // Every item comes from the sidebar's own list (lib/docs-config).
 
@@ -15,7 +16,8 @@ const section = (title: string) => docsConfig.find((s) => s.title === title)?.it
 
 const wrap = "mx-auto w-full max-w-[1160px] px-5 min-[981px]:px-10"
 const sec = "py-20 min-[861px]:py-[88px] min-[981px]:py-[136px]"
-const grid = "mt-16 grid gap-px border-y border-[var(--gl)] bg-[var(--gl)]"
+// only lines between the items, none above or below the grid
+const grid = "mt-16 grid gap-px bg-[var(--gl)]"
 
 function Head({ label, title, sub }: { label: string; title: string; sub?: string }) {
   return (
@@ -121,7 +123,7 @@ export default function Home() {
         <section className={`${sec} border-t border-[var(--gl)]`}>
           <div className={wrap}>
             <Head label="REST API" title="Any stack, over HTTP" sub="Every endpoint, with the request and the response." />
-            <div className="mt-16 flex flex-col gap-px border-y border-[var(--gl)] bg-[var(--gl)]">
+            <div className="mt-16 flex flex-col gap-px bg-[var(--gl)]">
               {api.map((i) => (
                 <Link key={i.href} href={i.href} className="group flex items-center gap-4 bg-background px-6 py-5 transition-colors hover:bg-[var(--k-a255255255004)] min-[981px]:px-10">
                   <span className="text-[15px] font-medium text-[var(--k-ffffff)]">{i.title}</span>
