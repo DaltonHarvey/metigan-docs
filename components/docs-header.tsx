@@ -85,6 +85,9 @@ export function DocsHeader({ sidebar }: { sidebar?: boolean }) {
 
         {/* Actions */}
         <div className="flex items-center space-x-2">
+          <div className="md:hidden">
+            <DocsSearch compact />
+          </div>
           <Link href="https://app.metigan.io" className="site-btn hidden sm:inline-flex">
             Go to App
           </Link>
