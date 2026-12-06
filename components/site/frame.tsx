@@ -19,7 +19,7 @@ export function Frame({ sidebar, children }: { sidebar?: boolean; children: Reac
           <Crosses top="0%" sidebar={sidebar} />
         </div>
         {sidebar ? (
-          <DocsEnd landing={<><FinalCta /><SiteFooter /></>} />
+          <DocsEnd />
         ) : (
           <>
             <FinalCta />

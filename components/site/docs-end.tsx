@@ -1,6 +1,5 @@
 "use client"
 
-import type { ReactNode } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { ArrowLeft, ArrowRight } from "lucide-react"
@@ -9,13 +8,10 @@ import { docsConfig } from "@/lib/docs-config"
 const APP = "https://app.metigan.io"
 const pages = docsConfig.flatMap((section) => section.items)
 
-// How a docs page ends. The docs home keeps the landing's CTA and footer
-// (passed in as `landing`); an article ends with the previous and next pages
-// in sidebar order and one thin line, so readers keep reading instead of
-// meeting a sales pitch.
-export function DocsEnd({ landing }: { landing: ReactNode }) {
+// How every docs page ends: the previous and next pages in sidebar order and
+// one thin line, so readers keep reading instead of meeting a sales pitch.
+export function DocsEnd() {
   const pathname = usePathname()
-  if (pathname === "/docs") return <>{landing}</>
 
   const i = pages.findIndex((p) => p.href === pathname)
   const prev = i > 0 ? pages[i - 1] : undefined
