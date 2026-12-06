@@ -32,22 +32,22 @@ function Head({ label, title, sub }: { label: string; title: string; sub: string
   return (
     <div className="flex flex-col gap-3">
       <span className="site-eyebrow">{label}</span>
-      <h2 className="m-0 text-[30px] md:text-[36px] font-medium leading-[1.08] tracking-[-0.04em] text-white">{title}</h2>
+      <h2 className="m-0 text-[30px] md:text-[36px] font-medium leading-[1.08] tracking-[-0.04em] text-[var(--k-ffffff)]">{title}</h2>
       <p className="m-0 text-[15px] font-light leading-[1.7] text-muted-foreground">{sub}</p>
     </div>
   )
 }
 
-const icon = "flex h-10 w-10 items-center justify-center rounded-full bg-[rgba(159,103,255,0.14)] text-[#d2c0ff]"
+const icon = "flex h-10 w-10 items-center justify-center rounded-full bg-[var(--k-a159103255014)] text-[var(--k-d2c0ff)]"
 
 export default function DocsPage() {
   return (
     <div className="not-prose flex flex-col gap-20">
       <header className="flex flex-col gap-5">
-        <h1 className="m-0 text-[44px] md:text-[56px] font-medium leading-[1.02] tracking-[-0.04em] text-white">
+        <h1 className="m-0 text-[44px] md:text-[56px] font-medium leading-[1.02] tracking-[-0.04em] text-[var(--k-ffffff)]">
           Welcome to <em className="text-gradient-brand not-italic">Metigan</em>
         </h1>
-        <p className="m-0 max-w-[680px] text-[17px] font-light leading-[1.7] text-[#a6a1b5]">
+        <p className="m-0 max-w-[680px] text-[17px] font-light leading-[1.7] text-[var(--k-a6a1b5)]">
           Metigan sends transactional and marketing email through an API, an SMTP relay and SDKs for Node.js, Python, Go and PHP.
           These docs cover setup, every endpoint and the common tasks.
         </p>
@@ -63,8 +63,8 @@ export default function DocsPage() {
           {features.map(({ icon: Icon, title, text }) => (
             <div key={title} className="flex flex-col gap-3 bg-background py-7 sm:px-7 sm:first:pl-0 lg:[&:nth-child(3n+1)]:pl-0">
               <span className={icon}><Icon className="h-[18px] w-[18px]" strokeWidth={1.8} /></span>
-              <b className="mt-1 text-[16px] font-medium tracking-[-0.015em] text-white">{title}</b>
-              <p className="m-0 text-[14px] font-light leading-[1.65] text-[#958fa6]">{text}</p>
+              <b className="mt-1 text-[16px] font-medium tracking-[-0.015em] text-[var(--k-ffffff)]">{title}</b>
+              <p className="m-0 text-[14px] font-light leading-[1.65] text-[var(--k-958fa6)]">{text}</p>
             </div>
           ))}
         </div>
@@ -77,10 +77,10 @@ export default function DocsPage() {
             <Link key={href} href={href} className="flex flex-col gap-3 bg-background py-7 md:px-7 md:[&:nth-child(odd)]:pl-0">
               <span className="flex items-center gap-3">
                 <span className={icon}><Icon className="h-[18px] w-[18px]" strokeWidth={1.8} /></span>
-                <b className="text-[17px] font-medium tracking-[-0.015em] text-white">{title}</b>
-                <ArrowRight className="ml-auto h-4 w-4 text-[#b9a4ff]" />
+                <b className="text-[17px] font-medium tracking-[-0.015em] text-[var(--k-ffffff)]">{title}</b>
+                <ArrowRight className="ml-auto h-4 w-4 text-[var(--k-b9a4ff)]" />
               </span>
-              <p className="m-0 text-[14px] font-light leading-[1.65] text-[#958fa6]">{text}</p>
+              <p className="m-0 text-[14px] font-light leading-[1.65] text-[var(--k-958fa6)]">{text}</p>
             </Link>
           ))}
         </div>
@@ -127,11 +127,11 @@ sendEmail();`}
         <ol className="m-0 grid list-none gap-px bg-[var(--gl)] p-0 md:grid-cols-2">
           {next.map((n, i) => (
             <li key={n.title} className="flex gap-4 bg-background py-6 md:px-7 md:[&:nth-child(odd)]:pl-0">
-              <span className="font-mono text-[13px] text-[#b9a4ff]">0{i + 1}</span>
+              <span className="font-mono text-[13px] text-[var(--k-b9a4ff)]">0{i + 1}</span>
               <span className="flex flex-col gap-1.5">
-                <b className="text-[15px] font-medium text-white">{n.title}</b>
-                <span className="text-[14px] font-light leading-[1.65] text-[#958fa6]">
-                  {n.before} <Link href={n.href} className="font-medium text-[#d2c0ff] hover:underline">{n.link}</Link> {n.after}
+                <b className="text-[15px] font-medium text-[var(--k-ffffff)]">{n.title}</b>
+                <span className="text-[14px] font-light leading-[1.65] text-[var(--k-958fa6)]">
+                  {n.before} <Link href={n.href} className="font-medium text-[var(--k-d2c0ff)] hover:underline">{n.link}</Link> {n.after}
                 </span>
               </span>
             </li>

@@ -84,7 +84,7 @@ export function CodeWindow() {
             onClick={() => setActive(l)}
             className={cn(
               "inline-flex h-[30px] items-center rounded-full px-[13px] text-[12.5px] transition-colors",
-              active.name === l.name ? "bg-[rgba(255,255,255,0.08)] text-white" : "text-[#8d899c] hover:text-white"
+              active.name === l.name ? "bg-[var(--k-a255255255008)] text-[var(--k-ffffff)]" : "text-[var(--k-8d899c)] hover:text-[var(--k-ffffff)]"
             )}
           >
             {l.name}

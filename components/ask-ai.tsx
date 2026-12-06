@@ -475,9 +475,9 @@ export function AskAI() {
         <Button
           variant="outline"
           size="sm"
-          className="h-9 gap-1.5 rounded-full border-0 bg-transparent px-3 shadow-[inset_0_0_0_1px_var(--gl)] hover:bg-[rgba(255,255,255,0.04)] sm:gap-2"
+          className="h-9 gap-1.5 rounded-full border-0 bg-transparent px-3 shadow-[inset_0_0_0_1px_var(--gl)] hover:bg-[var(--k-a255255255004)] sm:gap-2"
         >
-          <MessageSquareText className="h-4 w-4 text-[#b9a4ff]" />
+          <MessageSquareText className="h-4 w-4 text-[var(--k-b9a4ff)]" />
           <span className="hidden sm:inline text-xs sm:text-sm">Ask AI</span>
           <kbd className="hidden lg:inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium">
             <span className="text-xs">⌘</span>I
@@ -488,8 +488,8 @@ export function AskAI() {
         <DialogHeader className="px-4 sm:px-6 py-3 sm:py-4 border-b border-border bg-background shrink-0">
           <div className="flex items-center justify-between">
             <DialogTitle className="flex items-center gap-2 sm:gap-3">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[rgba(159,103,255,0.14)] flex items-center justify-center">
-                <MessageSquareText className="h-4 w-4 sm:h-5 sm:w-5 text-[#d2c0ff]" />
+              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[var(--k-a159103255014)] flex items-center justify-center">
+                <MessageSquareText className="h-4 w-4 sm:h-5 sm:w-5 text-[var(--k-d2c0ff)]" />
               </div>
               <div>
                 <span className="text-base sm:text-lg font-semibold text-foreground">Metigan AI</span>
@@ -548,15 +548,15 @@ export function AskAI() {
                   )}
                 >
                   {message.role === "assistant" && (
-                    <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-[rgba(159,103,255,0.14)] flex items-center justify-center shrink-0">
-                      <MessageSquareText className="h-3 w-3 sm:h-4 sm:w-4 text-[#d2c0ff]" />
+                    <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-[var(--k-a159103255014)] flex items-center justify-center shrink-0">
+                      <MessageSquareText className="h-3 w-3 sm:h-4 sm:w-4 text-[var(--k-d2c0ff)]" />
                     </div>
                   )}
                   <div
                     className={cn(
                       "rounded-xl sm:rounded-2xl max-w-[85%] sm:max-w-[80%] text-xs sm:text-sm",
                       message.role === "user"
-                        ? "bg-[#7c3aed] text-white px-3 sm:px-4 py-2 sm:py-3"
+                        ? "bg-[var(--k-7c3aed)] text-white px-3 sm:px-4 py-2 sm:py-3"
                         : "bg-muted/50 border border-border px-3 sm:px-4 py-2 sm:py-3"
                     )}
                   >
@@ -592,14 +592,14 @@ export function AskAI() {
               onKeyDown={handleKeyDown}
               placeholder="Ask a question..."
               rows={1}
-              className="flex-1 resize-none rounded-lg sm:rounded-xl border border-border bg-muted/30 px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[#8b5cf6]/50 focus:border-[#8b5cf6]/50 min-h-[40px] sm:min-h-[48px] max-h-[100px] sm:max-h-[120px] placeholder:text-muted-foreground"
+              className="flex-1 resize-none rounded-lg sm:rounded-xl border border-border bg-muted/30 px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[var(--k-8b5cf6)]/50 focus:border-[var(--k-8b5cf6)]/50 min-h-[40px] sm:min-h-[48px] max-h-[100px] sm:max-h-[120px] placeholder:text-muted-foreground"
               disabled={isLoading}
             />
             <Button
               type="submit"
               size="icon"
               disabled={isLoading || !input.trim()}
-              className="h-10 w-10 sm:h-12 sm:w-12 rounded-full bg-[linear-gradient(180deg,#a47bff,#7c3aed)] disabled:opacity-50"
+              className="h-10 w-10 sm:h-12 sm:w-12 rounded-full bg-[linear-gradient(180deg,var(--k-a47bff),var(--k-7c3aed))] disabled:opacity-50"
             >
               {isLoading ? (
                 <Loader2 className="h-4 w-4 sm:h-5 sm:w-5 animate-spin" />

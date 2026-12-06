@@ -56,7 +56,7 @@ export function DocsHeader({ sidebar }: { sidebar?: boolean }) {
                             className={cn(
                               "flex items-center gap-2.5 border-l px-3 py-2 text-[14px] transition-colors",
                               isActive
-                                ? "border-[#8b5cf6] text-white"
+                                ? "border-[var(--k-8b5cf6)] text-[var(--k-ffffff)]"
                                 : "border-[var(--gl)] font-light text-muted-foreground hover:text-foreground"
                             )}
                           >
@@ -72,7 +72,7 @@ export function DocsHeader({ sidebar }: { sidebar?: boolean }) {
             </SheetContent>
           </Sheet>
 
-          <Link href="/" aria-label="Metigan Docs" className="inline-flex items-center gap-2.5 text-white">
+          <Link href="/" aria-label="Metigan Docs" className="inline-flex items-center gap-2.5 text-[var(--k-ffffff)]">
             <MetiganSymbol className="h-5" />
             <span className="text-[18px] font-semibold tracking-[-0.04em]">metigan</span>
             <span className="hidden sm:inline text-[13px] font-medium text-muted-foreground">Docs</span>

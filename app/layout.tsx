@@ -104,7 +104,11 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#060509",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#060509" },
+    { media: "(prefers-color-scheme: light)", color: "#f8f7fb" },
+  ],
+  colorScheme: "dark light",
 }
 
 export default function RootLayout({
@@ -115,7 +119,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning className={cn(inter.variable, interTight.variable, jetbrainsMono.variable)}>
       <body className={cn("min-h-screen bg-background font-sans antialiased", inter.className)}>
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} forcedTheme="dark">
+        <ThemeProvider>
           <SiteCursor />
           {children}
           <SonnerProvider />

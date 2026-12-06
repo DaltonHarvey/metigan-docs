@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react"
 import { Copy, Check } from "lucide-react"
 import { toast } from "sonner"
 import { cn } from "@/lib/utils"
-import { useTheme } from "next-themes"
 
 // Importar CSS do highlight.js
 import "highlight.js/styles/atom-one-light.css"
@@ -22,8 +21,6 @@ export function CodeBlock({ code, language, className, showLineNumbers = true, f
   const [copied, setCopied] = useState(false)
   const [isHighlighted, setIsHighlighted] = useState(false)
   const [mounted, setMounted] = useState(false)
-  const { theme } = useTheme()
-  const isDark = theme === "dark"
 
   // Garantir que só renderize diferenças após mount para evitar hydration mismatch
   useEffect(() => {
@@ -115,107 +112,32 @@ export function CodeBlock({ code, language, className, showLineNumbers = true, f
 
   const displayLanguage = languageLabels[language] || language.charAt(0).toUpperCase() + language.slice(1)
 
-  // Estilos personalizados para o tema escuro - estilo Resend
   // The landing's code colours (metigan.io code window): soft grey text,
-  // violet keywords, green strings, dim line numbers.
-  const darkCustomStyles = `
-    .dark .hljs { background: transparent !important; color: #a9a5b6 !important; }
-    .dark .hljs-keyword, .dark .hljs-selector-tag, .dark .hljs-built_in, .dark .hljs-operator { color: #cdb8ff; }
-    .dark .hljs-string, .dark .hljs-template-string, .dark .hljs-regexp { color: #9ee6c4; }
-    .dark .hljs-title.function_, .dark .hljs-function, .dark .hljs-title, .dark .hljs-class .hljs-title { color: #ece6ff; }
-    .dark .hljs-attr, .dark .hljs-name, .dark .hljs-tag, .dark .hljs-section, .dark .hljs-property { color: #c9c5d6; }
-    .dark .hljs-literal, .dark .hljs-number, .dark .hljs-variable, .dark .hljs-template-variable, .dark .hljs-selector-class, .dark .hljs-selector-id { color: #d2c0ff; }
-    .dark .hljs-comment, .dark .hljs-quote, .dark .hljs-meta { color: #6f6a80; font-style: normal; }
-    .dark .hljs-punctuation { color: #a9a5b6; }
-    .dark .hljs-deletion { background-color: rgba(248,113,113,.12); color: #fca5a5; }
-    .dark .hljs-addition { background-color: rgba(52,211,153,.12); color: #7ee6be; }
-  `
-
-  // Estilos personalizados para o tema claro - estilo moderno
-  const lightCustomStyles = `
-    .hljs {
-      background: transparent !important;
-      color: #24292f !important;
-    }
-    .hljs-keyword,
-    .hljs-selector-tag,
-    .hljs-built_in {
-      color: #cf222e;
-      font-weight: 600;
-    }
-    .hljs-string,
-    .hljs-template-string {
-      color: #0a3069;
-    }
-    .hljs-title.function_,
-    .hljs-function {
-      color: #8250df;
-      font-weight: 600;
-    }
-    .hljs-attr,
-    .hljs-name,
-    .hljs-tag {
-      color: #1168e3;
-    }
-    .hljs-selector-class,
-    .hljs-selector-id {
-      color: #953800;
-    }
-    .hljs-comment,
-    .hljs-quote {
-      color: #656d76;
-      font-style: italic;
-    }
-    .hljs-variable,
-    .hljs-template-variable {
-      color: #953800;
-    }
-    .hljs-literal,
-    .hljs-number {
-      color: #0550ae;
-      font-weight: 500;
-    }
-    .hljs-title,
-    .hljs-class .hljs-title {
-      color: #8250df;
-      font-weight: 600;
-    }
-    .hljs-section,
-    .hljs-property {
-      color: #1168e3;
-    }
-    .hljs-punctuation {
-      color: #24292f;
-    }
-    .hljs-operator {
-      color: #cf222e;
-    }
-    .hljs-regexp {
-      color: #1168e3;
-    }
-    .hljs-meta {
-      color: #656d76;
-    }
-    .hljs-deletion {
-      background-color: #ffebe9;
-      color: #82071e;
-    }
-    .hljs-addition {
-      background-color: #dafbe1;
-      color: #1a7f37;
-    }
+  // violet keywords, green strings, dim line numbers. Tokens, so light mode
+  // (device in light) gets the landing's light values.
+  const codeStyles = `
+    .hljs { background: transparent !important; color: var(--k-a9a5b6) !important; }
+    .hljs-keyword, .hljs-selector-tag, .hljs-built_in, .hljs-operator { color: var(--k-cdb8ff); }
+    .hljs-string, .hljs-template-string, .hljs-regexp { color: var(--k-9ee6c4); }
+    .hljs-title.function_, .hljs-function, .hljs-title, .hljs-class .hljs-title { color: var(--k-ece6ff); }
+    .hljs-attr, .hljs-name, .hljs-tag, .hljs-section, .hljs-property { color: var(--k-c9c5d6); }
+    .hljs-literal, .hljs-number, .hljs-variable, .hljs-template-variable, .hljs-selector-class, .hljs-selector-id { color: var(--k-d2c0ff); }
+    .hljs-comment, .hljs-quote, .hljs-meta { color: var(--k-6f6a80); font-style: normal; }
+    .hljs-punctuation { color: var(--k-a9a5b6); }
+    .hljs-deletion { background-color: var(--k-a248113113012); color: var(--k-fca5a5); }
+    .hljs-addition { background-color: var(--k-a52211153012); color: var(--k-7ee6be); }
   `
 
   return (
-    <div className={cn("not-prose my-5 overflow-hidden rounded-[16px] bg-[#0b0a10] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)]", className)}>
+    <div className={cn("not-prose my-5 overflow-hidden rounded-[16px] bg-[var(--k-0b0a10)] shadow-[inset_0_0_0_1px_var(--k-a255255255007)]", className)}>
       {/* Estilos personalizados */}
-      <style dangerouslySetInnerHTML={{ __html: mounted && isDark ? darkCustomStyles : lightCustomStyles }} />
+      <style dangerouslySetInnerHTML={{ __html: codeStyles }} />
 
       {/* Cabeçalho do bloco de código */}
-      <div className="flex items-center justify-between gap-3 border-b border-[rgba(255,255,255,0.06)] px-3 py-2.5">
+      <div className="flex items-center justify-between gap-3 border-b border-[var(--k-a255255255006)] px-3 py-2.5">
         <div className="flex items-center space-x-2">
           {fileName && (
-            <span className="mr-1 flex items-center pl-1 font-mono text-[12px] text-[#8d899c]">
+            <span className="mr-1 flex items-center pl-1 font-mono text-[12px] text-[var(--k-8d899c)]">
               <svg className="w-3.5 h-3.5 mr-1" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path
                   d="M13 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V9L13 2Z"
@@ -235,24 +157,24 @@ export function CodeBlock({ code, language, className, showLineNumbers = true, f
               {fileName}
             </span>
           )}
-          <span className="inline-flex h-[26px] items-center rounded-full bg-[rgba(255,255,255,0.06)] px-3 text-[12px] font-medium text-[#d6d3e0]">
+          <span className="inline-flex h-[26px] items-center rounded-full bg-[var(--k-a255255255006)] px-3 text-[12px] font-medium text-[var(--k-d6d3e0)]">
             {displayLanguage}
           </span>
         </div>
         <button
           onClick={copyToClipboard}
-          className="group inline-flex h-[26px] items-center rounded-full px-2.5 transition-colors hover:bg-[rgba(255,255,255,0.06)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8b5cf6]"
+          className="group inline-flex h-[26px] items-center rounded-full px-2.5 transition-colors hover:bg-[var(--k-a255255255006)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--k-8b5cf6)]"
           aria-label="Copy code"
         >
           {copied ? (
             <div className="flex items-center">
-              <Check className="h-3.5 w-3.5 text-[#7ee6be]" />
-              <span className="ml-1.5 text-[12px] text-[#7ee6be]">Copied!</span>
+              <Check className="h-3.5 w-3.5 text-[var(--k-7ee6be)]" />
+              <span className="ml-1.5 text-[12px] text-[var(--k-7ee6be)]">Copied!</span>
             </div>
           ) : (
             <div className="flex items-center">
-              <Copy className="h-3.5 w-3.5 text-[#8d899c] group-hover:text-white" />
-              <span className="ml-1.5 text-[12px] text-[#8d899c] group-hover:text-white">
+              <Copy className="h-3.5 w-3.5 text-[var(--k-8d899c)] group-hover:text-[var(--k-ffffff)]" />
+              <span className="ml-1.5 text-[12px] text-[var(--k-8d899c)] group-hover:text-[var(--k-ffffff)]">
                 Copy
               </span>
             </div>
@@ -265,7 +187,7 @@ export function CodeBlock({ code, language, className, showLineNumbers = true, f
         {showLineNumbers && (
           <div className="absolute left-0 top-0 bottom-0 z-10 flex select-none flex-col py-5 pl-4 pr-3 text-right">
             {codeLines.map((_, i) => (
-              <div key={i} className="select-none font-mono text-[12px] leading-[1.85] text-[#4e4a5c]">
+              <div key={i} className="select-none font-mono text-[12px] leading-[1.85] text-[var(--k-4e4a5c)]">
                 {i + 1}
               </div>
             ))}

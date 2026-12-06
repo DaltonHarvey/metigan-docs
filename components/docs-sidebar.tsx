@@ -32,14 +32,14 @@ export function DocsSidebar() {
                       className={cn(
                         "flex items-center gap-2.5 border-l py-[7px] pl-4 pr-2 text-[13.5px] transition-colors",
                         isActive
-                          ? "border-[#8b5cf6] font-medium text-white"
+                          ? "border-[var(--k-8b5cf6)] font-medium text-[var(--k-ffffff)]"
                           : "border-[var(--gl)] font-light text-muted-foreground hover:text-foreground"
                       )}
                     >
-                      {Icon && <Icon className={cn("h-[15px] w-[15px] shrink-0", isActive ? "text-[#b9a4ff]" : "opacity-70")} strokeWidth={1.8} />}
+                      {Icon && <Icon className={cn("h-[15px] w-[15px] shrink-0", isActive ? "text-[var(--k-b9a4ff)]" : "opacity-70")} strokeWidth={1.8} />}
                       <span className="truncate">{item.title}</span>
                       {item.badge && (
-                        <span className="ml-auto rounded-full bg-[rgba(159,103,255,0.18)] px-2 py-0.5 text-[11px] font-medium text-[#d2c0ff]">
+                        <span className="ml-auto rounded-full bg-[var(--k-a159103255018)] px-2 py-0.5 text-[11px] font-medium text-[var(--k-d2c0ff)]">
                           {item.badge}
                         </span>
                       )}

@@ -8,13 +8,13 @@ const calloutVariants = cva(
   {
     variants: {
       variant: {
-        default: "border-[var(--gl)] bg-[rgba(255,255,255,0.025)] text-[#b9b5c6] [&>svg]:text-[#8d899c]",
-        note: "border-[#8b5cf6] bg-[rgba(159,103,255,0.07)] text-[#c9c5d6] [&>svg]:text-[#b9a4ff]",
-        info: "border-[#8b5cf6] bg-[rgba(159,103,255,0.07)] text-[#c9c5d6] [&>svg]:text-[#b9a4ff]",
-        warning: "border-[#fcd34d] bg-[rgba(252,211,77,0.06)] text-[#c9c5d6] [&>svg]:text-[#fcd34d]",
-        error: "border-[#f87171] bg-[rgba(248,113,113,0.07)] text-[#c9c5d6] [&>svg]:text-[#fca5a5]",
-        success: "border-[#34d399] bg-[rgba(52,211,153,0.07)] text-[#c9c5d6] [&>svg]:text-[#7ee6be]",
-        tip: "border-[#8b5cf6] bg-[rgba(159,103,255,0.07)] text-[#c9c5d6] [&>svg]:text-[#b9a4ff]",
+        default: "border-[var(--gl)] bg-[var(--k-a2552552550025)] text-[var(--k-b9b5c6)] [&>svg]:text-[var(--k-8d899c)]",
+        note: "border-[var(--k-8b5cf6)] bg-[var(--k-a159103255007)] text-[var(--k-c9c5d6)] [&>svg]:text-[var(--k-b9a4ff)]",
+        info: "border-[var(--k-8b5cf6)] bg-[var(--k-a159103255007)] text-[var(--k-c9c5d6)] [&>svg]:text-[var(--k-b9a4ff)]",
+        warning: "border-[var(--k-fcd34d)] bg-[var(--k-a25221177006)] text-[var(--k-c9c5d6)] [&>svg]:text-[var(--k-fcd34d)]",
+        error: "border-[var(--k-f87171)] bg-[var(--k-a248113113007)] text-[var(--k-c9c5d6)] [&>svg]:text-[var(--k-fca5a5)]",
+        success: "border-[var(--k-34d399)] bg-[var(--k-a52211153007)] text-[var(--k-c9c5d6)] [&>svg]:text-[var(--k-7ee6be)]",
+        tip: "border-[var(--k-8b5cf6)] bg-[var(--k-a159103255007)] text-[var(--k-c9c5d6)] [&>svg]:text-[var(--k-b9a4ff)]",
       },
     },
     defaultVariants: {
@@ -46,11 +46,11 @@ export function Callout({ className, variant = "default", title, children, ...pr
     <div className={cn(calloutVariants({ variant }), className)} {...props}>
       <Icon className="h-4 w-4" />
       {title && (
-        <div className="mb-1 text-[14.5px] font-medium leading-snug tracking-[-0.01em] text-white">
+        <div className="mb-1 text-[14.5px] font-medium leading-snug tracking-[-0.01em] text-[var(--k-ffffff)]">
           {title}
         </div>
       )}
-      <div className="text-[14px] font-light leading-[1.7] [&_p]:mt-2 [&_code]:rounded-md [&_code]:bg-[rgba(255,255,255,0.06)] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:text-[13px]">
+      <div className="text-[14px] font-light leading-[1.7] [&_p]:mt-2 [&_code]:rounded-md [&_code]:bg-[var(--k-a255255255006)] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:text-[13px]">
         {children}
       </div>
     </div>

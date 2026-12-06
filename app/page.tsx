@@ -14,8 +14,8 @@ function Head({ label, title, sub }: { label: string; title: string; sub?: strin
   return (
     <div className="flex flex-col gap-3">
       <span className="site-eyebrow">{label}</span>
-      <h2 className="m-0 text-[32px] md:text-[44px] font-medium leading-[1.06] tracking-[-0.04em] text-white">{title}</h2>
-      {sub && <p className="m-0 max-w-[560px] text-[15px] font-light leading-[1.7] text-[#a6a1b5]">{sub}</p>}
+      <h2 className="m-0 text-[32px] md:text-[44px] font-medium leading-[1.06] tracking-[-0.04em] text-[var(--k-ffffff)]">{title}</h2>
+      {sub && <p className="m-0 max-w-[560px] text-[15px] font-light leading-[1.7] text-[var(--k-a6a1b5)]">{sub}</p>}
     </div>
   )
 }
@@ -26,14 +26,14 @@ function Item({ item, icon = true }: { item: DocItem; icon?: boolean }) {
     <Link href={item.href} className="flex flex-col gap-2.5 bg-background p-7">
       <span className="flex items-center gap-3">
         {icon && Icon && (
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[rgba(159,103,255,0.14)] text-[#d2c0ff]">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--k-a159103255014)] text-[var(--k-d2c0ff)]">
             <Icon className="h-4 w-4" strokeWidth={1.8} />
           </span>
         )}
-        <b className="text-[16px] font-medium tracking-[-0.015em] text-white">{item.title}</b>
-        <ArrowRight className="ml-auto h-4 w-4 text-[#b9a4ff]" />
+        <b className="text-[16px] font-medium tracking-[-0.015em] text-[var(--k-ffffff)]">{item.title}</b>
+        <ArrowRight className="ml-auto h-4 w-4 text-[var(--k-b9a4ff)]" />
       </span>
-      {item.description && <p className="m-0 text-[14px] font-light leading-[1.65] text-[#958fa6]">{item.description}</p>}
+      {item.description && <p className="m-0 text-[14px] font-light leading-[1.65] text-[var(--k-958fa6)]">{item.description}</p>}
     </Link>
   )
 }
@@ -63,7 +63,7 @@ export default function Home() {
             <h1 className="m-0 text-[44px] md:text-[68px] font-medium leading-[1.02] tracking-[-0.04em]">
               <span className="silver">Send your first email</span> <em className="text-gradient-brand not-italic">in minutes</em>
             </h1>
-            <p className="m-0 max-w-[520px] text-[17px] font-light leading-[1.7] text-[#a6a1b5]">
+            <p className="m-0 max-w-[520px] text-[17px] font-light leading-[1.7] text-[var(--k-a6a1b5)]">
               Guides, SDKs and the REST API for Metigan: transactional email, campaigns, SMTP relay, templates, forms and webhooks.
             </p>
             <div className="flex flex-wrap gap-3 pt-1">
@@ -101,9 +101,9 @@ export default function Home() {
             </div>
             <div className="grid grid-cols-2 gap-px border-t border-[var(--gl)] bg-[var(--gl)] sm:grid-cols-3">
               {sdks.map((i) => (
-                <Link key={i.href} href={i.href} className="flex items-center justify-between bg-background px-7 py-5 text-[14.5px] text-white">
+                <Link key={i.href} href={i.href} className="flex items-center justify-between bg-background px-7 py-5 text-[14.5px] text-[var(--k-ffffff)]">
                   {i.title}
-                  <ArrowRight className="h-4 w-4 text-[#b9a4ff]" />
+                  <ArrowRight className="h-4 w-4 text-[var(--k-b9a4ff)]" />
                 </Link>
               ))}
             </div>
@@ -115,9 +115,9 @@ export default function Home() {
             <div className="flex flex-col gap-px border-t border-[var(--gl)] bg-[var(--gl)]">
               {api.map((i) => (
                 <Link key={i.href} href={i.href} className="flex items-center gap-4 bg-background px-7 py-[18px]">
-                  <span className="text-[14.5px] text-white">{i.title}</span>
-                  <span className="hidden text-[13.5px] font-light text-[#8d899c] sm:inline">{i.description}</span>
-                  <ArrowRight className="ml-auto h-4 w-4 flex-none text-[#b9a4ff]" />
+                  <span className="text-[14.5px] text-[var(--k-ffffff)]">{i.title}</span>
+                  <span className="hidden text-[13.5px] font-light text-[var(--k-8d899c)] sm:inline">{i.description}</span>
+                  <ArrowRight className="ml-auto h-4 w-4 flex-none text-[var(--k-b9a4ff)]" />
                 </Link>
               ))}
             </div>

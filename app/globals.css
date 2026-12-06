@@ -3,8 +3,7 @@
 @tailwind utilities;
 
 /* ============================================================================
-   METIGAN DOCS - PROFESSIONAL DARK THEME
-   Inspired by Resend's elegant, minimal design
+   METIGAN DOCS - night by default, light when the device is in light mode
    ============================================================================ */
 
 @layer base {
@@ -34,25 +33,28 @@
     --brand-purple: 262 83% 58%;
   }
 
-  .dark {
-    --background: 255 29% 3%;
-    --foreground: 260 33% 96%;
-    --card: 255 22% 5%;
-    --card-foreground: 260 33% 96%;
-    --popover: 255 22% 5%;
-    --popover-foreground: 260 33% 96%;
+  /* Light: only when the device is in light mode (next-themes follows
+     prefers-color-scheme and sets .light or .dark on <html>, no switch on
+     the page). Same values as the landing and the login in light. */
+  .light {
+    --background: 255 33% 98%;
+    --foreground: 257 30% 9%;
+    --card: 0 0% 100%;
+    --card-foreground: 257 30% 9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 257 30% 9%;
     --primary: 262 83% 58%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 255 16% 10%;
-    --secondary-foreground: 260 33% 96%;
-    --muted: 255 16% 10%;
-    --muted-foreground: 257 11% 61%;
-    --accent: 255 16% 10%;
-    --accent-foreground: 260 33% 96%;
-    --destructive: 0 62% 50%;
+    --secondary: 257 24% 94%;
+    --secondary-foreground: 257 30% 9%;
+    --muted: 257 24% 94%;
+    --muted-foreground: 256 12% 38%;
+    --accent: 257 24% 94%;
+    --accent-foreground: 257 30% 9%;
+    --destructive: 0 72% 45%;
     --destructive-foreground: 0 0% 98%;
-    --border: 255 14% 14%;
-    --input: 255 14% 14%;
+    --border: 260 18% 90%;
+    --input: 260 18% 90%;
     --ring: 262 83% 58%;
   }
 }
@@ -482,11 +484,11 @@ pre code.hljs {
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-white/10 rounded-full;
+  @apply bg-[var(--k-a25525525501)] rounded-full;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-white/20;
+  @apply bg-[var(--k-a25525525502)];
 }
 
 /* ============================================================================
@@ -545,7 +547,7 @@ pre code.hljs {
 }
 
 .prose a {
-  @apply text-white hover:underline font-medium;
+  @apply text-[var(--k-ffffff)] hover:underline font-medium;
 }
 
 .prose code {
@@ -655,7 +657,7 @@ pre code.hljs {
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #b9a4ff;
+  color: var(--k-b9a4ff);
 }
 .site-eyebrow::before {
   content: "";
@@ -767,7 +769,7 @@ html.has-cursor [contenteditable="true"] {
 
 /* The landing's closing call to action (components/site/final-cta.tsx) */
 .silver {
-  background: linear-gradient(180deg, #ffffff 30%, #a7a2b8 100%);
+  background: linear-gradient(180deg, var(--k-ffffff) 30%, var(--k-a7a2b8) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -789,7 +791,7 @@ html.has-cursor [contenteditable="true"] {
   position: absolute;
   inset: 0;
   opacity: 0.5;
-  background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-image: linear-gradient(var(--k-a2552552550035) 1px, transparent 1px), linear-gradient(90deg, var(--k-a2552552550035) 1px, transparent 1px);
   background-size: 56px 56px;
   -webkit-mask-image: radial-gradient(ellipse 55% 60% at 50% 45%, #000 10%, transparent 75%);
   mask-image: radial-gradient(ellipse 55% 60% at 50% 45%, #000 10%, transparent 75%);
@@ -802,7 +804,7 @@ html.has-cursor [contenteditable="true"] {
   height: 524px;
   max-width: none;
   transform: translateX(-50%);
-  color: #fff;
+  color: var(--k-ffffff);
   opacity: 0.07;
   -webkit-mask-image: radial-gradient(ellipse 50% 60% at 50% 40%, #000 30%, transparent 90%);
   mask-image: radial-gradient(ellipse 50% 60% at 50% 40%, #000 30%, transparent 90%);
@@ -816,4 +818,182 @@ html.has-cursor [contenteditable="true"] {
 .site-fade {
   -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 72px), transparent);
   mask-image: linear-gradient(180deg, #000 calc(100% - 72px), transparent);
+}
+
+/* ============================================================================
+   COLOR TOKENS
+   Named after their night value, as on the landing (metigan-home-v2,
+   src/index.css): night is the original design, light is the landing's own
+   light value where it has one, or the login's (metigan-mvp, auth-shell.css).
+   Text on colour that must stay white (purple buttons) does not use them.
+   ============================================================================ */
+
+:root {
+  --k-ffffff: #ffffff;
+  --k-0b0a10: #0b0a10;
+  --k-1e1033: #1e1033;
+  --k-34d399: #34d399;
+  --k-4e4a5c: #4e4a5c;
+  --k-6f6a80: #6f6a80;
+  --k-7c3aed: #7c3aed;
+  --k-7ee6be: #7ee6be;
+  --k-8b5cf6: #8b5cf6;
+  --k-8d899c: #8d899c;
+  --k-958fa6: #958fa6;
+  --k-a47bff: #a47bff;
+  --k-a6a1b5: #a6a1b5;
+  --k-a7a2b8: #a7a2b8;
+  --k-a9a5b6: #a9a5b6;
+  --k-b9a4ff: #b9a4ff;
+  --k-b9b5c6: #b9b5c6;
+  --k-c9c5d6: #c9c5d6;
+  --k-cdb8ff: #cdb8ff;
+  --k-d2c0ff: #d2c0ff;
+  --k-d6d3e0: #d6d3e0;
+  --k-d9d3ea: #d9d3ea;
+  --k-ece6ff: #ece6ff;
+  --k-edeaf5: #edeaf5;
+  --k-9ee6c4: #9ee6c4;
+  --k-f87171: #f87171;
+  --k-fca5a5: #fca5a5;
+  --k-fcd34d: #fcd34d;
+  --k-a000035: rgba(0, 0, 0, 0.35);
+  --k-a159103255007: rgba(159, 103, 255, 0.07);
+  --k-a159103255014: rgba(159, 103, 255, 0.14);
+  --k-a159103255018: rgba(159, 103, 255, 0.18);
+  --k-a248113113007: rgba(248, 113, 113, 0.07);
+  --k-a248113113012: rgba(248, 113, 113, 0.12);
+  --k-a25221177006: rgba(252, 211, 77, 0.06);
+  --k-a52211153007: rgba(52, 211, 153, 0.07);
+  --k-a52211153012: rgba(52, 211, 153, 0.12);
+  --k-a2552552550025: rgba(255, 255, 255, 0.025);
+  --k-a2552552550035: rgba(255, 255, 255, 0.035);
+  --k-a255255255004: rgba(255, 255, 255, 0.04);
+  --k-a255255255006: rgba(255, 255, 255, 0.06);
+  --k-a255255255007: rgba(255, 255, 255, 0.07);
+  --k-a255255255008: rgba(255, 255, 255, 0.08);
+  --k-a25525525501: rgba(255, 255, 255, 0.1);
+  --k-a255255255012: rgba(255, 255, 255, 0.12);
+  --k-a25525525502: rgba(255, 255, 255, 0.2);
+  --k-a25525525507: rgba(255, 255, 255, 0.7);
+}
+
+.light {
+  --k-ffffff: #0f0f0f;
+  --k-0b0a10: #ffffff;
+  --k-1e1033: #f1ecf9;
+  --k-34d399: #10b981;
+  --k-4e4a5c: #b5b1c0;
+  --k-6f6a80: #918da1;
+  --k-7c3aed: #7c3aed;
+  --k-7ee6be: #047857;
+  --k-8b5cf6: #8b5cf6;
+  --k-8d899c: #736f84;
+  --k-958fa6: #6b647e;
+  --k-a47bff: #a47bff;
+  --k-a6a1b5: #5b556c;
+  --k-a7a2b8: #58526b;
+  --k-a9a5b6: #595468;
+  --k-b9a4ff: #7860c7;
+  --k-b9b5c6: #494458;
+  --k-c9c5d6: #393449;
+  --k-cdb8ff: #7f60c7;
+  --k-d2c0ff: #7e60c7;
+  --k-d6d3e0: #2e2a3b;
+  --k-d9d3ea: #8b82a6;
+  --k-ece6ff: #14101e;
+  --k-edeaf5: #181226;
+  --k-9ee6c4: #2caa6f;
+  --k-f87171: #dc2626;
+  --k-fca5a5: #b91c1c;
+  --k-fcd34d: #b45309;
+  --k-a000035: rgba(40, 24, 90, 0.087);
+  --k-a159103255007: rgba(139, 92, 246, 0.045);
+  --k-a159103255014: rgba(139, 92, 246, 0.08);
+  --k-a159103255018: rgba(139, 92, 246, 0.1);
+  --k-a248113113007: rgba(220, 38, 38, 0.045);
+  --k-a248113113012: rgba(220, 38, 38, 0.08);
+  --k-a25221177006: rgba(234, 179, 8, 0.07);
+  --k-a52211153007: rgba(16, 185, 129, 0.06);
+  --k-a52211153012: rgba(16, 185, 129, 0.12);
+  --k-a2552552550025: rgba(20, 16, 40, 0.028);
+  --k-a2552552550035: rgba(20, 16, 40, 0.039);
+  --k-a255255255004: rgba(20, 16, 40, 0.044);
+  --k-a255255255006: rgba(20, 16, 40, 0.066);
+  --k-a255255255007: rgba(20, 16, 40, 0.077);
+  --k-a255255255008: rgba(20, 16, 40, 0.088);
+  --k-a25525525501: rgba(20, 16, 40, 0.11);
+  --k-a255255255012: rgba(20, 16, 40, 0.132);
+  --k-a25525525502: rgba(20, 16, 40, 0.22);
+  --k-a25525525507: rgba(20, 16, 40, 0.77);
+
+  /* the frame: guides, "+" marks and hatched bands in ink (login values) */
+  --gl: rgba(11, 10, 16, 0.08);
+  --cross: rgba(11, 10, 16, 0.3);
+  --hatch: rgba(91, 70, 160, 0.13);
+}
+
+/* light: page text in the landing's ink instead of the night greys */
+.light .prose-invert {
+  --tw-prose-invert-body: #393449;
+  --tw-prose-invert-headings: #14101e;
+  --tw-prose-invert-lead: #5b556c;
+  --tw-prose-invert-links: #7860c7;
+  --tw-prose-invert-bold: #14101e;
+  --tw-prose-invert-counters: #6b647e;
+  --tw-prose-invert-bullets: #b5b1c0;
+  --tw-prose-invert-hr: rgba(11, 10, 16, 0.08);
+  --tw-prose-invert-quotes: #14101e;
+  --tw-prose-invert-quote-borders: #dddae3;
+  --tw-prose-invert-captions: #6b647e;
+  --tw-prose-invert-kbd: #14101e;
+  --tw-prose-invert-code: #14101e;
+  --tw-prose-invert-pre-code: #393449;
+  --tw-prose-invert-pre-bg: transparent;
+  --tw-prose-invert-th-borders: #dddae3;
+  --tw-prose-invert-td-borders: #ebe8f0;
+}
+
+/* light: accent words in a calmer violet (the night version runs lilac to purple) */
+.light .text-gradient-brand {
+  background-image: linear-gradient(100deg, #8a76c4 0%, #7b62c9 55%, #7452d0 100%);
+}
+
+/* light: the closing CTA keeps one soft purple light instead of the
+   night-sky ramp, and the solid "m" gives way to a drafted one (landing) */
+.light .site-cta-bg {
+  background: radial-gradient(ellipse 72% 115% at 50% 118%, rgba(139, 92, 246, 0.18) 0%, rgba(139, 92, 246, 0.08) 30%, rgba(139, 92, 246, 0.02) 55%, transparent 75%);
+}
+.site-cta-m-draft { display: none; overflow: visible; }
+.light .site-cta-m:not(.site-cta-m-draft) { display: none; }
+.light .site-cta-m-draft {
+  display: block;
+  opacity: 1;
+  width: 440px;
+  height: 360px;
+  bottom: 0;
+  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 96%);
+  mask-image: linear-gradient(180deg, #000 55%, transparent 96%);
+}
+.site-cta-m-draft .cmd-front { fill: rgba(139, 92, 246, 0.05); stroke: rgba(124, 58, 237, 0.45); stroke-width: 1.25; }
+.site-cta-m-draft .cmd-guide * { fill: none; stroke: rgba(20, 16, 40, 0.07); stroke-width: 1; stroke-dasharray: 2 6; }
+@media (max-width: 760px) {
+  .light .site-cta-m-draft { width: 300px; height: 246px; }
+}
+
+/* light: the cursor's shadow is lighter on the pale page (login) */
+.light .site-cursor { filter: drop-shadow(0 2px 4px rgba(40, 24, 90, 0.25)); }
+.light ::selection { background: rgba(124, 58, 237, 0.18); }
+
+/* the device switched light/dark: colours ease for a moment instead of
+   jumping (ThemeFade in components/theme-provider.tsx adds the class) */
+html.theming,
+html.theming *,
+html.theming *::before,
+html.theming *::after {
+  transition: background-color 0.6s ease, color 0.6s ease, border-color 0.6s ease, box-shadow 0.6s ease, fill 0.6s ease, stroke 0.6s ease !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.theming,
+  html.theming * { transition: none !important; }
 }
