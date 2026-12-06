@@ -2,6 +2,13 @@
 import { Callout } from "@/components/callout"
 import Link from "next/link"
 
+const components = [
+  { title: "Email API", href: "/docs/api/email", link: "View Email API", text: "Send transactional and marketing emails with support for HTML, templates, attachments, and advanced features like tracking and analytics." },
+  { title: "Contact Management", href: "/docs/api/contacts", link: "View Contacts API", text: "Manage contacts, subscribers, and customer data with built-in validation, deduplication, and segmentation capabilities." },
+  { title: "Templates & Forms", href: "/docs/api/templates", link: "View Templates API", text: "Create reusable email templates and build custom forms with drag-and-drop form builder for collecting leads and subscriptions." },
+  { title: "Webhooks & Events", href: "/docs/api/webhooks", link: "View Webhooks API", text: "Receive real-time notifications about email events, form submissions, and other actions through webhooks." },
+]
+
 export default function ConceptsOverviewPage() {
   return (
     <div className="space-y-12">
@@ -62,71 +69,20 @@ export default function ConceptsOverviewPage() {
           Metigan consists of several key components that work together to provide a complete email solution:
         </p>
 
-        <div className="space-y-4">
-          <div className="flex items-start gap-4 p-6 rounded-lg border bg-muted/30">
-            <div className="h-10 w-10 rounded-lg bg-muted flex items-center justify-center shrink-0">
-              <span className="text-lg font-bold  dark:">1</span>
-            </div>
-            <div>
-              <h3 className="text-xl font-semibold mb-2">Email API</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed mb-3">
-                Send transactional and marketing emails with support for HTML, templates, attachments, 
-                and advanced features like tracking and analytics.
-              </p>
-              <Link href="/docs/api/email" className="text-sm text-primary hover:underline font-medium">
-                View Email API →
-              </Link>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-4 p-6 rounded-lg border bg-muted/30">
-            <div className="h-10 w-10 rounded-lg bg-muted flex items-center justify-center shrink-0">
-              <span className="text-lg font-bold  dark:">2</span>
-            </div>
-            <div>
-              <h3 className="text-xl font-semibold mb-2">Contact Management</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed mb-3">
-                Manage contacts, subscribers, and customer data with built-in validation, deduplication, 
-                and segmentation capabilities.
-              </p>
-              <Link href="/docs/api/contacts" className="text-sm text-primary hover:underline font-medium">
-                View Contacts API →
-              </Link>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-4 p-6 rounded-lg border bg-muted/30">
-            <div className="h-10 w-10 rounded-lg bg-muted flex items-center justify-center shrink-0">
-              <span className="text-lg font-bold  dark:">3</span>
-            </div>
-            <div>
-              <h3 className="text-xl font-semibold mb-2">Templates & Forms</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed mb-3">
-                Create reusable email templates and build custom forms with drag-and-drop form builder 
-                for collecting leads and subscriptions.
-              </p>
-              <Link href="/docs/api/templates" className="text-sm text-primary hover:underline font-medium">
-                View Templates API →
-              </Link>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-4 p-6 rounded-lg border bg-muted/30">
-            <div className="h-10 w-10 rounded-lg bg-muted flex items-center justify-center shrink-0">
-              <span className="text-lg font-bold  dark:">4</span>
-            </div>
-            <div>
-              <h3 className="text-xl font-semibold mb-2">Webhooks & Events</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed mb-3">
-                Receive real-time notifications about email events, form submissions, and other actions 
-                through webhooks.
-              </p>
-              <Link href="/docs/api/webhooks" className="text-sm text-primary hover:underline font-medium">
-                View Webhooks API →
-              </Link>
-            </div>
-          </div>
-        </div>
+        <ol className="not-prose !m-0 grid !list-none gap-px bg-[var(--gl)] !p-0 [&>li]:!mt-0">
+          {components.map((c, i) => (
+            <li key={c.title} className="flex gap-4 bg-background py-6">
+              <span className="font-mono text-[13px] text-[var(--k-b9a4ff)]">0{i + 1}</span>
+              <span className="flex flex-col gap-1.5">
+                <h3 className="!m-0 !text-[16px] !leading-[1.4] !font-medium !tracking-[-0.015em] text-[var(--k-ffffff)]">{c.title}</h3>
+                <span className="text-[14px] font-light leading-[1.65] text-[var(--k-958fa6)]">{c.text}</span>
+                <Link href={c.href} className="mt-1 text-[14px] font-medium text-[var(--k-d2c0ff)] hover:underline">
+                  {c.link} &rarr;
+                </Link>
+              </span>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section className="space-y-6">

@@ -1,7 +1,15 @@
 import { CodeBlock } from "@/components/code-block"
 import { Callout } from "@/components/callout"
 import Link from "next/link"
-import { ArrowRight, Mail, Users, Target, LayoutTemplate, FormInput, Key, Zap, ShieldCheck } from "lucide-react"
+import { ArrowRight, Mail, Users, Target, LayoutTemplate, FormInput, Key, Zap, ShieldCheck, type LucideIcon } from "lucide-react"
+
+const endpoints: { icon: LucideIcon; title: string; text: string; href: string; routes: [string, string][] }[] = [
+  { icon: Mail, title: "Email", text: "Send emails, OTP codes, and transactional messages", href: "/docs/rest-api/email", routes: [["POST", "/email/send"], ["POST", "/otp/send"]] },
+  { icon: Users, title: "Contacts", text: "Create, update, and manage contact records", href: "/docs/rest-api/contacts", routes: [["POST", "/contacts"], ["GET", "/contacts"]] },
+  { icon: Target, title: "Audiences", text: "Organize contacts into segmented audiences", href: "/docs/rest-api/audiences", routes: [["POST", "/audiences"], ["GET", "/audiences"]] },
+  { icon: LayoutTemplate, title: "Templates", text: "Create and manage reusable email templates", href: "/docs/rest-api/templates", routes: [["POST", "/templates"], ["GET", "/templates"]] },
+  { icon: FormInput, title: "Forms", text: "Submit form data and manage form configurations", href: "/docs/rest-api/forms", routes: [["POST", "/forms/submit"], ["GET", "/forms"]] },
+]
 
 export const metadata = {
   title: "REST API Reference | Metigan",
@@ -246,126 +254,31 @@ export default function RestApiPage() {
           Explore the complete API reference for each module:
         </p>
         
-        <div className="grid gap-4 md:grid-cols-2">
-          <Link 
-            href="/docs/rest-api/email"
-            className="group p-6 border rounded-lg"
-          >
-            <div className="flex items-start gap-4">
-              <div className="p-2 bg-primary/10 rounded-lg">
-                <Mail className="w-6 h-6 text-primary" />
-              </div>
-              <div className="flex-1">
-                <div className="flex items-center gap-2">
-                  <h3 className="font-semibold transition-colors">Email</h3>
-                  <ArrowRight className="w-4 h-4 opacity-60" />
-                </div>
-                <p className="text-sm text-muted-foreground mt-1">
-                  Send emails, OTP codes, and transactional messages
-                </p>
-                <div className="flex flex-wrap gap-1 mt-3">
-                  <span className="text-xs px-2 py-0.5 bg-emerald-500/10 text-emerald-500 rounded">POST /email/send</span>
-                  <span className="text-xs px-2 py-0.5 bg-blue-500/10 text-blue-500 rounded">POST /otp/send</span>
-                </div>
-              </div>
-            </div>
-          </Link>
-
-          <Link 
-            href="/docs/rest-api/contacts"
-            className="group p-6 border rounded-lg"
-          >
-            <div className="flex items-start gap-4">
-              <div className="p-2 bg-primary/10 rounded-lg">
-                <Users className="w-6 h-6 text-primary" />
-              </div>
-              <div className="flex-1">
-                <div className="flex items-center gap-2">
-                  <h3 className="font-semibold transition-colors">Contacts</h3>
-                  <ArrowRight className="w-4 h-4 opacity-60" />
-                </div>
-                <p className="text-sm text-muted-foreground mt-1">
-                  Create, update, and manage contact records
-                </p>
-                <div className="flex flex-wrap gap-1 mt-3">
-                  <span className="text-xs px-2 py-0.5 bg-emerald-500/10 text-emerald-500 rounded">POST /contacts</span>
-                  <span className="text-xs px-2 py-0.5 bg-blue-500/10 text-blue-500 rounded">GET /contacts</span>
-                </div>
-              </div>
-            </div>
-          </Link>
-
-          <Link 
-            href="/docs/rest-api/audiences"
-            className="group p-6 border rounded-lg"
-          >
-            <div className="flex items-start gap-4">
-              <div className="p-2 bg-primary/10 rounded-lg">
-                <Target className="w-6 h-6 text-primary" />
-              </div>
-              <div className="flex-1">
-                <div className="flex items-center gap-2">
-                  <h3 className="font-semibold transition-colors">Audiences</h3>
-                  <ArrowRight className="w-4 h-4 opacity-60" />
-                </div>
-                <p className="text-sm text-muted-foreground mt-1">
-                  Organize contacts into segmented audiences
-                </p>
-                <div className="flex flex-wrap gap-1 mt-3">
-                  <span className="text-xs px-2 py-0.5 bg-emerald-500/10 text-emerald-500 rounded">POST /audiences</span>
-                  <span className="text-xs px-2 py-0.5 bg-blue-500/10 text-blue-500 rounded">GET /audiences</span>
-                </div>
-              </div>
-            </div>
-          </Link>
-
-          <Link 
-            href="/docs/rest-api/templates"
-            className="group p-6 border rounded-lg"
-          >
-            <div className="flex items-start gap-4">
-              <div className="p-2 bg-primary/10 rounded-lg">
-                <LayoutTemplate className="w-6 h-6 text-primary" />
-              </div>
-              <div className="flex-1">
-                <div className="flex items-center gap-2">
-                  <h3 className="font-semibold transition-colors">Templates</h3>
-                  <ArrowRight className="w-4 h-4 opacity-60" />
-                </div>
-                <p className="text-sm text-muted-foreground mt-1">
-                  Create and manage reusable email templates
-                </p>
-                <div className="flex flex-wrap gap-1 mt-3">
-                  <span className="text-xs px-2 py-0.5 bg-emerald-500/10 text-emerald-500 rounded">POST /templates</span>
-                  <span className="text-xs px-2 py-0.5 bg-blue-500/10 text-blue-500 rounded">GET /templates</span>
-                </div>
-              </div>
-            </div>
-          </Link>
-
-          <Link 
-            href="/docs/rest-api/forms"
-            className="group p-6 border rounded-lg"
-          >
-            <div className="flex items-start gap-4">
-              <div className="p-2 bg-primary/10 rounded-lg">
-                <FormInput className="w-6 h-6 text-primary" />
-              </div>
-              <div className="flex-1">
-                <div className="flex items-center gap-2">
-                  <h3 className="font-semibold transition-colors">Forms</h3>
-                  <ArrowRight className="w-4 h-4 opacity-60" />
-                </div>
-                <p className="text-sm text-muted-foreground mt-1">
-                  Submit form data and manage form configurations
-                </p>
-                <div className="flex flex-wrap gap-1 mt-3">
-                  <span className="text-xs px-2 py-0.5 bg-emerald-500/10 text-emerald-500 rounded">POST /forms/submit</span>
-                  <span className="text-xs px-2 py-0.5 bg-blue-500/10 text-blue-500 rounded">GET /forms</span>
-                </div>
-              </div>
-            </div>
-          </Link>
+        <div className="not-prose grid gap-px bg-[var(--gl)] md:grid-cols-2">
+          {endpoints.map(({ icon: Icon, title, text, href, routes }) => (
+            <Link
+              key={href}
+              href={href}
+              className="flex flex-col gap-3 bg-background py-7 md:px-7 md:[&:nth-child(odd)]:pl-0 md:[&:last-child:nth-child(odd)]:col-span-2"
+            >
+              <span className="flex items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--k-a159103255014)] text-[var(--k-d2c0ff)]">
+                  <Icon className="h-[18px] w-[18px]" strokeWidth={1.8} />
+                </span>
+                <b className="text-[17px] font-medium tracking-[-0.015em] text-[var(--k-ffffff)]">{title}</b>
+                <ArrowRight className="ml-auto h-4 w-4 text-[var(--k-b9a4ff)]" />
+              </span>
+              <p className="!m-0 text-[14px] font-light !leading-[1.65] text-[var(--k-958fa6)]">{text}</p>
+              <span className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[12px]">
+                {routes.map(([method, path]) => (
+                  <span key={method + path}>
+                    <span className={method === "POST" ? "text-emerald-400" : "text-blue-400"}>{method}</span>{" "}
+                    <span className="text-[var(--k-a6a1b5)]">{path}</span>
+                  </span>
+                ))}
+              </span>
+            </Link>
+          ))}
         </div>
       </section>
 
