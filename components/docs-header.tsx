@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation"
 import { Menu } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { MetiganSymbol } from "@/components/site/brand"
+import { Crosses } from "@/components/site/crosses"
 import { DocsSearch } from "@/components/docs-search"
 import { AskAI } from "@/components/ask-ai"
 import {
@@ -18,7 +19,7 @@ import {
 import { docsConfig } from "@/lib/docs-config"
 import { cn } from "@/lib/utils"
 
-export function DocsHeader() {
+export function DocsHeader({ sidebar }: { sidebar?: boolean }) {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false)
   const pathname = usePathname()
 
@@ -91,9 +92,7 @@ export function DocsHeader() {
           </Link>
         </div>
       </div>
-      {["0%", "var(--sidebar-w)", "100%"].map((left, i) => (
-        <span key={left} className={i === 1 ? "site-x hidden md:block" : "site-x hidden lg:block"} style={{ left, top: "100%" }} aria-hidden />
-      ))}
+      <Crosses top="100%" sidebar={sidebar} />
     </header>
   )
 }

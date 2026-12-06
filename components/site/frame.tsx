@@ -1,0 +1,25 @@
+import type { ReactNode } from "react"
+import { DocsHeader } from "@/components/docs-header"
+import { FinalCta } from "@/components/site/final-cta"
+import { SiteFooter } from "@/components/site/site-footer"
+import { Crosses } from "@/components/site/crosses"
+
+// The landing's frame, shared by every page: side guides, "+" where lines
+// cross, hatched bands under the header and before the closing CTA, then the
+// landing's CTA and footer.
+export function Frame({ sidebar, children }: { sidebar?: boolean; children: ReactNode }) {
+  return (
+    <div className="min-h-screen bg-background">
+      <div className="relative flex min-h-screen flex-col border-[var(--gl)] lg:mx-8 lg:border-x">
+        <DocsHeader sidebar={sidebar} />
+        <div className="site-hb flex-none" aria-hidden />
+        <div className="flex flex-1">{children}</div>
+        <div className="site-hb relative flex-none border-t border-[var(--gl)]" aria-hidden>
+          <Crosses top="0%" sidebar={sidebar} />
+        </div>
+        <FinalCta />
+        <SiteFooter />
+      </div>
+    </div>
+  )
+}
