@@ -2,10 +2,10 @@
 
 import * as React from "react"
 import Link from "next/link"
-import Image from "next/image"
 import { usePathname } from "next/navigation"
 import { Menu } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { MetiganSymbol } from "@/components/site/brand"
 import { DocsSearch } from "@/components/docs-search"
 import { AskAI } from "@/components/ask-ai"
 import {
@@ -23,8 +23,8 @@ export function DocsHeader() {
   const pathname = usePathname()
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background shadow-sm">
-      <div className="container flex h-16 items-center justify-between px-4 md:px-6">
+    <header className="sticky top-0 z-50 w-full border-b border-[var(--gl)] bg-background/85 backdrop-blur-xl">
+      <div className="flex h-16 items-center justify-between px-5 sm:px-10 lg:px-14">
         {/* Logo and Mobile Menu */}
         <div className="flex items-center space-x-4">
           <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
@@ -34,13 +34,13 @@ export function DocsHeader() {
               </Button>
             </SheetTrigger>
             <SheetContent side="left" className="w-80 p-0">
-              <SheetHeader className="p-4 border-b">
+              <SheetHeader className="p-4 border-b border-[var(--gl)]">
                 <SheetTitle>Documentation</SheetTitle>
               </SheetHeader>
               <div className="overflow-y-auto h-full py-4">
                 {docsConfig.map((section) => (
                   <div key={section.title} className="mb-6 px-4">
-                    <h4 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    <h4 className="site-eyebrow mb-3 !text-[11px]">
                       {section.title}
                     </h4>
                     <div className="space-y-1">
@@ -53,10 +53,10 @@ export function DocsHeader() {
                             href={item.href}
                             onClick={() => setMobileMenuOpen(false)}
                             className={cn(
-                              "flex items-center space-x-2 rounded-md px-3 py-2 text-sm font-medium transition-colors",
+                              "flex items-center gap-2.5 border-l px-3 py-2 text-[14px] transition-colors",
                               isActive
-                                ? "bg-primary text-primary-foreground"
-                                : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+                                ? "border-[#8b5cf6] text-white"
+                                : "border-[var(--gl)] font-light text-muted-foreground hover:text-foreground"
                             )}
                           >
                             {Icon && <Icon className="h-4 w-4" />}
@@ -71,16 +71,10 @@ export function DocsHeader() {
             </SheetContent>
           </Sheet>
 
-          <Link href="/" className="flex items-center space-x-1 group">
-            <Image
-              src="https://res.cloudinary.com/dwsk5thfo/image/upload/v1741872069/l0vobcpkkk2koni3rq8g.svg"
-              alt="Metigan Logo"
-              width={32}
-              height={32}
-              className="h-7 w-auto"
-            />
-            <span className="text-xl font-bold">metigan</span>
-            <span className="text-sm font-medium text-muted-foreground hidden sm:inline">Docs</span>
+          <Link href="/" aria-label="Metigan Docs" className="inline-flex items-center gap-2.5 text-white">
+            <MetiganSymbol className="h-5" />
+            <span className="text-[18px] font-semibold tracking-[-0.04em]">metigan</span>
+            <span className="hidden sm:inline text-[13px] font-medium text-muted-foreground">Docs</span>
           </Link>
         </div>
 
@@ -92,16 +86,14 @@ export function DocsHeader() {
         {/* Actions */}
         <div className="flex items-center space-x-2">
           <AskAI />
-          <Link href="https://app.metigan.io" className="hidden sm:inline-block">
-            <Button 
-              variant="outline" 
-              size="sm"
-            >
-              Go to App
-            </Button>
+          <Link href="https://app.metigan.io" className="site-btn hidden sm:inline-flex">
+            Go to App
           </Link>
         </div>
       </div>
+      {["0%", "var(--sidebar-w)", "100%"].map((left, i) => (
+        <span key={left} className={i === 1 ? "site-x hidden md:block" : "site-x hidden lg:block"} style={{ left, top: "100%" }} aria-hidden />
+      ))}
     </header>
   )
 }
