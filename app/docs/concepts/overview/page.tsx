@@ -6,7 +6,7 @@ export default function ConceptsOverviewPage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4 pb-6 border-b">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Core Concepts</h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Core concepts</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Understand the core concepts and architecture behind Metigan. This section covers the fundamental 
           principles behind the Metigan email platform.
@@ -14,7 +14,7 @@ export default function ConceptsOverviewPage() {
       </div>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Architecture Overview</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Architecture overview</h2>
         <p className="text-muted-foreground leading-relaxed">
           Metigan is built on a modern, scalable architecture designed to handle high volumes of emails 
           with reliability and performance. The SDK provides a simple interface while handling complex 
@@ -31,7 +31,7 @@ export default function ConceptsOverviewPage() {
           </div>
 
           <div className="p-6 rounded-lg border bg-muted">
-            <h3 className="text-xl font-semibold mb-3">Type Safety</h3>
+            <h3 className="text-xl font-semibold mb-3">Type safety</h3>
             <p className="text-sm text-muted-foreground leading-relaxed">
               Built with TypeScript from the ground up, Metigan provides complete type definitions and 
               type safety out of the box. No additional type packages needed.
@@ -39,7 +39,7 @@ export default function ConceptsOverviewPage() {
           </div>
 
           <div className="p-6 rounded-lg border bg-muted">
-            <h3 className="text-xl font-semibold mb-3">Scalable Infrastructure</h3>
+            <h3 className="text-xl font-semibold mb-3">Scalable infrastructure</h3>
             <p className="text-sm text-muted-foreground leading-relaxed">
               Metigan's infrastructure is designed to scale automatically, handling everything from 
               single emails to millions of messages per day.
@@ -47,7 +47,7 @@ export default function ConceptsOverviewPage() {
           </div>
 
           <div className="p-6 rounded-lg border bg-muted">
-            <h3 className="text-xl font-semibold mb-3">Developer Experience</h3>
+            <h3 className="text-xl font-semibold mb-3">Developer experience</h3>
             <p className="text-sm text-muted-foreground leading-relaxed">
               A simple API design with documentation, examples, and tooling to 
               make integration as smooth as possible.
@@ -57,7 +57,7 @@ export default function ConceptsOverviewPage() {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Key Components</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Key components</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           Metigan consists of several key components that work together to provide a complete email solution:
         </p>
@@ -84,7 +84,7 @@ export default function ConceptsOverviewPage() {
               <span className="text-lg font-bold  dark:">2</span>
             </div>
             <div>
-              <h3 className="text-xl font-semibold mb-2">Contact Management</h3>
+              <h3 className="text-xl font-semibold mb-2">Contact management</h3>
               <p className="text-sm text-muted-foreground leading-relaxed mb-3">
                 Manage contacts, subscribers, and customer data with built-in validation, deduplication, 
                 and segmentation capabilities.
@@ -100,7 +100,7 @@ export default function ConceptsOverviewPage() {
               <span className="text-lg font-bold  dark:">3</span>
             </div>
             <div>
-              <h3 className="text-xl font-semibold mb-2">Templates & Forms</h3>
+              <h3 className="text-xl font-semibold mb-2">Templates & forms</h3>
               <p className="text-sm text-muted-foreground leading-relaxed mb-3">
                 Create reusable email templates and build custom forms with drag-and-drop form builder 
                 for collecting leads and subscriptions.
@@ -116,7 +116,7 @@ export default function ConceptsOverviewPage() {
               <span className="text-lg font-bold  dark:">4</span>
             </div>
             <div>
-              <h3 className="text-xl font-semibold mb-2">Webhooks & Events</h3>
+              <h3 className="text-xl font-semibold mb-2">Webhooks & events</h3>
               <p className="text-sm text-muted-foreground leading-relaxed mb-3">
                 Receive real-time notifications about email events, form submissions, and other actions 
                 through webhooks.
@@ -130,7 +130,7 @@ export default function ConceptsOverviewPage() {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Basic Usage Pattern</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Basic usage pattern</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           Here's the typical pattern for using Metigan in your application:
         </p>
@@ -174,7 +174,7 @@ async function sendEmail() {
         />
       </section>
 
-      <Callout variant="tip" title="Next Steps">
+      <Callout variant="tip" title="Next steps">
         <p>
           Now that you understand the core concepts, check out the <Link href="/docs/concepts/error-handling" className="text-primary hover:underline font-medium">Error Handling guide</Link> 
           and <Link href="/docs/concepts/rate-limits" className="text-primary hover:underline font-medium">Rate Limits documentation</Link> to learn about handling errors and managing quotas.

@@ -19,7 +19,7 @@ export default function ContactsEndpointsPage() {
             Contacts
           </span>
         </div>
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Contacts Endpoints</h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Contacts endpoints</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Create, update, delete, and manage contacts in your audiences.
         </p>
@@ -31,12 +31,12 @@ export default function ContactsEndpointsPage() {
           <span className="px-3 py-1 text-sm font-mono font-bold bg-emerald-500/10 text-emerald-500 rounded">POST</span>
           <code className="text-lg font-mono">/api/contacts</code>
         </div>
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Create Contact</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Create contact</h2>
         <p className="text-muted-foreground">
           Create a new contact in an audience.
         </p>
 
-        <h3 className="text-xl font-semibold mt-6">Request Body</h3>
+        <h3 className="text-xl font-semibold mt-6">Request body</h3>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
@@ -100,7 +100,7 @@ export default function ContactsEndpointsPage() {
           </table>
         </div>
 
-        <h3 className="text-xl font-semibold mt-6">Example Request</h3>
+        <h3 className="text-xl font-semibold mt-6">Example request</h3>
         <CodeBlock
           language="bash"
           fileName="curl"
@@ -154,12 +154,12 @@ export default function ContactsEndpointsPage() {
           <span className="px-3 py-1 text-sm font-mono font-bold bg-blue-500/10 text-blue-500 rounded">GET</span>
           <code className="text-lg font-mono">/api/contacts</code>
         </div>
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">List Contacts</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">List contacts</h2>
         <p className="text-muted-foreground">
           Retrieve a paginated list of contacts with optional filters.
         </p>
 
-        <h3 className="text-xl font-semibold mt-6">Query Parameters</h3>
+        <h3 className="text-xl font-semibold mt-6">Query parameters</h3>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
@@ -204,7 +204,7 @@ export default function ContactsEndpointsPage() {
           </table>
         </div>
 
-        <h3 className="text-xl font-semibold mt-6">Example Request</h3>
+        <h3 className="text-xl font-semibold mt-6">Example request</h3>
         <CodeBlock
           language="bash"
           fileName="curl"
@@ -246,12 +246,12 @@ export default function ContactsEndpointsPage() {
           <span className="px-3 py-1 text-sm font-mono font-bold bg-blue-500/10 text-blue-500 rounded">GET</span>
           <code className="text-lg font-mono">/api/contacts/:id</code>
         </div>
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Get Contact</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Get contact</h2>
         <p className="text-muted-foreground">
           Retrieve a single contact by ID.
         </p>
 
-        <h3 className="text-xl font-semibold mt-6">Example Request</h3>
+        <h3 className="text-xl font-semibold mt-6">Example request</h3>
         <CodeBlock
           language="bash"
           fileName="curl"
@@ -291,12 +291,12 @@ export default function ContactsEndpointsPage() {
           <span className="px-3 py-1 text-sm font-mono font-bold bg-blue-500/10 text-blue-500 rounded">GET</span>
           <code className="text-lg font-mono">/api/contacts/email/:email</code>
         </div>
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Get Contact by Email</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Get contact by email</h2>
         <p className="text-muted-foreground">
           Retrieve a contact by email address within an audience.
         </p>
 
-        <h3 className="text-xl font-semibold mt-6">Example Request</h3>
+        <h3 className="text-xl font-semibold mt-6">Example request</h3>
         <CodeBlock
           language="bash"
           fileName="curl"
@@ -311,12 +311,12 @@ export default function ContactsEndpointsPage() {
           <span className="px-3 py-1 text-sm font-mono font-bold bg-yellow-500/10 text-yellow-500 rounded">PATCH</span>
           <code className="text-lg font-mono">/api/contacts/:id</code>
         </div>
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Update Contact</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Update contact</h2>
         <p className="text-muted-foreground">
           Update an existing contact's information.
         </p>
 
-        <h3 className="text-xl font-semibold mt-6">Request Body</h3>
+        <h3 className="text-xl font-semibold mt-6">Request body</h3>
         <p className="text-muted-foreground text-sm">
           Only include fields you want to update.
         </p>
@@ -364,7 +364,7 @@ export default function ContactsEndpointsPage() {
           </table>
         </div>
 
-        <h3 className="text-xl font-semibold mt-6">Example Request</h3>
+        <h3 className="text-xl font-semibold mt-6">Example request</h3>
         <CodeBlock
           language="bash"
           fileName="curl"
@@ -408,18 +408,18 @@ export default function ContactsEndpointsPage() {
           <span className="px-3 py-1 text-sm font-mono font-bold bg-red-500/10 text-red-500 rounded">DELETE</span>
           <code className="text-lg font-mono">/api/contacts/:id</code>
         </div>
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Delete Contact</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Delete contact</h2>
         <p className="text-muted-foreground">
           Permanently delete a contact.
         </p>
 
-        <Callout variant="warning" title="Irreversible Action">
+        <Callout variant="warning" title="Irreversible action">
           <p>
             This action cannot be undone. Consider changing the contact's status to "unsubscribed" instead.
           </p>
         </Callout>
 
-        <h3 className="text-xl font-semibold mt-6">Example Request</h3>
+        <h3 className="text-xl font-semibold mt-6">Example request</h3>
         <CodeBlock
           language="bash"
           fileName="curl"
@@ -444,12 +444,12 @@ export default function ContactsEndpointsPage() {
           <span className="px-3 py-1 text-sm font-mono font-bold bg-emerald-500/10 text-emerald-500 rounded">POST</span>
           <code className="text-lg font-mono">/api/contacts/bulk</code>
         </div>
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Bulk Import Contacts</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Bulk import contacts</h2>
         <p className="text-muted-foreground">
           Import multiple contacts at once. Duplicates are automatically handled.
         </p>
 
-        <h3 className="text-xl font-semibold mt-6">Request Body</h3>
+        <h3 className="text-xl font-semibold mt-6">Request body</h3>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
@@ -479,7 +479,7 @@ export default function ContactsEndpointsPage() {
           </table>
         </div>
 
-        <h3 className="text-xl font-semibold mt-6">Example Request</h3>
+        <h3 className="text-xl font-semibold mt-6">Example request</h3>
         <CodeBlock
           language="bash"
           fileName="curl"
@@ -522,7 +522,7 @@ export default function ContactsEndpointsPage() {
 
       {/* Contact Statuses */}
       <section className="space-y-6 pt-8 border-t">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Contact Statuses</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Contact statuses</h2>
         <p className="text-muted-foreground">
           Available contact status values:
         </p>

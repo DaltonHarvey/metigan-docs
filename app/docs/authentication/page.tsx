@@ -14,7 +14,7 @@ export default function AuthenticationPage() {
 
       <div className="space-y-8">
         <section>
-          <h2 className="text-3xl font-bold tracking-tight mb-4 scroll-mt-20">API Keys</h2>
+          <h2 className="text-3xl font-bold tracking-tight mb-4 scroll-mt-20">API keys</h2>
           <p className="text-muted-foreground mb-6 leading-relaxed">
             Metigan uses API keys to authenticate requests. You can create and manage your API keys in your <a href="https://app.metigan.io/api-keys" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">Metigan Dashboard</a>. 
             API keys are scoped to your account and provide access to all features based on your plan.
@@ -22,16 +22,16 @@ export default function AuthenticationPage() {
         </section>
 
         <section>
-          <h3 className="text-2xl font-semibold mb-4 scroll-mt-20">Getting Your API Key</h3>
+          <h3 className="text-2xl font-semibold mb-4 scroll-mt-20">Getting your API key</h3>
           <p className="text-muted-foreground mb-6 leading-relaxed">
             Follow these steps to get your API key:
           </p>
           <div className="space-y-4">
             {[
-              { step: 1, title: "Log in to Dashboard", description: "Log in to your Metigan Dashboard", link: "https://app.metigan.io" },
-              { step: 2, title: "Navigate to API Keys", description: "Go to Settings → API Keys section" },
-              { step: 3, title: "Create API Key", description: "Click the 'Create API Key' button" },
-              { step: 4, title: "Copy Your Key", description: "Copy your API key immediately (you'll only see it once!)" },
+              { step: 1, title: "Log in to dashboard", description: "Log in to your Metigan Dashboard", link: "https://app.metigan.io" },
+              { step: 2, title: "Navigate to API keys", description: "Go to Settings → API Keys section" },
+              { step: 3, title: "Create API key", description: "Click the 'Create API Key' button" },
+              { step: 4, title: "Copy your key", description: "Copy your API key immediately (you'll only see it once!)" },
             ].map((item) => (
               <div key={item.step} className="flex items-start gap-4 p-4 rounded-lg border bg-muted/30 transition-colors">
                 <div className="flex h-8 w-8 items-center justify-center rounded-full bg-muted text-foreground font-bold shrink-0">
@@ -55,7 +55,7 @@ export default function AuthenticationPage() {
         </section>
 
         <section>
-          <h3 className="text-2xl font-semibold mb-4 scroll-mt-20">Initializing the Client</h3>
+          <h3 className="text-2xl font-semibold mb-4 scroll-mt-20">Initializing the client</h3>
           <p className="text-muted-foreground mb-6 leading-relaxed">
             Initialize the Metigan client with your API key. Always use environment variables in production:
           </p>
@@ -76,7 +76,7 @@ if (!process.env.METIGAN_API_KEY) {
           />
         </section>
 
-        <Callout variant="warning" title="Never Commit API Keys">
+        <Callout variant="warning" title="Never commit API keys">
           <p>
             Always use environment variables for your API keys. Never commit them to version control. 
             Use services like <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">dotenv</code> for local development 
@@ -85,7 +85,7 @@ if (!process.env.METIGAN_API_KEY) {
         </Callout>
 
         <section>
-          <h3 className="text-2xl font-semibold mb-4 scroll-mt-20">Using Environment Variables</h3>
+          <h3 className="text-2xl font-semibold mb-4 scroll-mt-20">Using environment variables</h3>
           <p className="text-muted-foreground mb-6 leading-relaxed">
             Store your API key in an environment variable for security. This is the recommended approach for all environments:
           </p>
@@ -124,7 +124,7 @@ console.log('Metigan client initialized successfully');`}
         </section>
 
         <section>
-          <h3 className="text-2xl font-semibold mb-4 scroll-mt-20">API Key Permissions</h3>
+          <h3 className="text-2xl font-semibold mb-4 scroll-mt-20">API key permissions</h3>
           <p className="text-muted-foreground mb-6 leading-relaxed">
             API keys can have different permission levels depending on your plan and configuration:
           </p>
@@ -132,7 +132,7 @@ console.log('Metigan client initialized successfully');`}
             <table className="w-full">
               <thead>
                 <tr className="border-b bg-muted">
-                  <th className="px-6 py-4 text-left font-semibold">Permission Level</th>
+                  <th className="px-6 py-4 text-left font-semibold">Permission level</th>
                   <th className="px-6 py-4 text-left font-semibold">Description</th>
                   <th className="px-6 py-4 text-left font-semibold">Access</th>
                 </tr>
@@ -165,7 +165,7 @@ console.log('Metigan client initialized successfully');`}
           </div>
         </section>
 
-        <Callout variant="tip" title="Best Practice: Principle of Least Privilege">
+        <Callout variant="tip" title="Best practice: principle of least privilege">
           <p>
             Use the principle of least privilege. Create separate API keys for different environments 
             (development, staging, production) and use the minimum permissions required for each use case. 
@@ -174,7 +174,7 @@ console.log('Metigan client initialized successfully');`}
         </Callout>
 
         <section>
-          <h3 className="text-2xl font-semibold mb-4 scroll-mt-20">Error Handling</h3>
+          <h3 className="text-2xl font-semibold mb-4 scroll-mt-20">Error handling</h3>
           <p className="text-muted-foreground mb-6 leading-relaxed">
             If your API key is invalid or missing, the SDK will throw an error. Here's how to handle authentication errors:
           </p>

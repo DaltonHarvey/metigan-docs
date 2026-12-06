@@ -20,7 +20,7 @@ export default function AuthenticationPage() {
             Authentication
           </span>
         </div>
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">API Authentication</h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">API authentication</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Learn how to authenticate your requests to the Metigan API using API keys.
         </p>
@@ -28,7 +28,7 @@ export default function AuthenticationPage() {
 
       {/* Getting Your API Key */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Getting Your API Key</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Getting your API key</h2>
         <p className="text-muted-foreground">
           To get your API key:
         </p>
@@ -40,7 +40,7 @@ export default function AuthenticationPage() {
           <li>Copy and securely store your API key</li>
         </ol>
 
-        <Callout variant="warning" title="Keep Your API Key Secret">
+        <Callout variant="warning" title="Keep your API key secret">
           <p>
             Your API key grants full access to your Metigan account. Never share it publicly, 
             commit it to version control, or expose it in client-side code.
@@ -50,7 +50,7 @@ export default function AuthenticationPage() {
 
       {/* Using the API Key */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Using Your API Key</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Using your API key</h2>
         <p className="text-muted-foreground">
           Include your API key in the <code className="bg-muted px-1.5 py-0.5 rounded">x-api-key</code> header 
           with every API request:
@@ -136,7 +136,7 @@ curl_close($ch);`}
 
       {/* API Key Types */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">API Key Types</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">API key types</h2>
         <p className="text-muted-foreground">
           Metigan supports different API key types for different environments:
         </p>
@@ -165,7 +165,7 @@ curl_close($ch);`}
           </table>
         </div>
 
-        <Callout variant="tip" title="Development Tip">
+        <Callout variant="tip" title="Development tip">
           <p>
             Use <code className="bg-muted px-1 rounded">mtg_test_</code> keys during development 
             to avoid sending real emails and consuming your email quota.
@@ -175,7 +175,7 @@ curl_close($ch);`}
 
       {/* Environment Variables */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Environment Variables</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Environment variables</h2>
         <p className="text-muted-foreground">
           Store your API key in environment variables to keep it secure:
         </p>
@@ -191,14 +191,14 @@ METIGAN_API_KEY=mtg_live_xxxxxxxxxxxxxxxxxxxxxxxxxxxx
 METIGAN_API_KEY=mtg_test_xxxxxxxxxxxxxxxxxxxxxxxxxxxx`}
         />
 
-        <Callout variant="warning" title="Never Commit .env Files">
+        <Callout variant="warning" title="Never commit .env files">
           <p>
             Add <code className="bg-muted px-1 rounded">.env</code> to your <code className="bg-muted px-1 rounded">.gitignore</code> file 
             to prevent accidentally committing sensitive credentials.
           </p>
         </Callout>
 
-        <h3 className="text-xl font-semibold mt-6">Platform-specific Configuration</h3>
+        <h3 className="text-xl font-semibold mt-6">Platform-specific configuration</h3>
         <div className="space-y-4 text-sm text-muted-foreground">
           <div className="p-4 border rounded-lg">
             <h4 className="font-semibold text-foreground mb-2">Vercel</h4>
@@ -221,7 +221,7 @@ METIGAN_API_KEY=mtg_test_xxxxxxxxxxxxxxxxxxxxxxxxxxxx`}
 
       {/* Authentication Errors */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Authentication Errors</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Authentication errors</h2>
         <p className="text-muted-foreground">
           Common authentication errors and how to resolve them:
         </p>
@@ -280,7 +280,7 @@ METIGAN_API_KEY=mtg_test_xxxxxxxxxxxxxxxxxxxxxxxxxxxx`}
 
       {/* Security Best Practices */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Security Best Practices</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Security best practices</h2>
         <div className="grid gap-4 md:grid-cols-2">
           <div className="p-4 border rounded-lg">
             <h4 className="font-semibold mb-2">Do</h4>
@@ -307,7 +307,7 @@ METIGAN_API_KEY=mtg_test_xxxxxxxxxxxxxxxxxxxxxxxxxxxx`}
 
       {/* Revoking API Keys */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Revoking API Keys</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Revoking API keys</h2>
         <p className="text-muted-foreground">
           If you suspect your API key has been compromised:
         </p>
@@ -319,7 +319,7 @@ METIGAN_API_KEY=mtg_test_xxxxxxxxxxxxxxxxxxxxxxxxxxxx`}
           <li>Update your application with the new key</li>
         </ol>
 
-        <Callout variant="info" title="Immediate Effect">
+        <Callout variant="info" title="Immediate effect">
           <p>
             Revoking an API key takes effect immediately. All requests using that key will 
             start returning 401 errors.

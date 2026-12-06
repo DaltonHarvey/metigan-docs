@@ -15,7 +15,7 @@ export default function InstallationPage() {
       {/* Installation Methods */}
       <div className="space-y-8">
         <section>
-          <h2 className="text-3xl font-bold tracking-tight mb-4 scroll-mt-20">Package Managers</h2>
+          <h2 className="text-3xl font-bold tracking-tight mb-4 scroll-mt-20">Package managers</h2>
           <p className="text-muted-foreground mb-6 leading-relaxed">
             Choose your preferred package manager and install the Metigan SDK:
           </p>
@@ -33,7 +33,7 @@ pnpm add metigan`}
           />
         </section>
 
-        <Callout variant="note" title="Current Version">
+        <Callout variant="note" title="Current version">
           <p>
             The current stable version is <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">2.2.1</code>.
             Make sure you're using the latest version for the best experience and latest features.
@@ -85,7 +85,7 @@ pnpm add metigan`}
         </section>
 
         <section>
-          <h2 className="text-3xl font-bold tracking-tight mb-4 scroll-mt-20">Verifying Installation</h2>
+          <h2 className="text-3xl font-bold tracking-tight mb-4 scroll-mt-20">Verifying installation</h2>
           <p className="text-muted-foreground mb-6 leading-relaxed">
             After installation, verify that the package is installed correctly:
           </p>
@@ -106,7 +106,7 @@ console.log('Metigan SDK installed successfully!');`}
           />
         </section>
 
-        <Callout variant="tip" title="TypeScript Support">
+        <Callout variant="tip" title="TypeScript support">
           <p>
             The Metigan SDK is written in TypeScript and includes complete type definitions out of the box. 
             No additional <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">@types</code> package is needed. 

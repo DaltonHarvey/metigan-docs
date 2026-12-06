@@ -6,7 +6,7 @@ export default function WebhookIntegrationGuidePage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4 pb-6 border-b">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Webhook Integration Guide</h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Webhook integration guide</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Learn how to integrate webhooks into your application to receive real-time notifications 
           about email events and other actions.
@@ -22,19 +22,19 @@ export default function WebhookIntegrationGuidePage() {
         </p>
         <div className="grid md:grid-cols-3 gap-4 mt-6">
           <div className="p-4 rounded-lg border bg-muted/20">
-            <h3 className="font-semibold mb-2">1. Create Webhook</h3>
+            <h3 className="font-semibold mb-2">1. Create webhook</h3>
             <p className="text-sm text-muted-foreground">
               Set up a webhook endpoint in your Metigan dashboard or via API
             </p>
           </div>
           <div className="p-4 rounded-lg border bg-muted/20">
-            <h3 className="font-semibold mb-2">2. Receive Events</h3>
+            <h3 className="font-semibold mb-2">2. Receive events</h3>
             <p className="text-sm text-muted-foreground">
               Your endpoint receives POST requests with event data
             </p>
           </div>
           <div className="p-4 rounded-lg border bg-muted/20">
-            <h3 className="font-semibold mb-2">3. Verify & Process</h3>
+            <h3 className="font-semibold mb-2">3. Verify & process</h3>
             <p className="text-sm text-muted-foreground">
               Verify the signature and process the event in your app
             </p>
@@ -43,7 +43,7 @@ export default function WebhookIntegrationGuidePage() {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Quick Start</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Quick start</h2>
         <p className="text-muted-foreground leading-relaxed mb-4">
           Here&apos;s a minimal example to get started with webhooks in Node.js:
         </p>
@@ -115,7 +115,7 @@ app.listen(3000, () => console.log('Webhook server running on port 3000'));`}
         />
       </section>
 
-      <Callout variant="info" title="Signature Verification">
+      <Callout variant="info" title="Signature verification">
         <p>
           The signature uses HMAC-SHA256 with the format <code className="bg-muted px-1 rounded">t=timestamp,v1=signature</code>. 
           The signed payload is <code className="bg-muted px-1 rounded">timestamp.payload</code> (timestamp dot raw JSON body).
@@ -123,11 +123,11 @@ app.listen(3000, () => console.log('Webhook server running on port 3000'));`}
       </Callout>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Common Use Cases</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Common use cases</h2>
         
         <div className="space-y-4">
           <div className="p-4 rounded-lg border">
-            <h3 className="font-semibold mb-2">Track Email Engagement</h3>
+            <h3 className="font-semibold mb-2">Track email engagement</h3>
             <p className="text-sm text-muted-foreground mb-3">
               Use <code>email.opened</code> and <code>email.clicked</code> events to track user engagement 
               and update your analytics.
@@ -148,7 +148,7 @@ switch (event.event) {
           </div>
 
           <div className="p-4 rounded-lg border">
-            <h3 className="font-semibold mb-2">Handle Bounces</h3>
+            <h3 className="font-semibold mb-2">Handle bounces</h3>
             <p className="text-sm text-muted-foreground mb-3">
               Automatically clean your mailing list when emails bounce.
             </p>
@@ -170,7 +170,7 @@ switch (event.event) {
           </div>
 
           <div className="p-4 rounded-lg border">
-            <h3 className="font-semibold mb-2">Monitor Spam Complaints</h3>
+            <h3 className="font-semibold mb-2">Monitor spam complaints</h3>
             <p className="text-sm text-muted-foreground mb-3">
               Handle spam complaints to maintain sender reputation.
             </p>
@@ -192,7 +192,7 @@ switch (event.event) {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Best Practices</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Best practices</h2>
         <div className="space-y-4">
           <div className="flex gap-3 p-4 rounded-lg border">
             <div>
@@ -241,7 +241,7 @@ switch (event.event) {
       </Callout>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Testing Webhooks</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Testing webhooks</h2>
         <p className="text-muted-foreground leading-relaxed">
           You can test your webhook integration directly from the Metigan dashboard:
         </p>

@@ -19,7 +19,7 @@ export default function EmailEndpointsPage() {
             Email
           </span>
         </div>
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Email Endpoints</h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Email endpoints</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Send emails, verification codes (OTP), and transactional messages via the REST API.
         </p>
@@ -31,12 +31,12 @@ export default function EmailEndpointsPage() {
           <span className="px-3 py-1 text-sm font-mono font-bold bg-emerald-500/10 text-emerald-500 rounded">POST</span>
           <code className="text-lg font-mono">/api/email/send</code>
         </div>
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Send Email</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Send email</h2>
         <p className="text-muted-foreground">
           Send an email to one or more recipients. Supports HTML content, attachments, CC/BCC, and templates.
         </p>
 
-        <h3 className="text-xl font-semibold mt-6">Request Body</h3>
+        <h3 className="text-xl font-semibold mt-6">Request body</h3>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
@@ -112,7 +112,7 @@ export default function EmailEndpointsPage() {
           </table>
         </div>
 
-        <h3 className="text-xl font-semibold mt-6">Example Request</h3>
+        <h3 className="text-xl font-semibold mt-6">Example request</h3>
         <CodeBlock
           language="bash"
           fileName="curl"
@@ -128,7 +128,7 @@ export default function EmailEndpointsPage() {
   }'`}
         />
 
-        <h3 className="text-xl font-semibold mt-6">Example with Template</h3>
+        <h3 className="text-xl font-semibold mt-6">Example with template</h3>
         <CodeBlock
           language="bash"
           fileName="curl"
@@ -148,7 +148,7 @@ export default function EmailEndpointsPage() {
   }'`}
         />
 
-        <h3 className="text-xl font-semibold mt-6">Example with Attachments</h3>
+        <h3 className="text-xl font-semibold mt-6">Example with attachments</h3>
         <CodeBlock
           language="bash"
           fileName="curl"
@@ -207,14 +207,14 @@ export default function EmailEndpointsPage() {
           with built-in rate limiting to prevent abuse.
         </p>
 
-        <Callout variant="info" title="Priority Delivery">
+        <Callout variant="info" title="Priority delivery">
           <p>
             OTP emails are processed with higher priority than regular emails to ensure quick delivery 
             of time-sensitive verification codes.
           </p>
         </Callout>
 
-        <h3 className="text-xl font-semibold mt-6">Request Body</h3>
+        <h3 className="text-xl font-semibold mt-6">Request body</h3>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
@@ -278,7 +278,7 @@ export default function EmailEndpointsPage() {
           </table>
         </div>
 
-        <h3 className="text-xl font-semibold mt-6">Example Request</h3>
+        <h3 className="text-xl font-semibold mt-6">Example request</h3>
         <CodeBlock
           language="bash"
           fileName="curl"
@@ -307,7 +307,7 @@ export default function EmailEndpointsPage() {
 }`}
         />
 
-        <h3 className="text-xl font-semibold mt-6">Template Variables</h3>
+        <h3 className="text-xl font-semibold mt-6">Template variables</h3>
         <p className="text-muted-foreground mb-4">
           If using a custom template, these variables are automatically available:
         </p>
@@ -343,13 +343,13 @@ export default function EmailEndpointsPage() {
           <span className="px-3 py-1 text-sm font-mono font-bold bg-emerald-500/10 text-emerald-500 rounded">POST</span>
           <code className="text-lg font-mono">/api/transactional/send</code>
         </div>
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Send Transactional Email</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Send transactional email</h2>
         <p className="text-muted-foreground">
           Send time-sensitive transactional emails like password resets, order confirmations, receipts,
           and other critical notifications. These emails are processed with priority delivery.
         </p>
 
-        <Callout variant="tip" title="Use Cases">
+        <Callout variant="tip" title="Use cases">
           <ul className="list-disc list-inside space-y-1 mt-2">
             <li>Password reset emails</li>
             <li>Order confirmations</li>
@@ -359,7 +359,7 @@ export default function EmailEndpointsPage() {
           </ul>
         </Callout>
 
-        <h3 className="text-xl font-semibold mt-6">Request Body</h3>
+        <h3 className="text-xl font-semibold mt-6">Request body</h3>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
@@ -423,7 +423,7 @@ export default function EmailEndpointsPage() {
           </table>
         </div>
 
-        <h3 className="text-xl font-semibold mt-6">Password Reset Example</h3>
+        <h3 className="text-xl font-semibold mt-6">Password reset example</h3>
         <CodeBlock
           language="bash"
           fileName="curl"
@@ -438,7 +438,7 @@ export default function EmailEndpointsPage() {
   }'`}
         />
 
-        <h3 className="text-xl font-semibold mt-6">Order Confirmation Example</h3>
+        <h3 className="text-xl font-semibold mt-6">Order confirmation example</h3>
         <CodeBlock
           language="bash"
           fileName="curl"
@@ -479,7 +479,7 @@ export default function EmailEndpointsPage() {
 
       {/* Error Codes */}
       <section className="space-y-6 pt-8 border-t">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Error Codes</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Error codes</h2>
         <p className="text-muted-foreground">
           Common error responses for email endpoints:
         </p>
@@ -532,7 +532,7 @@ export default function EmailEndpointsPage() {
           </table>
         </div>
 
-        <h3 className="text-xl font-semibold mt-6">Error Response Example</h3>
+        <h3 className="text-xl font-semibold mt-6">Error response example</h3>
         <CodeBlock
           language="json"
           fileName="422 Unprocessable Entity"
@@ -547,7 +547,7 @@ export default function EmailEndpointsPage() {
 
       {/* Code Examples */}
       <section className="space-y-6 pt-8 border-t">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Code Examples</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Code examples</h2>
         
         <h3 className="text-xl font-semibold">JavaScript (fetch)</h3>
         <CodeBlock

@@ -18,7 +18,7 @@ export default function RestApiPage() {
             REST API
           </span>
         </div>
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">REST API Reference</h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">REST API reference</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Complete REST API documentation for integrating Metigan directly via HTTP requests.
           No SDK required - use any programming language or tool.
@@ -35,7 +35,7 @@ export default function RestApiPage() {
           language="bash"
           code={`https://api.metigan.io`}
         />
-        <Callout variant="info" title="Regional Endpoints">
+        <Callout variant="info" title="Regional endpoints">
           <p>
             For improved latency, you can use regional endpoints:
           </p>
@@ -60,7 +60,7 @@ export default function RestApiPage() {
   -H "Content-Type: application/json" \\
   -d '{"from": "sender@example.com", "recipients": ["user@example.com"], "subject": "Hello", "content": "<p>Hello World</p>"}'`}
         />
-        <Callout variant="warning" title="Keep Your API Key Secret">
+        <Callout variant="warning" title="Keep your API key secret">
           <p>
             Never expose your API key in client-side code. Use environment variables and server-side requests.
           </p>
@@ -69,7 +69,7 @@ export default function RestApiPage() {
 
       {/* Request Format */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Request Format</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Request format</h2>
         <div className="space-y-4">
           <div className="grid gap-4 md:grid-cols-2">
             <div className="p-4 border rounded-lg">
@@ -81,7 +81,7 @@ export default function RestApiPage() {
               </ul>
             </div>
             <div className="p-4 border rounded-lg">
-              <h3 className="font-semibold mb-2">Body Format</h3>
+              <h3 className="font-semibold mb-2">Body format</h3>
               <p className="text-sm text-muted-foreground">
                 All request bodies should be JSON encoded. Use <code className="bg-muted px-1 rounded">camelCase</code> for 
                 field names.
@@ -93,12 +93,12 @@ export default function RestApiPage() {
 
       {/* Response Format */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Response Format</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Response format</h2>
         <p className="text-muted-foreground">
           All responses are JSON and include the following structure:
         </p>
         
-        <h3 className="text-xl font-semibold mt-6">Success Response</h3>
+        <h3 className="text-xl font-semibold mt-6">Success response</h3>
         <CodeBlock
           language="json"
           fileName="200 OK"
@@ -112,7 +112,7 @@ export default function RestApiPage() {
 }`}
         />
 
-        <h3 className="text-xl font-semibold mt-6">Error Response</h3>
+        <h3 className="text-xl font-semibold mt-6">Error response</h3>
         <CodeBlock
           language="json"
           fileName="400 Bad Request"
@@ -127,7 +127,7 @@ export default function RestApiPage() {
 
       {/* HTTP Status Codes */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">HTTP Status Codes</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">HTTP status codes</h2>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
@@ -190,7 +190,7 @@ export default function RestApiPage() {
 
       {/* Rate Limits */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Rate Limits</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Rate limits</h2>
         <p className="text-muted-foreground">
           Rate limits are applied per API key:
         </p>
@@ -227,7 +227,7 @@ export default function RestApiPage() {
             </tbody>
           </table>
         </div>
-        <Callout variant="info" title="Rate Limit Headers">
+        <Callout variant="info" title="Rate limit headers">
           <p>
             Check these headers in responses:
           </p>
@@ -241,7 +241,7 @@ export default function RestApiPage() {
 
       {/* API Endpoints */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">API Endpoints</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">API endpoints</h2>
         <p className="text-muted-foreground mb-6">
           Explore the complete API reference for each module:
         </p>
@@ -371,7 +371,7 @@ export default function RestApiPage() {
 
       {/* Quick Examples */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Quick Examples</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Quick examples</h2>
         
         <h3 className="text-xl font-semibold flex items-center gap-2">
           <Mail className="w-5 h-5 text-primary" />
@@ -488,7 +488,7 @@ export default function RestApiPage() {
 
       {/* Support */}
       <section className="space-y-6 pb-8">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Need Help?</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Need help?</h2>
         <div className="grid gap-4 md:grid-cols-2">
           <div className="p-6 border rounded-lg">
             <h3 className="font-semibold mb-2">Documentation</h3>

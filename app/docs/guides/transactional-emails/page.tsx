@@ -7,7 +7,7 @@ export default function TransactionalEmailsGuidePage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4 pb-6 border-b">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Transactional Emails</h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Transactional emails</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Send transactional emails for user actions: welcome emails, password resets, order confirmations, 
           receipts, and more. Built for reliability with tracking and analytics.
@@ -16,7 +16,7 @@ export default function TransactionalEmailsGuidePage() {
 
       {/* What are Transactional Emails */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">What are Transactional Emails?</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">What are transactional emails?</h2>
         <p className="text-muted-foreground leading-relaxed">
           Transactional emails are triggered by user actions and contain information specific to that user. 
           Unlike marketing emails (broadcasts), they are:
@@ -45,7 +45,7 @@ export default function TransactionalEmailsGuidePage() {
 
       {/* Common Types */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Common Transactional Email Types</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Common transactional email types</h2>
         
         <div className="space-y-4">
           <div className="overflow-hidden rounded-lg border">
@@ -101,7 +101,7 @@ export default function TransactionalEmailsGuidePage() {
 
       {/* Quick Examples */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Quick Examples</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Quick examples</h2>
         
         <Tabs defaultValue="welcome" className="w-full">
           <TabsList className="grid w-full grid-cols-2 md:grid-cols-4">
@@ -479,7 +479,7 @@ sendPaymentReceipt({
 
       {/* Using Templates */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Using Templates with Variables</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Using templates with variables</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           For cleaner code and easier maintenance, use templates with dynamic variables. 
           Create the template once, then just pass the data when sending.
@@ -487,7 +487,7 @@ sendPaymentReceipt({
 
         <div className="space-y-8">
           <div>
-            <h3 className="text-xl font-semibold mb-4">Step 1: Create Template</h3>
+            <h3 className="text-xl font-semibold mb-4">Step 1: Create template</h3>
             <CodeBlock
               language="typescript"
               fileName="create-transactional-template.ts"
@@ -534,7 +534,7 @@ console.log('Template ID:', template.id);
           </div>
 
           <div>
-            <h3 className="text-xl font-semibold mb-4">Step 2: Send with Variables</h3>
+            <h3 className="text-xl font-semibold mb-4">Step 2: Send with variables</h3>
             <CodeBlock
               language="typescript"
               fileName="send-with-variables.ts"
@@ -581,7 +581,7 @@ sendWelcomeEmail({
           </div>
         </div>
 
-        <Callout variant="tip" title="Template Variables">
+        <Callout variant="tip" title="Template variables">
           <p>
             Use <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">{"{{variableName}}"}</code> syntax in your templates. 
             All variables passed in the <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">variables</code> object 
@@ -592,11 +592,11 @@ sendWelcomeEmail({
 
       {/* Best Practices */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Best Practices</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Best practices</h2>
         
         <div className="grid gap-6 md:grid-cols-2">
           <div className="p-6 rounded-lg border bg-muted/30 space-y-4">
-            <h3 className="text-lg font-semibold">Email Design</h3>
+            <h3 className="text-lg font-semibold">Email design</h3>
             <ul className="text-sm text-muted-foreground space-y-2">
               <li>• Keep emails simple and focused</li>
               <li>• Use inline CSS for compatibility</li>
@@ -647,7 +647,7 @@ sendWelcomeEmail({
 
       {/* Webhooks */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Tracking with Webhooks</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Tracking with webhooks</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           Set up webhooks to receive real-time notifications about email events:
         </p>
@@ -690,7 +690,7 @@ app.post('/webhooks/metigan', (req, res) => {
 });`}
         />
 
-        <Callout variant="tip" title="Learn More">
+        <Callout variant="tip" title="Learn more">
           <p>
             See the <Link href="/docs/guides/webhook-integration" className="text-primary hover:underline font-medium">Webhook Integration Guide</Link> 
             {" "}for complete setup instructions and event types.
@@ -700,22 +700,22 @@ app.post('/webhooks/metigan', (req, res) => {
 
       {/* Related Guides */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Related Guides</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Related guides</h2>
         <div className="grid gap-4 md:grid-cols-2">
           <Link href="/docs/guides/otp-emails" className="block p-6 rounded-lg border transition-colors">
-            <h3 className="font-semibold mb-2">OTP Emails →</h3>
+            <h3 className="font-semibold mb-2">OTP emails →</h3>
             <p className="text-sm text-muted-foreground">Send verification codes with built-in rate limiting</p>
           </Link>
           <Link href="/docs/guides/email-templates" className="block p-6 rounded-lg border transition-colors">
-            <h3 className="font-semibold mb-2">Email Templates →</h3>
+            <h3 className="font-semibold mb-2">Email templates →</h3>
             <p className="text-sm text-muted-foreground">Create reusable templates with variables</p>
           </Link>
           <Link href="/docs/api/email" className="block p-6 rounded-lg border transition-colors">
-            <h3 className="font-semibold mb-2">Email API Reference →</h3>
+            <h3 className="font-semibold mb-2">Email API reference →</h3>
             <p className="text-sm text-muted-foreground">Complete API documentation</p>
           </Link>
           <Link href="/docs/guides/webhook-integration" className="block p-6 rounded-lg border transition-colors">
-            <h3 className="font-semibold mb-2">Webhook Integration →</h3>
+            <h3 className="font-semibold mb-2">Webhook integration →</h3>
             <p className="text-sm text-muted-foreground">Track delivery, opens, and clicks</p>
           </Link>
         </div>

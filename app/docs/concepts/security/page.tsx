@@ -13,14 +13,14 @@ export default function SecurityPage() {
       </div>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Security Features</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Security features</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           Metigan implements multiple layers of security to protect your data and API access:
         </p>
 
         <div className="space-y-4">
           <div className="p-6 rounded-lg border bg-muted">
-            <h3 className="text-xl font-semibold mb-3">Encrypted Connections</h3>
+            <h3 className="text-xl font-semibold mb-3">Encrypted connections</h3>
             <p className="text-sm text-muted-foreground leading-relaxed">
               All API requests are made over HTTPS using TLS 1.2 or higher. Data is encrypted in transit 
               to prevent interception and tampering.
@@ -28,7 +28,7 @@ export default function SecurityPage() {
           </div>
 
           <div className="p-6 rounded-lg border bg-muted">
-            <h3 className="text-xl font-semibold mb-3">API Key Security</h3>
+            <h3 className="text-xl font-semibold mb-3">API key security</h3>
             <p className="text-sm text-muted-foreground leading-relaxed">
               API keys are hashed and stored securely. Keys can be rotated, revoked, and scoped to 
               specific permissions. Never expose API keys in client-side code.
@@ -36,7 +36,7 @@ export default function SecurityPage() {
           </div>
 
           <div className="p-6 rounded-lg border bg-muted">
-            <h3 className="text-xl font-semibold mb-3">Input Validation</h3>
+            <h3 className="text-xl font-semibold mb-3">Input validation</h3>
             <p className="text-sm text-muted-foreground leading-relaxed">
               All inputs are validated and sanitized to prevent injection attacks, XSS, and other 
               security vulnerabilities. Invalid inputs are rejected with clear error messages.
@@ -46,7 +46,7 @@ export default function SecurityPage() {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">API Key Management</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">API key management</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           Follow these best practices for managing your API keys securely:
         </p>
@@ -79,10 +79,10 @@ const metigan = new Metigan({
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Secure Practices</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Secure practices</h2>
         <div className="space-y-6">
           <div>
-            <h3 className="text-xl font-semibold mb-4">Environment Variables</h3>
+            <h3 className="text-xl font-semibold mb-4">Environment variables</h3>
             <CodeBlock
               language="bash"
               fileName=".env.example"
@@ -98,7 +98,7 @@ METIGAN_API_KEY_PRODUCTION=sk_live_your_prod_key_here`}
         </div>
       </section>
 
-      <Callout variant="warning" title="Security Checklist">
+      <Callout variant="warning" title="Security checklist">
         <ul className="list-disc list-inside space-y-2 ml-4">
           <li>Never commit API keys to version control</li>
           <li>Use environment variables for all secrets</li>

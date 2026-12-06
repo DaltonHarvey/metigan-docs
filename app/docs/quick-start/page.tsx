@@ -8,7 +8,7 @@ export default function QuickStartPage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4 pb-6 border-b">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Quick Start</h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Quick start</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Get up and running with Metigan in 5 minutes. Send your first email in just a few simple steps. 
           Perfect for developers who want to get started quickly.
@@ -21,13 +21,13 @@ export default function QuickStartPage() {
           <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold text-lg">
             1
           </div>
-          <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Get Your API Key</h2>
+          <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Get your API key</h2>
         </div>
         <div className="ml-14 space-y-4">
           <p className="text-muted-foreground leading-relaxed">
             First, you'll need an API key. You can create one in your <Link href="https://app.metigan.io/api-keys" target="_blank" className="text-primary hover:underline font-medium">Metigan Dashboard</Link> under Settings → API Keys.
           </p>
-          <Callout variant="warning" title="Security Best Practice">
+          <Callout variant="warning" title="Security best practice">
             <p>
               Never commit your API key to version control. Always use environment variables to store your API keys securely.
             </p>
@@ -68,7 +68,7 @@ pnpm add metigan`}
           <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold text-lg">
             3
           </div>
-          <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Initialize the Client</h2>
+          <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Initialize the client</h2>
         </div>
         <div className="ml-14 space-y-4">
           <p className="text-muted-foreground leading-relaxed">
@@ -93,7 +93,7 @@ const metigan = new Metigan({
           <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold text-lg">
             4
           </div>
-          <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Send Your First Email</h2>
+          <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Send your first email</h2>
         </div>
         
         <div className="ml-14 space-y-6">
@@ -163,7 +163,7 @@ sendWelcomeEmail();`}
 
 sendEmailWithTemplate();`}
               />
-              <Callout variant="tip" title="Template Variables">
+              <Callout variant="tip" title="Template variables">
                 <p>
                   Templates can contain variables like <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">{"{{name}}"}</code> or <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">{"{{email}}"}</code>. 
                   These will be automatically replaced when sending. See the <Link href="/docs/api/email" className="text-primary hover:underline font-medium">Email API documentation</Link> for more details on templates.
@@ -177,7 +177,7 @@ sendEmailWithTemplate();`}
       {/* Complete Example */}
       <section className="space-y-6">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight mb-4 scroll-mt-20">Complete Example</h2>
+          <h2 className="text-3xl font-bold tracking-tight mb-4 scroll-mt-20">Complete example</h2>
           <p className="text-muted-foreground leading-relaxed">
             Here's a complete, production-ready example that includes error handling, type guards, and best practices:
           </p>
@@ -240,7 +240,7 @@ sendEmail();`}
       {/* Next Steps */}
       <section className="rounded-xl border bg-muted p-8 space-y-6">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight mb-2">What's Next?</h2>
+          <h2 className="text-3xl font-bold tracking-tight mb-2">What's next?</h2>
           <p className="text-muted-foreground leading-relaxed">
             Continue learning with these recommended resources
           </p>
@@ -250,7 +250,7 @@ sendEmail();`}
             <div className="rounded-lg border p-6 h-full">
               <div className="flex items-center justify-between mb-3">
                 <h3 className="font-semibold text-lg">
-                  Email API Reference
+                  Email API reference
                 </h3>
                 <ArrowRight className="h-5 w-5 text-muted-foreground" />
               </div>
@@ -264,7 +264,7 @@ sendEmail();`}
             <div className="rounded-lg border p-6 h-full">
               <div className="flex items-center justify-between mb-3">
                 <h3 className="font-semibold text-lg">
-                  Sending Emails Guide
+                  Sending emails guide
                 </h3>
                 <ArrowRight className="h-5 w-5 text-muted-foreground" />
               </div>

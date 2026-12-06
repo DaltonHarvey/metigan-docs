@@ -5,7 +5,7 @@ export default function RateLimitsPage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4 pb-6 border-b">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Rate Limits</h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Rate limits</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Understand Metigan's rate limits and quotas to ensure your application handles them gracefully. 
           Learn about different rate limit tiers and best practices.
@@ -13,7 +13,7 @@ export default function RateLimitsPage() {
       </div>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Rate Limit Overview</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Rate limit overview</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           Metigan uses rate limiting to ensure fair usage and maintain service quality. Rate limits 
           vary based on your plan and are typically measured in requests per minute or per hour.
@@ -21,13 +21,13 @@ export default function RateLimitsPage() {
 
         <div className="grid gap-6 md:grid-cols-3 mt-8">
           <div className="p-6 rounded-lg border bg-muted">
-            <h3 className="text-xl font-semibold mb-2">Free Plan</h3>
+            <h3 className="text-xl font-semibold mb-2">Free plan</h3>
             <p className="text-3xl font-bold  dark: mb-2">100</p>
             <p className="text-sm text-muted-foreground">emails per day</p>
           </div>
 
           <div className="p-6 rounded-lg border bg-muted">
-            <h3 className="text-xl font-semibold mb-2">Pro Plan</h3>
+            <h3 className="text-xl font-semibold mb-2">Pro plan</h3>
             <p className="text-3xl font-bold  dark: mb-2">10,000</p>
             <p className="text-sm text-muted-foreground">emails per day</p>
           </div>
@@ -41,7 +41,7 @@ export default function RateLimitsPage() {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Rate Limit Headers</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Rate limit headers</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           The API includes rate limit information in response headers:
         </p>
@@ -76,7 +76,7 @@ async function checkRateLimit() {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Handling Rate Limits</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Handling rate limits</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           Implement proper handling for rate limit exceeded errors:
         </p>
@@ -126,7 +126,7 @@ async function sendEmailWithRateLimitHandling() {
         />
       </section>
 
-      <Callout variant="tip" title="Best Practice">
+      <Callout variant="tip" title="Best practice">
         <p>
           Monitor rate limit headers and implement exponential backoff for retries. Consider using 
           a queue system for high-volume applications to avoid hitting rate limits.

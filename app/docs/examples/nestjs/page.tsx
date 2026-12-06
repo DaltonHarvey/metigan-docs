@@ -5,7 +5,7 @@ export default function NestJsExamplesPage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4 pb-6 border-b">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">NestJS Examples</h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">NestJS examples</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           NestJS integration examples using the Metigan SDK. Learn how to send emails, manage contacts, 
           and integrate Metigan into your NestJS applications.
@@ -24,9 +24,9 @@ yarn add @metigan/nestjs`}
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Basic Setup</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Basic setup</h2>
         
-        <h3 className="text-2xl font-semibold mb-4">1. Import the Module</h3>
+        <h3 className="text-2xl font-semibold mb-4">1. Import the module</h3>
         <CodeBlock
           language="typescript"
           fileName="app.module.ts"
@@ -43,7 +43,7 @@ import { MetiganModule } from '@metigan/nestjs';
 export class AppModule {}`}
         />
 
-        <h3 className="text-2xl font-semibold mb-4 mt-8">2. Use in Your Service</h3>
+        <h3 className="text-2xl font-semibold mb-4 mt-8">2. Use in your service</h3>
         <CodeBlock
           language="typescript"
           fileName="email.service.ts"
@@ -69,9 +69,9 @@ export class EmailService {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Sending Emails</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Sending emails</h2>
         
-        <h3 className="text-2xl font-semibold mb-4">Basic Email</h3>
+        <h3 className="text-2xl font-semibold mb-4">Basic email</h3>
         <CodeBlock
           language="typescript"
           fileName="send-email.ts"
@@ -105,7 +105,7 @@ export class EmailService {
 });`}
         />
 
-        <h3 className="text-2xl font-semibold mb-4 mt-8">Email with Attachments</h3>
+        <h3 className="text-2xl font-semibold mb-4 mt-8">Email with attachments</h3>
         <CodeBlock
           language="typescript"
           fileName="send-email-attachment.ts"
@@ -128,7 +128,7 @@ const result = await this.metigan.email.sendEmail({
 });`}
         />
 
-        <h3 className="text-2xl font-semibold mb-4 mt-8">Email with Template</h3>
+        <h3 className="text-2xl font-semibold mb-4 mt-8">Email with template</h3>
         <CodeBlock
           language="typescript"
           fileName="send-email-template.ts"
@@ -147,9 +147,9 @@ const result = await this.metigan.email.sendEmail({
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Contact Management</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Contact management</h2>
         
-        <h3 className="text-2xl font-semibold mb-4">Create Contact</h3>
+        <h3 className="text-2xl font-semibold mb-4">Create contact</h3>
         <CodeBlock
           language="typescript"
           fileName="create-contact.ts"
@@ -162,7 +162,7 @@ const result = await this.metigan.email.sendEmail({
 });`}
         />
 
-        <h3 className="text-2xl font-semibold mb-4 mt-8">Get Contact</h3>
+        <h3 className="text-2xl font-semibold mb-4 mt-8">Get contact</h3>
         <CodeBlock
           language="typescript"
           fileName="get-contact.ts"
@@ -173,7 +173,7 @@ const contact = await this.metigan.contacts.get('contact-456');
 const contact = await this.metigan.contacts.getByEmail('jane@email.com', 'audience-123');`}
         />
 
-        <h3 className="text-2xl font-semibold mb-4 mt-8">List Contacts</h3>
+        <h3 className="text-2xl font-semibold mb-4 mt-8">List contacts</h3>
         <CodeBlock
           language="typescript"
           fileName="list-contacts.ts"
@@ -190,7 +190,7 @@ result.contacts.forEach(contact => {
 });`}
         />
 
-        <h3 className="text-2xl font-semibold mb-4 mt-8">Update Contact</h3>
+        <h3 className="text-2xl font-semibold mb-4 mt-8">Update contact</h3>
         <CodeBlock
           language="typescript"
           fileName="update-contact.ts"
@@ -200,7 +200,7 @@ result.contacts.forEach(contact => {
 });`}
         />
 
-        <h3 className="text-2xl font-semibold mb-4 mt-8">Manage Subscription</h3>
+        <h3 className="text-2xl font-semibold mb-4 mt-8">Manage subscription</h3>
         <CodeBlock
           language="typescript"
           fileName="manage-subscription.ts"
@@ -211,7 +211,7 @@ await this.metigan.contacts.subscribe('contact-456');
 await this.metigan.contacts.unsubscribe('contact-456');`}
         />
 
-        <h3 className="text-2xl font-semibold mb-4 mt-8">Manage Tags</h3>
+        <h3 className="text-2xl font-semibold mb-4 mt-8">Manage tags</h3>
         <CodeBlock
           language="typescript"
           fileName="manage-tags.ts"
@@ -224,9 +224,9 @@ await this.metigan.contacts.removeTags('contact-456', ['test']);`}
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Audience Management</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Audience management</h2>
         
-        <h3 className="text-2xl font-semibold mb-4">Create Audience</h3>
+        <h3 className="text-2xl font-semibold mb-4">Create audience</h3>
         <CodeBlock
           language="typescript"
           fileName="create-audience.ts"
@@ -236,7 +236,7 @@ await this.metigan.contacts.removeTags('contact-456', ['test']);`}
 });`}
         />
 
-        <h3 className="text-2xl font-semibold mb-4 mt-8">List Audiences</h3>
+        <h3 className="text-2xl font-semibold mb-4 mt-8">List audiences</h3>
         <CodeBlock
           language="typescript"
           fileName="list-audiences.ts"
@@ -250,7 +250,7 @@ result.audiences.forEach(audience => {
 });`}
         />
 
-        <h3 className="text-2xl font-semibold mb-4 mt-8">Get Audience Statistics</h3>
+        <h3 className="text-2xl font-semibold mb-4 mt-8">Get audience statistics</h3>
         <CodeBlock
           language="typescript"
           fileName="audience-stats.ts"
@@ -265,7 +265,7 @@ console.log(\`Unsubscribed: \${stats.unsubscribed}\`);`}
       <section className="space-y-6">
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Forms</h2>
         
-        <h3 className="text-2xl font-semibold mb-4">Submit Form</h3>
+        <h3 className="text-2xl font-semibold mb-4">Submit form</h3>
         <CodeBlock
           language="typescript"
           fileName="submit-form.ts"
@@ -281,7 +281,7 @@ console.log(\`Unsubscribed: \${stats.unsubscribed}\`);`}
 console.log(result.message);`}
         />
 
-        <h3 className="text-2xl font-semibold mb-4 mt-8">Get Form</h3>
+        <h3 className="text-2xl font-semibold mb-4 mt-8">Get form</h3>
         <CodeBlock
           language="typescript"
           fileName="get-form.ts"
@@ -292,7 +292,7 @@ console.log(form.fields);`}
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Error Handling</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Error handling</h2>
         <CodeBlock
           language="typescript"
           fileName="error-handling.ts"
@@ -316,7 +316,7 @@ try {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Async Configuration</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Async configuration</h2>
         <CodeBlock
           language="typescript"
           fileName="async-config.ts"
@@ -343,7 +343,7 @@ export class AppModule {}`}
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Advanced Configuration</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Advanced configuration</h2>
         <CodeBlock
           language="typescript"
           fileName="advanced-config.ts"
@@ -358,7 +358,7 @@ export class AppModule {}`}
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Controller Example</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Controller example</h2>
         <CodeBlock
           language="typescript"
           fileName="email.controller.ts"
@@ -387,7 +387,7 @@ export class EmailController {
         />
       </section>
 
-      <Callout variant="tip" title="Environment Variables">
+      <Callout variant="tip" title="Environment variables">
         <p>
           Use environment variables to store your API key securely. Create a <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">.env</code> file with <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">METIGAN_API_KEY=your_api_key</code>
         </p>

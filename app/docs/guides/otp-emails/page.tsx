@@ -7,7 +7,7 @@ export default function OtpEmailsGuidePage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4 pb-6 border-b">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">OTP Emails</h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">OTP emails</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Send One-Time Password (OTP) verification emails with Metigan. Support for custom templates, 
           automatic rate limiting, and priority delivery for authentication flows.
@@ -33,7 +33,7 @@ export default function OtpEmailsGuidePage() {
 
       {/* Quick Start */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Quick Start</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Quick start</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           Send your first OTP email in seconds using the default template:
         </p>
@@ -62,7 +62,7 @@ console.log(result);
 
       {/* Without Template */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">OTP Without Template (Default)</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">OTP without template (default)</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           When you don't specify a <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">templateId</code>, 
           Metigan uses a clean, professional default template that displays your OTP code prominently.
@@ -250,7 +250,7 @@ sendVerificationCode("user@example.com");`}
         </Tabs>
 
         <div className="mt-6 p-4 rounded-lg border bg-muted/30">
-          <h4 className="font-semibold mb-2">Default Template Preview</h4>
+          <h4 className="font-semibold mb-2">Default template preview</h4>
           <p className="text-sm text-muted-foreground mb-4">
             The default OTP template displays:
           </p>
@@ -266,7 +266,7 @@ sendVerificationCode("user@example.com");`}
 
       {/* With Template */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">OTP With Custom Template</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">OTP with custom template</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           Use your own branded templates for OTP emails. Templates support dynamic variables 
           that are automatically replaced when sending.
@@ -274,7 +274,7 @@ sendVerificationCode("user@example.com");`}
 
         <div className="space-y-8">
           <div>
-            <h3 className="text-xl font-semibold mb-4">Step 1: Create an OTP Template</h3>
+            <h3 className="text-xl font-semibold mb-4">Step 1: Create an OTP template</h3>
             <p className="text-sm text-muted-foreground mb-4">
               Create a template with OTP-specific variables. Supported variables:
             </p>
@@ -378,7 +378,7 @@ console.log('Template ID:', template.id);
           </div>
 
           <div>
-            <h3 className="text-xl font-semibold mb-4">Step 2: Send OTP Using Template</h3>
+            <h3 className="text-xl font-semibold mb-4">Step 2: Send OTP using template</h3>
             <p className="text-sm text-muted-foreground mb-4">
               Reference your template by ID when sending. Variables will be automatically replaced:
             </p>
@@ -421,7 +421,7 @@ sendBrandedOtp('user@example.com');`}
           </div>
         </div>
 
-        <Callout variant="tip" title="Template Best Practices">
+        <Callout variant="tip" title="Template best practices">
           <ul className="text-sm space-y-1">
             <li>• Make the OTP code large and easy to read (42px+ font size)</li>
             <li>• Use letter-spacing for better digit separation</li>
@@ -434,7 +434,7 @@ sendBrandedOtp('user@example.com');`}
 
       {/* Parameters Reference */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">API Reference</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">API reference</h2>
         <p className="text-muted-foreground mb-4">
           <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">POST /api/otp</code> - Send an OTP email
         </p>
@@ -521,7 +521,7 @@ sendBrandedOtp('user@example.com');`}
 
       {/* Rate Limits */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Rate Limits</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Rate limits</h2>
         <p className="text-muted-foreground leading-relaxed mb-4">
           OTP endpoints have built-in rate limiting to prevent abuse. Limits are per recipient, per user:
         </p>
@@ -560,7 +560,7 @@ sendBrandedOtp('user@example.com');`}
           </table>
         </div>
 
-        <Callout variant="warning" title="Rate Limit Exceeded">
+        <Callout variant="warning" title="Rate limit exceeded">
           <p>
             If you exceed the rate limit, you'll receive a <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">429 Too Many Requests</code> response. 
             Implement exponential backoff and show users a "wait before requesting new code" message.
@@ -570,7 +570,7 @@ sendBrandedOtp('user@example.com');`}
 
       {/* Best Practices */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Security Best Practices</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Security best practices</h2>
         
         <div className="grid gap-4 md:grid-cols-2">
           <div className="p-6 rounded-lg border bg-muted/30">
@@ -601,7 +601,7 @@ sendBrandedOtp('user@example.com');`}
 
       {/* Complete Example */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Complete Example</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Complete example</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           Here's a full implementation of an OTP verification flow:
         </p>
@@ -711,7 +711,7 @@ app.post('/api/auth/verify-otp', async (req, res) => {
         />
       </section>
 
-      <Callout variant="tip" title="Next Steps">
+      <Callout variant="tip" title="Next steps">
         <p>
           Learn more about <Link href="/docs/guides/sending-emails" className="text-primary hover:underline font-medium">Transactional Emails</Link> 
           {" "}or explore the <Link href="/docs/api/templates" className="text-primary hover:underline font-medium">Templates API</Link> for creating custom email designs.

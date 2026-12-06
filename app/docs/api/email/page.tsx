@@ -25,7 +25,7 @@ export default function EmailApiPage() {
 
       {/* Basic Usage */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Basic Usage</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Basic usage</h2>
         <p className="text-muted-foreground mb-6 leading-relaxed">
           Here's a simple example of sending an email using the Metigan Email API:
         </p>
@@ -201,7 +201,7 @@ const result = await metigan.email.sendEmail({
           <TabsContent value="template" className="space-y-4">
             <div className="space-y-4">
               <div>
-                <h3 className="text-lg font-semibold mb-2">Step 1: Create a Template</h3>
+                <h3 className="text-lg font-semibold mb-2">Step 1: Create a template</h3>
                 <p className="text-sm text-muted-foreground mb-4">
                   First, create a template in your Metigan dashboard or using the Templates API. Templates can contain variables that will be replaced when sending.
                 </p>
@@ -237,7 +237,7 @@ console.log('Template ID:', template.id);
               </div>
 
               <div>
-                <h3 className="text-lg font-semibold mb-2">Step 2: Send Email Using Template</h3>
+                <h3 className="text-lg font-semibold mb-2">Step 2: Send email using template</h3>
                 <p className="text-sm text-muted-foreground mb-4">
                   Use the <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">templateId</code> to send emails. 
                   The template's subject and content will be used, and variables will be replaced.
@@ -265,7 +265,7 @@ const result = await metigan.email.sendEmail({
               </div>
 
               <div>
-                <h3 className="text-lg font-semibold mb-2">Complete Example</h3>
+                <h3 className="text-lg font-semibold mb-2">Complete example</h3>
                 <p className="text-sm text-muted-foreground mb-4">
                   Here's a complete example showing how to create and use templates:
                 </p>
@@ -419,7 +419,7 @@ const result = await metigan.email.sendEmail({
 
       {/* Response Format */}
       <div className="space-y-4">
-        <h2 className="text-2xl font-bold tracking-tight">Response Format</h2>
+        <h2 className="text-2xl font-bold tracking-tight">Response format</h2>
         <p className="text-muted-foreground">
           The <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">sendEmail</code> method returns an <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">EmailApiResponse</code> which can be one of three types:
         </p>
@@ -477,7 +477,7 @@ const result = await metigan.email.sendEmail({
         </Tabs>
       </div>
 
-      <Callout variant="tip" title="Type Safety">
+      <Callout variant="tip" title="Type safety">
         <p>
           Use the <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">isEmailSuccess()</code> type guard 
           or check for the <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">success</code> property to 
@@ -487,7 +487,7 @@ const result = await metigan.email.sendEmail({
 
       {/* OTP Emails Section */}
       <section className="space-y-6 mt-12">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">OTP Emails</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">OTP emails</h2>
         <p className="text-muted-foreground leading-relaxed">
           Send One-Time Password (OTP) verification emails using the dedicated <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">POST /api/otp</code> endpoint. 
           OTP emails have priority delivery and built-in rate limiting.
@@ -522,7 +522,7 @@ const resultWithTemplate = await metigan.otp.send({
 });`}
         />
         
-        <Callout variant="tip" title="OTP Template Variables">
+        <Callout variant="tip" title="OTP template variables">
           <p>
             When using a custom template, these variables are automatically replaced: 
             <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono mx-1">{"{{code}}"}</code>,
@@ -535,7 +535,7 @@ const resultWithTemplate = await metigan.otp.send({
 
       {/* Using Templates Section */}
       <div className="space-y-4 mt-12">
-        <h2 className="text-2xl font-bold tracking-tight">Using Email Templates</h2>
+        <h2 className="text-2xl font-bold tracking-tight">Using email templates</h2>
         <p className="text-muted-foreground">
           Templates allow you to reuse email designs and content. You can create templates in your Metigan dashboard 
           or programmatically using the Templates API.
@@ -543,7 +543,7 @@ const resultWithTemplate = await metigan.otp.send({
 
         <div className="space-y-6">
           <div>
-            <h3 className="text-xl font-semibold mb-4">Creating Templates</h3>
+            <h3 className="text-xl font-semibold mb-4">Creating templates</h3>
             <p className="text-muted-foreground mb-4">
               Create templates using the Templates API or in your dashboard. Templates support variables using double curly braces: <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">{"{{variableName}}"}</code>
             </p>
@@ -595,7 +595,7 @@ console.log('Template created with ID:', template.id);
           </div>
 
           <div>
-            <h3 className="text-xl font-semibold mb-4">Sending Emails with Templates</h3>
+            <h3 className="text-xl font-semibold mb-4">Sending emails with templates</h3>
             <p className="text-muted-foreground mb-4">
               Once you have a template ID, you can send emails using that template. The template's subject and content 
               will be used, and variables will be replaced automatically if configured in your template settings.
@@ -641,7 +641,7 @@ sendWelcomeEmail();`}
           </div>
 
           <div>
-            <h3 className="text-xl font-semibold mb-4">Template Variables</h3>
+            <h3 className="text-xl font-semibold mb-4">Template variables</h3>
             <p className="text-muted-foreground mb-4">
               Templates support variables using the <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">{"{{variableName}}"}</code> syntax. 
               Common variables include:
@@ -679,7 +679,7 @@ sendWelcomeEmail();`}
                 </tbody>
               </table>
             </div>
-            <Callout variant="tip" title="Variable Configuration">
+            <Callout variant="tip" title="Variable configuration">
               <p>
                 Template variables are typically configured when creating the template or can be passed when sending. 
                 Check the <Link href="/docs/api/templates" className="text-primary hover:underline font-medium">Templates API documentation</Link> for more details on managing template variables.

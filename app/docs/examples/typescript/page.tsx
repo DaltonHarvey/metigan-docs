@@ -5,7 +5,7 @@ export default function TypeScriptExamplesPage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4 pb-6 border-b">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">TypeScript Examples</h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">TypeScript examples</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           TypeScript examples and patterns for using Metigan. Learn about type safety, type guards, 
           and best practices for TypeScript integration.
@@ -13,7 +13,7 @@ export default function TypeScriptExamplesPage() {
       </div>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Type-Safe Email Sending</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Type-safe email sending</h2>
         <CodeBlock
           language="typescript"
           fileName="type-safe.ts"
@@ -59,7 +59,7 @@ async function sendEmailTyped(): Promise<EmailSuccessResponse | null> {
         />
       </section>
 
-      <Callout variant="tip" title="Type Safety">
+      <Callout variant="tip" title="Type safety">
         <p>
           Use type guards to narrow response types. This gives you full type safety and IntelliSense 
           support in your IDE.

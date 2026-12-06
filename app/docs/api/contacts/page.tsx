@@ -22,7 +22,7 @@ export default function ContactsApiPage() {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Create Contact</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Create contact</h2>
         <CodeBlock
           language="typescript"
           fileName="create-contact.ts"
@@ -50,7 +50,7 @@ console.log('Contact created:', contact.id);`}
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">List Contacts</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">List contacts</h2>
         <CodeBlock
           language="typescript"
           fileName="list-contacts.ts"
@@ -68,7 +68,7 @@ console.log('Contacts:', contacts.items);`}
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Update Contact</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Update contact</h2>
         <CodeBlock
           language="typescript"
           fileName="update-contact.ts"
@@ -83,7 +83,7 @@ console.log('Contact updated:', updatedContact);`}
         />
       </section>
 
-      <Callout variant="tip" title="Learn More">
+      <Callout variant="tip" title="Learn more">
         <p>
           Check out the <Link href="/docs/guides/contact-management" className="text-primary hover:underline font-medium">Contact Management guide</Link> 
           for best practices and advanced techniques.

@@ -34,7 +34,7 @@ export default function SMTPGuidePage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4 pb-6 border-b">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">SMTP Relay</h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">SMTP relay</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Send through Metigan from anything that speaks SMTP — Supabase Auth, WordPress, Laravel, Django, legacy systems —
           with no SDK. Messages go through the same pipeline as the API: quota, verified senders, suppressions, tracking and logs.

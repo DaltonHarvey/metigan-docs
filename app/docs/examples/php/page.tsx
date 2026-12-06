@@ -5,7 +5,7 @@ export default function PhpExamplesPage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4 pb-6 border-b">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">PHP Examples</h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">PHP examples</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           PHP integration examples using the Metigan SDK. Learn how to send emails, manage contacts, 
           and integrate Metigan into your PHP applications.
@@ -24,7 +24,7 @@ export default function PhpExamplesPage() {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Basic Setup</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Basic setup</h2>
         <CodeBlock
           language="php"
           fileName="basic.php"
@@ -62,9 +62,9 @@ try {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Sending Emails</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Sending emails</h2>
         
-        <h3 className="text-2xl font-semibold mb-4">Basic Email</h3>
+        <h3 className="text-2xl font-semibold mb-4">Basic email</h3>
         <CodeBlock
           language="php"
           fileName="send-email.php"
@@ -96,7 +96,7 @@ if ($result['success']) {
 );`}
         />
 
-        <h3 className="text-2xl font-semibold mb-4 mt-8">Email with Attachments</h3>
+        <h3 className="text-2xl font-semibold mb-4 mt-8">Email with attachments</h3>
         <CodeBlock
           language="php"
           fileName="send-email-attachment.php"
@@ -117,7 +117,7 @@ $result = $client->email()->sendEmail(
 );`}
         />
 
-        <h3 className="text-2xl font-semibold mb-4 mt-8">Email with Template</h3>
+        <h3 className="text-2xl font-semibold mb-4 mt-8">Email with template</h3>
         <CodeBlock
           language="php"
           fileName="send-email-template.php"
@@ -135,7 +135,7 @@ $result = $client->email()->sendEmail(
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">OTP Email (Verification Code)</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">OTP email (verification code)</h2>
         <p className="text-muted-foreground mb-4">
           Send One-Time Password emails with priority delivery and built-in rate limiting.
         </p>
@@ -195,7 +195,7 @@ $result = sendVerificationCode($client, "user@example.com");`}
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Transactional Email (Fast Lane)</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Transactional email (fast lane)</h2>
         <p className="text-muted-foreground mb-4">
           Send time-sensitive transactional emails like password resets, receipts, and confirmations.
         </p>
@@ -285,9 +285,9 @@ $orderResult = sendOrderConfirmation($client, [
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Managing Contacts</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Managing contacts</h2>
         
-        <h3 className="text-2xl font-semibold mb-4">Create Contact</h3>
+        <h3 className="text-2xl font-semibold mb-4">Create contact</h3>
         <CodeBlock
           language="php"
           fileName="create-contact.php"
@@ -301,7 +301,7 @@ $orderResult = sendOrderConfirmation($client, [
 );`}
         />
 
-        <h3 className="text-2xl font-semibold mb-4 mt-8">Get Contact</h3>
+        <h3 className="text-2xl font-semibold mb-4 mt-8">Get contact</h3>
         <CodeBlock
           language="php"
           fileName="get-contact.php"
@@ -309,7 +309,7 @@ $orderResult = sendOrderConfirmation($client, [
 echo $contact['email'] . ": " . $contact['firstName'];`}
         />
 
-        <h3 className="text-2xl font-semibold mb-4 mt-8">List Contacts</h3>
+        <h3 className="text-2xl font-semibold mb-4 mt-8">List contacts</h3>
         <CodeBlock
           language="php"
           fileName="list-contacts.php"
@@ -325,7 +325,7 @@ foreach ($result['contacts'] ?? [] as $contact) {
 }`}
         />
 
-        <h3 className="text-2xl font-semibold mb-4 mt-8">Update Contact</h3>
+        <h3 className="text-2xl font-semibold mb-4 mt-8">Update contact</h3>
         <CodeBlock
           language="php"
           fileName="update-contact.php"
@@ -336,7 +336,7 @@ foreach ($result['contacts'] ?? [] as $contact) {
 );`}
         />
 
-        <h3 className="text-2xl font-semibold mb-4 mt-8">Manage Subscription</h3>
+        <h3 className="text-2xl font-semibold mb-4 mt-8">Manage subscription</h3>
         <CodeBlock
           language="php"
           fileName="manage-subscription.php"
@@ -349,9 +349,9 @@ $client->contacts()->unsubscribe("contact-456");`}
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Managing Audiences</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Managing audiences</h2>
         
-        <h3 className="text-2xl font-semibold mb-4">Create Audience</h3>
+        <h3 className="text-2xl font-semibold mb-4">Create audience</h3>
         <CodeBlock
           language="php"
           fileName="create-audience.php"
@@ -361,7 +361,7 @@ $client->contacts()->unsubscribe("contact-456");`}
 );`}
         />
 
-        <h3 className="text-2xl font-semibold mb-4 mt-8">List Audiences</h3>
+        <h3 className="text-2xl font-semibold mb-4 mt-8">List audiences</h3>
         <CodeBlock
           language="php"
           fileName="list-audiences.php"
@@ -372,7 +372,7 @@ foreach ($result['audiences'] ?? [] as $audience) {
 }`}
         />
 
-        <h3 className="text-2xl font-semibold mb-4 mt-8">Audience Stats</h3>
+        <h3 className="text-2xl font-semibold mb-4 mt-8">Audience stats</h3>
         <CodeBlock
           language="php"
           fileName="audience-stats.php"
@@ -383,7 +383,7 @@ echo "Subscribed: " . ($stats['subscribed'] ?? 0) . "\n";`}
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Error Handling</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Error handling</h2>
         <CodeBlock
           language="php"
           fileName="error-handling.php"
@@ -406,7 +406,7 @@ try {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Advanced Configuration</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Advanced configuration</h2>
         <CodeBlock
           language="php"
           fileName="config.php"
@@ -420,7 +420,7 @@ try {
         />
       </section>
 
-      <Callout variant="tip" title="Response Format">
+      <Callout variant="tip" title="Response format">
         <p>
           The API returns all fields in <strong>camelCase</strong> format. Always use camelCase when accessing response data:
         </p>

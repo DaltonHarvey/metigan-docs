@@ -49,7 +49,7 @@ function Grid({ items, cols, icon }: { items: DocItem[]; cols: string; icon?: bo
 }
 
 export default function Home() {
-  const start = section("Getting Started").filter((i) => i.href !== "/docs")
+  const start = section("Getting started").filter((i) => i.href !== "/docs")
   const guides = section("Guides")
   const sdks = section("Examples")
   const api = section("REST API")
