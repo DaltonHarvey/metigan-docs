@@ -5,7 +5,7 @@ export default function NodeJsExamplesPage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4 pb-6 border-b">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Node.js Examples</h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Node.js examples</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Node.js integration examples using the Metigan SDK. Learn how to send emails, manage contacts, 
           and integrate Metigan into your Node.js applications.
@@ -13,7 +13,7 @@ export default function NodeJsExamplesPage() {
       </div>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Basic Setup</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Basic setup</h2>
         <CodeBlock
           language="javascript"
           fileName="index.js"
@@ -48,7 +48,7 @@ sendEmail();`}
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">OTP Email (Verification Code)</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">OTP email (verification code)</h2>
         <p className="text-muted-foreground mb-4">
           Send One-Time Password emails with priority delivery and built-in rate limiting.
         </p>
@@ -99,7 +99,7 @@ async function sendBrandedOtp(userEmail) {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Transactional Email (Fast Lane)</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Transactional email (fast lane)</h2>
         <p className="text-muted-foreground mb-4">
           Send time-sensitive transactional emails like password resets, order confirmations, etc.
         </p>
@@ -151,7 +151,7 @@ async function sendOrderConfirmation(order) {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Email with Template & Variables</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Email with template & variables</h2>
         <p className="text-muted-foreground mb-4">
           Use pre-created templates with dynamic variable substitution.
         </p>
@@ -185,7 +185,7 @@ async function sendWelcomeEmail(user) {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Express.js Integration</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Express.js integration</h2>
         <CodeBlock
           language="javascript"
           fileName="express-route.js"

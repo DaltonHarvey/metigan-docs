@@ -9,7 +9,7 @@ export default function QuickStartPage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4 pb-6 border-b">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Quick Start</h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Quick start</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Get up and running with Metigan in 5 minutes. Send your first email in just a few simple steps. 
           Perfect for developers who want to get started quickly.
@@ -20,7 +20,7 @@ export default function QuickStartPage() {
       <section className="space-y-6">
         <div className="flex items-center gap-4 pb-6 pt-12">
           <StepNumber n={1} className="translate-y-[3px]" />
-          <h2 className="!m-0 text-3xl font-bold tracking-tight scroll-mt-20">Get Your API Key</h2>
+          <h2 className="!m-0 text-3xl font-bold tracking-tight scroll-mt-20">Get your API key</h2>
         </div>
         <div className="space-y-4">
           <p className="text-muted-foreground leading-relaxed">
@@ -63,7 +63,7 @@ pnpm add metigan`}
       <section className="space-y-6">
         <div className="flex items-center gap-4 pb-6 pt-12">
           <StepNumber n={3} className="translate-y-[3px]" />
-          <h2 className="!m-0 text-3xl font-bold tracking-tight scroll-mt-20">Initialize the Client</h2>
+          <h2 className="!m-0 text-3xl font-bold tracking-tight scroll-mt-20">Initialize the client</h2>
         </div>
         <div className="space-y-4">
           <p className="text-muted-foreground leading-relaxed">
@@ -86,7 +86,7 @@ const metigan = new Metigan({
       <section className="space-y-6">
         <div className="flex items-center gap-4 pb-6 pt-12">
           <StepNumber n={4} className="translate-y-[3px]" />
-          <h2 className="!m-0 text-3xl font-bold tracking-tight scroll-mt-20">Send Your First Email</h2>
+          <h2 className="!m-0 text-3xl font-bold tracking-tight scroll-mt-20">Send your first email</h2>
         </div>
         
         <div className="space-y-6">
@@ -170,7 +170,7 @@ sendEmailWithTemplate();`}
       {/* Complete Example */}
       <section className="space-y-6">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight mb-4 scroll-mt-20">Complete Example</h2>
+          <h2 className="text-3xl font-bold tracking-tight mb-4 scroll-mt-20">Complete example</h2>
           <p className="text-muted-foreground leading-relaxed">
             Here's a complete, production-ready example that includes error handling, type guards, and best practices:
           </p>
@@ -233,7 +233,7 @@ sendEmail();`}
       {/* Next Steps */}
       <section className="space-y-6">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight mb-2">What's Next?</h2>
+          <h2 className="text-3xl font-bold tracking-tight mb-2">What's next?</h2>
           <p className="text-muted-foreground leading-relaxed">
             Continue learning with these recommended resources
           </p>
@@ -241,12 +241,12 @@ sendEmail();`}
         <Cells
           items={[
             {
-              title: "Email API Reference",
+              title: "Email API reference",
               href: "/docs/api/email",
               text: "Learn about all available email methods, parameters, and response types. Complete reference documentation.",
             },
             {
-              title: "Sending Emails Guide",
+              title: "Sending emails guide",
               href: "/docs/guides/sending-emails",
               text: "Best practices, advanced techniques, and real-world examples for sending emails effectively.",
             },

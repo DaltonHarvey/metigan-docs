@@ -4,14 +4,14 @@ import Link from "next/link"
 import { Cells, Steps, type CellItem } from "@/components/site/open-list"
 
 const overviewSteps = [
-  { title: "Create Webhook", text: "Set up a webhook endpoint in your Metigan dashboard or via API" },
-  { title: "Receive Events", text: "Your endpoint receives POST requests with event data" },
-  { title: "Verify & Process", text: "Verify the signature and process the event in your app" },
+  { title: "Create webhook", text: "Set up a webhook endpoint in your Metigan dashboard or via API" },
+  { title: "Receive events", text: "Your endpoint receives POST requests with event data" },
+  { title: "Verify & process", text: "Verify the signature and process the event in your app" },
 ]
 
 const useCases: CellItem[] = [
   {
-    title: "Track Email Engagement",
+    title: "Track email engagement",
     text: (
       <>
         Use <code>email.opened</code> and <code>email.clicked</code> events to track user engagement and update your analytics.
@@ -34,7 +34,7 @@ switch (event.event) {
     ),
   },
   {
-    title: "Handle Bounces",
+    title: "Handle bounces",
     text: "Automatically clean your mailing list when emails bounce.",
     children: (
       <CodeBlock
@@ -55,7 +55,7 @@ switch (event.event) {
     ),
   },
   {
-    title: "Monitor Spam Complaints",
+    title: "Monitor spam complaints",
     text: "Handle spam complaints to maintain sender reputation.",
     children: (
       <CodeBlock
@@ -86,7 +86,7 @@ export default function WebhookIntegrationGuidePage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4 pb-6 border-b">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Webhook Integration Guide</h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Webhook integration guide</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Learn how to integrate webhooks into your application to receive real-time notifications 
           about email events and other actions.
@@ -104,7 +104,7 @@ export default function WebhookIntegrationGuidePage() {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Quick Start</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Quick start</h2>
         <p className="text-muted-foreground leading-relaxed mb-4">
           Here&apos;s a minimal example to get started with webhooks in Node.js:
         </p>
@@ -183,13 +183,13 @@ app.listen(3000, () => console.log('Webhook server running on port 3000'));`}
       </Callout>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Common Use Cases</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Common use cases</h2>
         
         <Cells items={useCases} />
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Best Practices</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Best practices</h2>
         <Cells items={bestPractices} />
       </section>
 
@@ -202,7 +202,7 @@ app.listen(3000, () => console.log('Webhook server running on port 3000'));`}
       </Callout>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Testing Webhooks</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Testing webhooks</h2>
         <p className="text-muted-foreground leading-relaxed">
           You can test your webhook integration directly from the Metigan dashboard:
         </p>

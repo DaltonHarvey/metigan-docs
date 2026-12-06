@@ -3,9 +3,9 @@ import { Callout } from "@/components/callout"
 import { Cells } from "@/components/site/open-list"
 
 const features = [
-  { title: "Encrypted Connections", text: "All API requests are made over HTTPS using TLS 1.2 or higher. Data is encrypted in transit to prevent interception and tampering." },
-  { title: "API Key Security", text: "API keys are hashed and stored securely. Keys can be rotated, revoked, and scoped to specific permissions. Never expose API keys in client-side code." },
-  { title: "Input Validation", text: "All inputs are validated and sanitized to prevent injection attacks, XSS, and other security vulnerabilities. Invalid inputs are rejected with clear error messages." },
+  { title: "Encrypted connections", text: "All API requests are made over HTTPS using TLS 1.2 or higher. Data is encrypted in transit to prevent interception and tampering." },
+  { title: "API key security", text: "API keys are hashed and stored securely. Keys can be rotated, revoked, and scoped to specific permissions. Never expose API keys in client-side code." },
+  { title: "Input validation", text: "All inputs are validated and sanitized to prevent injection attacks, XSS, and other security vulnerabilities. Invalid inputs are rejected with clear error messages." },
 ]
 
 export default function SecurityPage() {
@@ -20,7 +20,7 @@ export default function SecurityPage() {
       </div>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Security Features</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Security features</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           Metigan implements multiple layers of security to protect your data and API access:
         </p>
@@ -29,7 +29,7 @@ export default function SecurityPage() {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">API Key Management</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">API key management</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           Follow these best practices for managing your API keys securely:
         </p>
@@ -62,10 +62,10 @@ const metigan = new Metigan({
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Secure Practices</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Secure practices</h2>
         <div className="space-y-6">
           <div>
-            <h3 className="text-xl font-semibold mb-4">Environment Variables</h3>
+            <h3 className="text-xl font-semibold mb-4">Environment variables</h3>
             <CodeBlock
               language="bash"
               fileName=".env.example"

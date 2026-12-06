@@ -32,7 +32,7 @@ export default function RestApiPage() {
     <div className="space-y-12">
       {/* Header */}
       <div className="space-y-4 pb-6 border-b">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">REST API Reference</h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">REST API reference</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Complete REST API documentation for integrating Metigan directly via HTTP requests.
           No SDK required - use any programming language or tool.
@@ -81,7 +81,7 @@ export default function RestApiPage() {
 
       {/* Request Format */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Request Format</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Request format</h2>
         <Cells
           items={[
             {
@@ -95,7 +95,7 @@ export default function RestApiPage() {
               ),
             },
             {
-              title: "Body Format",
+              title: "Body format",
               text: <>All request bodies should be JSON encoded. Use <code>camelCase</code> for field names.</>,
             },
           ]}
@@ -104,12 +104,12 @@ export default function RestApiPage() {
 
       {/* Response Format */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Response Format</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Response format</h2>
         <p className="text-muted-foreground">
           All responses are JSON and include the following structure:
         </p>
         
-        <h3 className="text-xl font-semibold mt-6">Success Response</h3>
+        <h3 className="text-xl font-semibold mt-6">Success response</h3>
         <CodeBlock
           language="json"
           fileName="200 OK"
@@ -123,7 +123,7 @@ export default function RestApiPage() {
 }`}
         />
 
-        <h3 className="text-xl font-semibold mt-6">Error Response</h3>
+        <h3 className="text-xl font-semibold mt-6">Error response</h3>
         <CodeBlock
           language="json"
           fileName="400 Bad Request"
@@ -138,7 +138,7 @@ export default function RestApiPage() {
 
       {/* HTTP Status Codes */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">HTTP Status Codes</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">HTTP status codes</h2>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
@@ -201,7 +201,7 @@ export default function RestApiPage() {
 
       {/* Rate Limits */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Rate Limits</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Rate limits</h2>
         <p className="text-muted-foreground">
           Rate limits are applied per API key:
         </p>
@@ -249,7 +249,7 @@ export default function RestApiPage() {
 
       {/* API Endpoints */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">API Endpoints</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">API endpoints</h2>
         <p className="text-muted-foreground mb-6">
           Explore the complete API reference for each module:
         </p>
@@ -284,7 +284,7 @@ export default function RestApiPage() {
 
       {/* Quick Examples */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Quick Examples</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Quick examples</h2>
         
         <h3 className="text-xl font-semibold flex items-center gap-2">
           <Mail className="w-5 h-5 text-primary" />
@@ -385,7 +385,7 @@ export default function RestApiPage() {
 
       {/* Support */}
       <section className="space-y-6 pb-8">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Need Help?</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Need help?</h2>
         <Cells
           items={[
             { title: "Documentation", text: "Read the guides and examples.", href: "/docs" },

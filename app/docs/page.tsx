@@ -8,19 +8,19 @@ import { ArrowRight, Mail, Users, Target, LayoutTemplate, FormInput, Webhook, ty
 // icon tiles, 18px titles, 15px text, an "Open" link on the doc links.
 
 const features: { icon: LucideIcon; title: string; text: string }[] = [
-  { icon: Mail, title: "Email Sending", text: "Send transactional and marketing emails with HTML, attachments and templates." },
-  { icon: Users, title: "Contact Management", text: "Create, update, and manage contacts efficiently. Built-in validation and deduplication." },
+  { icon: Mail, title: "Email sending", text: "Send transactional and marketing emails with HTML, attachments and templates." },
+  { icon: Users, title: "Contact management", text: "Create, update, and manage contacts efficiently. Built-in validation and deduplication." },
   { icon: Target, title: "Audiences", text: "Organize contacts into targeted audiences for better segmentation and campaign management." },
-  { icon: LayoutTemplate, title: "Email Templates", text: "Create reusable email templates with variable substitution and responsive design support." },
-  { icon: FormInput, title: "Form Builder", text: "Build custom forms with our drag-and-drop form builder. Collect submissions automatically." },
+  { icon: LayoutTemplate, title: "Email templates", text: "Create reusable email templates with variable substitution and responsive design support." },
+  { icon: FormInput, title: "Form builder", text: "Build custom forms with our drag-and-drop form builder. Collect submissions automatically." },
   { icon: Webhook, title: "Webhooks", text: "Get real-time notifications about email events, form submissions, and more via webhooks." },
 ]
 
 const paths: { title: string; text: string; href: string }[] = [
   { title: "Installation", href: "/docs/installation", text: "Get started by installing the Metigan SDK in your project. Works with npm, yarn, and pnpm." },
-  { title: "Quick Start", href: "/docs/quick-start", text: "Send your first email in 5 minutes with our quick start guide. Perfect for developers new to Metigan." },
-  { title: "API Reference", href: "/docs/api/email", text: "Every SDK method, type and option, with examples." },
-  { title: "Guides & Tutorials", href: "/docs/guides/sending-emails", text: "Step-by-step guides for OTP codes, transactional email, SMTP, templates and webhooks." },
+  { title: "Quick start", href: "/docs/quick-start", text: "Send your first email in 5 minutes with our quick start guide. Perfect for developers new to Metigan." },
+  { title: "API reference", href: "/docs/api/email", text: "Every SDK method, type and option, with examples." },
+  { title: "Guides & tutorials", href: "/docs/guides/sending-emails", text: "Step-by-step guides for OTP codes, transactional email, SMTP, templates and webhooks." },
 ]
 
 // After the first email: a reading path that goes past Get Started
@@ -56,13 +56,13 @@ export default function DocsPage() {
           These docs cover setup, every endpoint and the common tasks.
         </p>
         <div className="flex flex-wrap gap-3 pt-2">
-          <Link href="/docs/quick-start" className="site-btn !h-11 !px-5">Quick Start <ArrowRight className="h-4 w-4" /></Link>
-          <Link href="/docs/api/email" className="site-btn-ghost !h-11 !px-5">API Reference</Link>
+          <Link href="/docs/quick-start" className="site-btn !h-11 !px-5">Quick start <ArrowRight className="h-4 w-4" /></Link>
+          <Link href="/docs/api/email" className="site-btn-ghost !h-11 !px-5">API reference</Link>
         </div>
       </header>
 
       <section className="flex flex-col gap-8">
-        <Head label="Features" title="Key Features" sub="What you can build with the API and the SDKs" />
+        <Head label="Features" title="Key features" sub="What you can build with the API and the SDKs" />
         <div className="grid gap-px border-y border-[var(--gl)] bg-[var(--gl)] sm:grid-cols-2 lg:grid-cols-3">
           {features.map(({ icon: Icon, title, text }) => (
             <div key={title} className="flex flex-col bg-background px-6 py-8 lg:p-8">
@@ -75,7 +75,7 @@ export default function DocsPage() {
       </section>
 
       <section className="flex flex-col gap-8">
-        <Head label="Start here" title="Get Started" sub="Choose your path to start building with Metigan" />
+        <Head label="Start here" title="Get started" sub="Choose your path to start building with Metigan" />
         <div className="grid gap-px border-y border-[var(--gl)] bg-[var(--gl)] md:grid-cols-2">
           {paths.map(({ title, text, href }) => (
             <Link key={href} href={href} className="group flex flex-col bg-background px-6 py-8 transition-colors hover:bg-[var(--k-a255255255004)] lg:p-8">
@@ -90,7 +90,7 @@ export default function DocsPage() {
       </section>
 
       <section className="flex flex-col gap-6">
-        <Head label="Example" title="Quick Example" sub="Here's a simple example to get you started. This example initializes the SDK and sends an email in just a few lines of code." />
+        <Head label="Example" title="Quick example" sub="Here's a simple example to get you started. This example initializes the SDK and sends an email in just a few lines of code." />
         <CodeBlock
           language="typescript"
           fileName="example.ts"
@@ -126,7 +126,7 @@ sendEmail();`}
       </section>
 
       <section className="flex flex-col gap-8">
-        <Head label="Next" title="What's Next?" sub="Once your first email is out, these are the pages to read in order" />
+        <Head label="Next" title="What's next?" sub="Once your first email is out, these are the pages to read in order" />
         <ol className="m-0 grid list-none gap-px border-y border-[var(--gl)] bg-[var(--gl)] p-0 md:grid-cols-2">
           {next.map((n, i) => (
             <li key={n.title} className="m-0 bg-background p-0">

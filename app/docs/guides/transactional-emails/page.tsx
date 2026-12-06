@@ -21,7 +21,7 @@ const bullets = (items: string[]) => (
 
 const practices: CellItem[] = [
   {
-    title: "Email Design",
+    title: "Email design",
     children: bullets([
       "Keep emails simple and focused",
       "Use inline CSS for compatibility",
@@ -67,17 +67,17 @@ const practices: CellItem[] = [
 ]
 
 const related: CellItem[] = [
-  { title: "OTP Emails", href: "/docs/guides/otp-emails", text: "Send verification codes with built-in rate limiting" },
-  { title: "Email Templates", href: "/docs/guides/email-templates", text: "Create reusable templates with variables" },
-  { title: "Email API Reference", href: "/docs/api/email", text: "Complete API documentation" },
-  { title: "Webhook Integration", href: "/docs/guides/webhook-integration", text: "Track delivery, opens, and clicks" },
+  { title: "OTP emails", href: "/docs/guides/otp-emails", text: "Send verification codes with built-in rate limiting" },
+  { title: "Email templates", href: "/docs/guides/email-templates", text: "Create reusable templates with variables" },
+  { title: "Email API reference", href: "/docs/api/email", text: "Complete API documentation" },
+  { title: "Webhook integration", href: "/docs/guides/webhook-integration", text: "Track delivery, opens, and clicks" },
 ]
 
 export default function TransactionalEmailsGuidePage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4 pb-6 border-b">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Transactional Emails</h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Transactional emails</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Send transactional emails for user actions: welcome emails, password resets, order confirmations, 
           receipts, and more. Built for reliability with tracking and analytics.
@@ -86,7 +86,7 @@ export default function TransactionalEmailsGuidePage() {
 
       {/* What are Transactional Emails */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">What are Transactional Emails?</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">What are transactional emails?</h2>
         <p className="text-muted-foreground leading-relaxed">
           Transactional emails are triggered by user actions and contain information specific to that user. 
           Unlike marketing emails (broadcasts), they are:
@@ -96,7 +96,7 @@ export default function TransactionalEmailsGuidePage() {
 
       {/* Common Types */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Common Transactional Email Types</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Common transactional email types</h2>
         
         <div className="space-y-4">
           <div className="overflow-hidden rounded-lg border">
@@ -152,7 +152,7 @@ export default function TransactionalEmailsGuidePage() {
 
       {/* Quick Examples */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Quick Examples</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Quick examples</h2>
         
         <Tabs defaultValue="welcome" className="w-full">
           <TabsList>
@@ -530,7 +530,7 @@ sendPaymentReceipt({
 
       {/* Using Templates */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Using Templates with Variables</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Using templates with variables</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           For cleaner code and easier maintenance, use templates with dynamic variables. 
           Create the template once, then just pass the data when sending.
@@ -538,7 +538,7 @@ sendPaymentReceipt({
 
         <div className="space-y-8">
           <div>
-            <h3 className="flex items-center gap-3 text-xl font-semibold mb-4"><StepNumber n={1} />Create Template</h3>
+            <h3 className="flex items-center gap-3 text-xl font-semibold mb-4"><StepNumber n={1} />Create template</h3>
             <CodeBlock
               language="typescript"
               fileName="create-transactional-template.ts"
@@ -585,7 +585,7 @@ console.log('Template ID:', template.id);
           </div>
 
           <div>
-            <h3 className="flex items-center gap-3 text-xl font-semibold mb-4"><StepNumber n={2} />Send with Variables</h3>
+            <h3 className="flex items-center gap-3 text-xl font-semibold mb-4"><StepNumber n={2} />Send with variables</h3>
             <CodeBlock
               language="typescript"
               fileName="send-with-variables.ts"
@@ -641,14 +641,14 @@ sendWelcomeEmail({
 
       {/* Best Practices */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Best Practices</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Best practices</h2>
         
         <Cells items={practices} />
       </section>
 
       {/* Webhooks */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Tracking with Webhooks</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Tracking with webhooks</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           Set up webhooks to receive real-time notifications about email events:
         </p>
@@ -700,7 +700,7 @@ app.post('/webhooks/metigan', (req, res) => {
 
       {/* Related Guides */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Related Guides</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Related guides</h2>
         <Cells items={related} />
       </section>
     </div>

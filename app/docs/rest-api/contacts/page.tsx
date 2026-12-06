@@ -11,7 +11,7 @@ export default function ContactsEndpointsPage() {
     <div className="space-y-12">
       {/* Header */}
       <div className="space-y-4 pb-6 border-b">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Contacts Endpoints</h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Contacts endpoints</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Create, update, delete, and manage contacts in your audiences.
         </p>
@@ -23,12 +23,12 @@ export default function ContactsEndpointsPage() {
           <span className="font-mono text-sm font-semibold text-emerald-400">POST</span>
           <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/contacts</span>
         </div>
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Create Contact</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Create contact</h2>
         <p className="text-muted-foreground">
           Create a new contact in an audience.
         </p>
 
-        <h3 className="text-xl font-semibold mt-6">Request Body</h3>
+        <h3 className="text-xl font-semibold mt-6">Request body</h3>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
@@ -92,7 +92,7 @@ export default function ContactsEndpointsPage() {
           </table>
         </div>
 
-        <h3 className="text-xl font-semibold mt-6">Example Request</h3>
+        <h3 className="text-xl font-semibold mt-6">Example request</h3>
         <CodeBlock
           language="bash"
           fileName="curl"
@@ -146,12 +146,12 @@ export default function ContactsEndpointsPage() {
           <span className="font-mono text-sm font-semibold text-blue-400">GET</span>
           <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/contacts</span>
         </div>
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">List Contacts</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">List contacts</h2>
         <p className="text-muted-foreground">
           Retrieve a paginated list of contacts with optional filters.
         </p>
 
-        <h3 className="text-xl font-semibold mt-6">Query Parameters</h3>
+        <h3 className="text-xl font-semibold mt-6">Query parameters</h3>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
@@ -196,7 +196,7 @@ export default function ContactsEndpointsPage() {
           </table>
         </div>
 
-        <h3 className="text-xl font-semibold mt-6">Example Request</h3>
+        <h3 className="text-xl font-semibold mt-6">Example request</h3>
         <CodeBlock
           language="bash"
           fileName="curl"
@@ -238,12 +238,12 @@ export default function ContactsEndpointsPage() {
           <span className="font-mono text-sm font-semibold text-blue-400">GET</span>
           <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/contacts/:id</span>
         </div>
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Get Contact</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Get contact</h2>
         <p className="text-muted-foreground">
           Retrieve a single contact by ID.
         </p>
 
-        <h3 className="text-xl font-semibold mt-6">Example Request</h3>
+        <h3 className="text-xl font-semibold mt-6">Example request</h3>
         <CodeBlock
           language="bash"
           fileName="curl"
@@ -283,12 +283,12 @@ export default function ContactsEndpointsPage() {
           <span className="font-mono text-sm font-semibold text-blue-400">GET</span>
           <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/contacts/email/:email</span>
         </div>
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Get Contact by Email</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Get contact by email</h2>
         <p className="text-muted-foreground">
           Retrieve a contact by email address within an audience.
         </p>
 
-        <h3 className="text-xl font-semibold mt-6">Example Request</h3>
+        <h3 className="text-xl font-semibold mt-6">Example request</h3>
         <CodeBlock
           language="bash"
           fileName="curl"
@@ -303,12 +303,12 @@ export default function ContactsEndpointsPage() {
           <span className="font-mono text-sm font-semibold text-amber-400">PATCH</span>
           <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/contacts/:id</span>
         </div>
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Update Contact</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Update contact</h2>
         <p className="text-muted-foreground">
           Update an existing contact's information.
         </p>
 
-        <h3 className="text-xl font-semibold mt-6">Request Body</h3>
+        <h3 className="text-xl font-semibold mt-6">Request body</h3>
         <p className="text-muted-foreground text-sm">
           Only include fields you want to update.
         </p>
@@ -356,7 +356,7 @@ export default function ContactsEndpointsPage() {
           </table>
         </div>
 
-        <h3 className="text-xl font-semibold mt-6">Example Request</h3>
+        <h3 className="text-xl font-semibold mt-6">Example request</h3>
         <CodeBlock
           language="bash"
           fileName="curl"
@@ -400,7 +400,7 @@ export default function ContactsEndpointsPage() {
           <span className="font-mono text-sm font-semibold text-red-400">DELETE</span>
           <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/contacts/:id</span>
         </div>
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Delete Contact</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Delete contact</h2>
         <p className="text-muted-foreground">
           Permanently delete a contact.
         </p>
@@ -411,7 +411,7 @@ export default function ContactsEndpointsPage() {
           </p>
         </Callout>
 
-        <h3 className="text-xl font-semibold mt-6">Example Request</h3>
+        <h3 className="text-xl font-semibold mt-6">Example request</h3>
         <CodeBlock
           language="bash"
           fileName="curl"
@@ -436,12 +436,12 @@ export default function ContactsEndpointsPage() {
           <span className="font-mono text-sm font-semibold text-emerald-400">POST</span>
           <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/contacts/bulk</span>
         </div>
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Bulk Import Contacts</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Bulk import contacts</h2>
         <p className="text-muted-foreground">
           Import multiple contacts at once. Duplicates are automatically handled.
         </p>
 
-        <h3 className="text-xl font-semibold mt-6">Request Body</h3>
+        <h3 className="text-xl font-semibold mt-6">Request body</h3>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
@@ -471,7 +471,7 @@ export default function ContactsEndpointsPage() {
           </table>
         </div>
 
-        <h3 className="text-xl font-semibold mt-6">Example Request</h3>
+        <h3 className="text-xl font-semibold mt-6">Example request</h3>
         <CodeBlock
           language="bash"
           fileName="curl"
@@ -514,7 +514,7 @@ export default function ContactsEndpointsPage() {
 
       {/* Contact Statuses */}
       <section className="space-y-6 pt-8 border-t">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Contact Statuses</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Contact statuses</h2>
         <p className="text-muted-foreground">
           Available contact status values:
         </p>

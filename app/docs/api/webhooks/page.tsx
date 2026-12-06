@@ -13,7 +13,7 @@ export default function WebhooksApiPage() {
       </div>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Create Webhook</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Create webhook</h2>
         <CodeBlock
           language="typescript"
           fileName="create-webhook.ts"
@@ -42,7 +42,7 @@ console.log('Signature Key:', webhook.signatureKey);`}
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Webhook Events</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Webhook events</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           Available webhook events you can subscribe to:
         </p>
@@ -113,7 +113,7 @@ console.log('Signature Key:', webhook.signatureKey);`}
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Webhook Headers</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Webhook headers</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           Every webhook request includes these headers:
         </p>
@@ -146,12 +146,12 @@ console.log('Signature Key:', webhook.signatureKey);`}
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Webhook Payloads</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Webhook payloads</h2>
         <p className="text-muted-foreground leading-relaxed mb-4">
           Example webhook payload structures for different event types:
         </p>
         
-        <h3 className="text-xl font-semibold mt-6">Email Events</h3>
+        <h3 className="text-xl font-semibold mt-6">Email events</h3>
         <CodeBlock
           language="json"
           fileName="email-delivered.json"
@@ -173,7 +173,7 @@ console.log('Signature Key:', webhook.signatureKey);`}
 }`}
         />
 
-        <h3 className="text-xl font-semibold mt-6">Email Opened</h3>
+        <h3 className="text-xl font-semibold mt-6">Email opened</h3>
         <CodeBlock
           language="json"
           fileName="email-opened.json"
@@ -204,7 +204,7 @@ console.log('Signature Key:', webhook.signatureKey);`}
 }`}
         />
 
-        <h3 className="text-xl font-semibold mt-6">Contact Events</h3>
+        <h3 className="text-xl font-semibold mt-6">Contact events</h3>
         <CodeBlock
           language="json"
           fileName="contact-created.json"
@@ -225,7 +225,7 @@ console.log('Signature Key:', webhook.signatureKey);`}
 }`}
         />
 
-        <h3 className="text-xl font-semibold mt-6">Audience Events</h3>
+        <h3 className="text-xl font-semibold mt-6">Audience events</h3>
         <CodeBlock
           language="json"
           fileName="audience-created.json"
@@ -244,7 +244,7 @@ console.log('Signature Key:', webhook.signatureKey);`}
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Verify Webhook Signature</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Verify webhook signature</h2>
         <Callout variant="warning" title="Verify against the raw body">
           <p>
             Pass the raw request body, as a string, to the signature check. A parsed JSON object will fail verification.
@@ -466,7 +466,7 @@ http_response_code(200);`}
       </Callout>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Retry Policy</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Retry policy</h2>
         <p className="text-muted-foreground leading-relaxed">
           If your endpoint returns a non-2xx status code or times out, Metigan will automatically 
           retry the webhook delivery. After 10 consecutive failures, the webhook will be 

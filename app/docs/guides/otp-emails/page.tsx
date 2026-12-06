@@ -44,7 +44,7 @@ export default function OtpEmailsGuidePage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4 pb-6 border-b">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">OTP Emails</h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">OTP emails</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Send One-Time Password (OTP) verification emails with Metigan. Support for custom templates, 
           automatic rate limiting, and priority delivery for authentication flows.
@@ -70,7 +70,7 @@ export default function OtpEmailsGuidePage() {
 
       {/* Quick Start */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Quick Start</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Quick start</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           Send your first OTP email in seconds using the default template:
         </p>
@@ -99,7 +99,7 @@ console.log(result);
 
       {/* Without Template */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">OTP Without Template (Default)</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">OTP without template (default)</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           When you don't specify a <code>templateId</code>, 
           Metigan uses a clean, professional default template that displays your OTP code prominently.
@@ -289,7 +289,7 @@ sendVerificationCode("user@example.com");`}
         <Cells
           items={[
             {
-              title: "Default Template Preview",
+              title: "Default template preview",
               text: "The default OTP template displays:",
               children: (
                 <ul className="ml-4 list-disc list-inside space-y-1">
@@ -307,7 +307,7 @@ sendVerificationCode("user@example.com");`}
 
       {/* With Template */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">OTP With Custom Template</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">OTP with custom template</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           Use your own branded templates for OTP emails. Templates support dynamic variables 
           that are automatically replaced when sending.
@@ -315,7 +315,7 @@ sendVerificationCode("user@example.com");`}
 
         <div className="space-y-8">
           <div>
-            <h3 className="flex items-center gap-3 text-xl font-semibold mb-4"><StepNumber n={1} />Create an OTP Template</h3>
+            <h3 className="flex items-center gap-3 text-xl font-semibold mb-4"><StepNumber n={1} />Create an OTP template</h3>
             <p className="text-sm text-muted-foreground mb-4">
               Create a template with OTP-specific variables. Supported variables:
             </p>
@@ -419,7 +419,7 @@ console.log('Template ID:', template.id);
           </div>
 
           <div>
-            <h3 className="flex items-center gap-3 text-xl font-semibold mb-4"><StepNumber n={2} />Send OTP Using Template</h3>
+            <h3 className="flex items-center gap-3 text-xl font-semibold mb-4"><StepNumber n={2} />Send OTP using template</h3>
             <p className="text-sm text-muted-foreground mb-4">
               Reference your template by ID when sending. Variables will be automatically replaced:
             </p>
@@ -475,7 +475,7 @@ sendBrandedOtp('user@example.com');`}
 
       {/* Parameters Reference */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">API Reference</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">API reference</h2>
         <p className="text-muted-foreground mb-4">
           <code>POST /api/otp</code> - Send an OTP email
         </p>
@@ -562,7 +562,7 @@ sendBrandedOtp('user@example.com');`}
 
       {/* Rate Limits */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Rate Limits</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Rate limits</h2>
         <p className="text-muted-foreground leading-relaxed mb-4">
           OTP endpoints have built-in rate limiting to prevent abuse. Limits are per recipient, per user:
         </p>
@@ -610,14 +610,14 @@ sendBrandedOtp('user@example.com');`}
 
       {/* Best Practices */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Security Best Practices</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Security best practices</h2>
         
         <Cells items={securityPractices} />
       </section>
 
       {/* Complete Example */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Complete Example</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Complete example</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           Here's a full implementation of an OTP verification flow:
         </p>

@@ -5,7 +5,7 @@ export default function PythonExamplesPage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4 pb-6 border-b">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Python Examples</h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Python examples</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Python integration examples using the Metigan SDK. Learn how to send emails, manage contacts, 
           and integrate Metigan into your Python applications.
@@ -24,7 +24,7 @@ pip3 install metigan`}
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Basic Setup</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Basic setup</h2>
         <CodeBlock
           language="python"
           fileName="basic.py"
@@ -48,9 +48,9 @@ if result["success"]:
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Sending Emails</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Sending emails</h2>
         
-        <h3 className="text-2xl font-semibold mb-4">Basic Email</h3>
+        <h3 className="text-2xl font-semibold mb-4">Basic email</h3>
         <CodeBlock
           language="python"
           fileName="send-email.py"
@@ -77,7 +77,7 @@ if result["success"]:
 )`}
         />
 
-        <h3 className="text-2xl font-semibold mb-4 mt-8">Email with Attachments</h3>
+        <h3 className="text-2xl font-semibold mb-4 mt-8">Email with attachments</h3>
         <CodeBlock
           language="python"
           fileName="send-email-attachment.py"
@@ -99,7 +99,7 @@ result = client.email.send_email(
 )`}
         />
 
-        <h3 className="text-2xl font-semibold mb-4 mt-8">Email with Template</h3>
+        <h3 className="text-2xl font-semibold mb-4 mt-8">Email with template</h3>
         <CodeBlock
           language="python"
           fileName="send-email-template.py"
@@ -116,7 +116,7 @@ result = client.email.send_email(
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">OTP Email (Verification Code)</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">OTP email (verification code)</h2>
         <p className="text-muted-foreground mb-4">
           Send One-Time Password emails with priority delivery and built-in rate limiting.
         </p>
@@ -163,7 +163,7 @@ def send_branded_otp(user_email: str, template_id: str) -> dict:
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Transactional Email (Fast Lane)</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Transactional email (fast lane)</h2>
         <p className="text-muted-foreground mb-4">
           Send time-sensitive transactional emails like password resets, receipts, and confirmations.
         </p>
@@ -228,9 +228,9 @@ def send_payment_receipt(payment: dict) -> dict:
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Contact Management</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Contact management</h2>
         
-        <h3 className="text-2xl font-semibold mb-4">Create Contact</h3>
+        <h3 className="text-2xl font-semibold mb-4">Create contact</h3>
         <CodeBlock
           language="python"
           fileName="create-contact.py"
@@ -243,7 +243,7 @@ def send_payment_receipt(payment: dict) -> dict:
 )`}
         />
 
-        <h3 className="text-2xl font-semibold mb-4 mt-8">Get Contact</h3>
+        <h3 className="text-2xl font-semibold mb-4 mt-8">Get contact</h3>
         <CodeBlock
           language="python"
           fileName="get-contact.py"
@@ -254,7 +254,7 @@ contact = client.contacts.get("contact-456")
 contact = client.contacts.get_by_email("jane@email.com", "audience-123")`}
         />
 
-        <h3 className="text-2xl font-semibold mb-4 mt-8">List Contacts</h3>
+        <h3 className="text-2xl font-semibold mb-4 mt-8">List contacts</h3>
         <CodeBlock
           language="python"
           fileName="list-contacts.py"
@@ -270,7 +270,7 @@ for contact in result["contacts"]:
     print(f"{contact['email']}: {contact.get('first_name', 'N/A')}")`}
         />
 
-        <h3 className="text-2xl font-semibold mb-4 mt-8">Update Contact</h3>
+        <h3 className="text-2xl font-semibold mb-4 mt-8">Update contact</h3>
         <CodeBlock
           language="python"
           fileName="update-contact.py"
@@ -281,7 +281,7 @@ for contact in result["contacts"]:
 )`}
         />
 
-        <h3 className="text-2xl font-semibold mb-4 mt-8">Manage Subscription</h3>
+        <h3 className="text-2xl font-semibold mb-4 mt-8">Manage subscription</h3>
         <CodeBlock
           language="python"
           fileName="manage-subscription.py"
@@ -292,7 +292,7 @@ client.contacts.subscribe("contact-456")
 client.contacts.unsubscribe("contact-456")`}
         />
 
-        <h3 className="text-2xl font-semibold mb-4 mt-8">Manage Tags</h3>
+        <h3 className="text-2xl font-semibold mb-4 mt-8">Manage tags</h3>
         <CodeBlock
           language="python"
           fileName="manage-tags.py"
@@ -305,9 +305,9 @@ client.contacts.remove_tags("contact-456", ["test"])`}
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Audience Management</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Audience management</h2>
         
-        <h3 className="text-2xl font-semibold mb-4">Create Audience</h3>
+        <h3 className="text-2xl font-semibold mb-4">Create audience</h3>
         <CodeBlock
           language="python"
           fileName="create-audience.py"
@@ -317,7 +317,7 @@ client.contacts.remove_tags("contact-456", ["test"])`}
 )`}
         />
 
-        <h3 className="text-2xl font-semibold mb-4 mt-8">List Audiences</h3>
+        <h3 className="text-2xl font-semibold mb-4 mt-8">List audiences</h3>
         <CodeBlock
           language="python"
           fileName="list-audiences.py"
@@ -327,7 +327,7 @@ for audience in result["audiences"]:
     print(f"{audience['name']}: {audience['count']} contacts")`}
         />
 
-        <h3 className="text-2xl font-semibold mb-4 mt-8">Get Audience Statistics</h3>
+        <h3 className="text-2xl font-semibold mb-4 mt-8">Get audience statistics</h3>
         <CodeBlock
           language="python"
           fileName="audience-stats.py"
@@ -342,7 +342,7 @@ print(f"Unsubscribed: {stats['unsubscribed']}")`}
       <section className="space-y-6">
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Forms</h2>
         
-        <h3 className="text-2xl font-semibold mb-4">Submit Form</h3>
+        <h3 className="text-2xl font-semibold mb-4">Submit form</h3>
         <CodeBlock
           language="python"
           fileName="submit-form.py"
@@ -358,7 +358,7 @@ print(f"Unsubscribed: {stats['unsubscribed']}")`}
 print(result["message"])`}
         />
 
-        <h3 className="text-2xl font-semibold mb-4 mt-8">Get Form</h3>
+        <h3 className="text-2xl font-semibold mb-4 mt-8">Get form</h3>
         <CodeBlock
           language="python"
           fileName="get-form.py"
@@ -369,7 +369,7 @@ print(form["fields"])`}
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Error Handling</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Error handling</h2>
         <CodeBlock
           language="python"
           fileName="error-handling.py"
@@ -389,7 +389,7 @@ except Exception as e:
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Advanced Configuration</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Advanced configuration</h2>
         <CodeBlock
           language="python"
           fileName="advanced-config.py"
@@ -406,7 +406,7 @@ client = MetiganClient(
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Flask Example</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Flask example</h2>
         <CodeBlock
           language="python"
           fileName="flask-example.py"
@@ -442,7 +442,7 @@ if __name__ == "__main__":
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Django Example</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Django example</h2>
         <CodeBlock
           language="python"
           fileName="views.py"

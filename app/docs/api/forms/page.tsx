@@ -14,7 +14,7 @@ export default function FormsApiPage() {
       </div>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Create Form</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Create form</h2>
         <CodeBlock
           language="typescript"
           fileName="create-form.ts"
@@ -45,7 +45,7 @@ console.log('Embed code:', form.embedCode);`}
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">List Form Submissions</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">List form submissions</h2>
         <CodeBlock
           language="typescript"
           fileName="list-submissions.ts"

@@ -10,7 +10,7 @@ export default function AudiencesEndpointsPage() {
     <div className="space-y-12">
       {/* Header */}
       <div className="space-y-4 pb-6 border-b">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Audiences Endpoints</h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Audiences endpoints</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Create and manage audiences to organize your contacts into segmented lists.
         </p>
@@ -22,12 +22,12 @@ export default function AudiencesEndpointsPage() {
           <span className="font-mono text-sm font-semibold text-emerald-400">POST</span>
           <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/audiences</span>
         </div>
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Create Audience</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Create audience</h2>
         <p className="text-muted-foreground">
           Create a new audience to organize contacts.
         </p>
 
-        <h3 className="text-xl font-semibold mt-6">Request Body</h3>
+        <h3 className="text-xl font-semibold mt-6">Request body</h3>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
@@ -55,7 +55,7 @@ export default function AudiencesEndpointsPage() {
           </table>
         </div>
 
-        <h3 className="text-xl font-semibold mt-6">Example Request</h3>
+        <h3 className="text-xl font-semibold mt-6">Example request</h3>
         <CodeBlock
           language="bash"
           fileName="curl"
@@ -92,12 +92,12 @@ export default function AudiencesEndpointsPage() {
           <span className="font-mono text-sm font-semibold text-blue-400">GET</span>
           <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/audiences</span>
         </div>
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">List Audiences</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">List audiences</h2>
         <p className="text-muted-foreground">
           Retrieve all audiences with pagination.
         </p>
 
-        <h3 className="text-xl font-semibold mt-6">Query Parameters</h3>
+        <h3 className="text-xl font-semibold mt-6">Query parameters</h3>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
@@ -122,7 +122,7 @@ export default function AudiencesEndpointsPage() {
           </table>
         </div>
 
-        <h3 className="text-xl font-semibold mt-6">Example Request</h3>
+        <h3 className="text-xl font-semibold mt-6">Example request</h3>
         <CodeBlock
           language="bash"
           fileName="curl"
@@ -168,12 +168,12 @@ export default function AudiencesEndpointsPage() {
           <span className="font-mono text-sm font-semibold text-blue-400">GET</span>
           <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/audiences/:id</span>
         </div>
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Get Audience</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Get audience</h2>
         <p className="text-muted-foreground">
           Retrieve a single audience by ID.
         </p>
 
-        <h3 className="text-xl font-semibold mt-6">Example Request</h3>
+        <h3 className="text-xl font-semibold mt-6">Example request</h3>
         <CodeBlock
           language="bash"
           fileName="curl"
@@ -205,12 +205,12 @@ export default function AudiencesEndpointsPage() {
           <span className="font-mono text-sm font-semibold text-blue-400">GET</span>
           <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/audiences/:id/stats</span>
         </div>
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Get Audience Statistics</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Get audience statistics</h2>
         <p className="text-muted-foreground">
           Retrieve detailed statistics for an audience.
         </p>
 
-        <h3 className="text-xl font-semibold mt-6">Example Request</h3>
+        <h3 className="text-xl font-semibold mt-6">Example request</h3>
         <CodeBlock
           language="bash"
           fileName="curl"
@@ -243,12 +243,12 @@ export default function AudiencesEndpointsPage() {
           <span className="font-mono text-sm font-semibold text-amber-400">PATCH</span>
           <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/audiences/:id</span>
         </div>
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Update Audience</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Update audience</h2>
         <p className="text-muted-foreground">
           Update an audience's name or description.
         </p>
 
-        <h3 className="text-xl font-semibold mt-6">Example Request</h3>
+        <h3 className="text-xl font-semibold mt-6">Example request</h3>
         <CodeBlock
           language="bash"
           fileName="curl"
@@ -284,12 +284,12 @@ export default function AudiencesEndpointsPage() {
           <span className="font-mono text-sm font-semibold text-red-400">DELETE</span>
           <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/audiences/:id</span>
         </div>
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Delete Audience</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Delete audience</h2>
         <p className="text-muted-foreground">
           Delete an audience. Contacts in the audience will not be deleted.
         </p>
 
-        <h3 className="text-xl font-semibold mt-6">Example Request</h3>
+        <h3 className="text-xl font-semibold mt-6">Example request</h3>
         <CodeBlock
           language="bash"
           fileName="curl"

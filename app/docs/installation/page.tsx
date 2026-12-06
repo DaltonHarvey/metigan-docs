@@ -48,7 +48,7 @@ export default function InstallationPage() {
       {/* Installation Methods */}
       <div className="space-y-8">
         <section>
-          <h2 className="text-3xl font-bold tracking-tight mb-4 scroll-mt-20">Package Managers</h2>
+          <h2 className="text-3xl font-bold tracking-tight mb-4 scroll-mt-20">Package managers</h2>
           <p className="text-muted-foreground mb-6 leading-relaxed">
             The current version is <code>2.2.1</code>. Choose your preferred package manager and install the Metigan SDK:
           </p>
@@ -74,7 +74,7 @@ pnpm add metigan`}
         </section>
 
         <section>
-          <h2 className="text-3xl font-bold tracking-tight mb-4 scroll-mt-20">Verifying Installation</h2>
+          <h2 className="text-3xl font-bold tracking-tight mb-4 scroll-mt-20">Verifying installation</h2>
           <p className="text-muted-foreground mb-6 leading-relaxed">
             Type definitions ship with the package, so you don&apos;t need an <code>@types</code> package.
             After installation, verify that the package is installed correctly:

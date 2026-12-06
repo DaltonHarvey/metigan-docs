@@ -5,7 +5,7 @@ export default function GoExamplesPage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4 pb-6 border-b">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Go Examples</h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Go examples</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Go integration examples using the Metigan SDK. Learn how to send emails, manage contacts,
           and integrate Metigan into your Go applications.
@@ -26,7 +26,7 @@ export default function GoExamplesPage() {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Basic Setup</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Basic setup</h2>
         <CodeBlock
           language="go"
           fileName="main.go"
@@ -78,9 +78,9 @@ func main() {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Sending Emails</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Sending emails</h2>
 
-        <h3 className="text-2xl font-semibold mb-4">Basic Email</h3>
+        <h3 className="text-2xl font-semibold mb-4">Basic email</h3>
         <CodeBlock
           language="go"
           fileName="send-email.go"
@@ -115,7 +115,7 @@ for _, f := range result.FailedEmails {
 })`}
         />
 
-        <h3 className="text-2xl font-semibold mb-4 mt-8">Email with Attachments</h3>
+        <h3 className="text-2xl font-semibold mb-4 mt-8">Email with attachments</h3>
         <CodeBlock
           language="go"
           fileName="send-email-attachment.go"
@@ -140,7 +140,7 @@ result, err := client.Email().SendEmail(ctx, metigan.EmailOptions{
 })`}
         />
 
-        <h3 className="text-2xl font-semibold mb-4 mt-8">Email with Template</h3>
+        <h3 className="text-2xl font-semibold mb-4 mt-8">Email with template</h3>
         <CodeBlock
           language="go"
           fileName="send-email-template.go"
@@ -158,7 +158,7 @@ result, err := client.Email().SendEmailWithTemplate(ctx, "TEMPLATE_ID", variable
 )`}
         />
 
-        <h3 className="text-2xl font-semibold mb-4 mt-8">OTP Codes</h3>
+        <h3 className="text-2xl font-semibold mb-4 mt-8">OTP codes</h3>
         <CodeBlock
           language="go"
           fileName="send-otp.go"
@@ -173,7 +173,7 @@ result, err := client.Email().SendEmailWithTemplate(ctx, "TEMPLATE_ID", variable
 fmt.Println(queued.EmailID)`}
         />
 
-        <h3 className="text-2xl font-semibold mb-4 mt-8">Transactional Message</h3>
+        <h3 className="text-2xl font-semibold mb-4 mt-8">Transactional message</h3>
         <CodeBlock
           language="go"
           fileName="send-transactional.go"
@@ -185,7 +185,7 @@ fmt.Println(queued.EmailID)`}
 })`}
         />
 
-        <h3 className="text-2xl font-semibold mb-4 mt-8">Delivery Status</h3>
+        <h3 className="text-2xl font-semibold mb-4 mt-8">Delivery status</h3>
         <CodeBlock
           language="go"
           fileName="email-status.go"
@@ -207,9 +207,9 @@ fmt.Println(status.Status, status.DeliveredAt, status.OpenCount, status.BounceRe
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Contact Management</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Contact management</h2>
 
-        <h3 className="text-2xl font-semibold mb-4">Create Contact</h3>
+        <h3 className="text-2xl font-semibold mb-4">Create contact</h3>
         <CodeBlock
           language="go"
           fileName="create-contact.go"
@@ -228,7 +228,7 @@ if err != nil {
 fmt.Printf("Contact created: %s\\n", contact.ID)`}
         />
 
-        <h3 className="text-2xl font-semibold mb-4 mt-8">Get Contact</h3>
+        <h3 className="text-2xl font-semibold mb-4 mt-8">Get contact</h3>
         <CodeBlock
           language="go"
           fileName="get-contact.go"
@@ -242,7 +242,7 @@ contact, err = client.Contacts().GetByEmail(ctx, "jane@example.com", "AUDIENCE_I
 found, err := client.Contacts().Search(ctx, "jane", "AUDIENCE_ID")`}
         />
 
-        <h3 className="text-2xl font-semibold mb-4 mt-8">List Contacts</h3>
+        <h3 className="text-2xl font-semibold mb-4 mt-8">List contacts</h3>
         <CodeBlock
           language="go"
           fileName="list-contacts.go"
@@ -262,7 +262,7 @@ for _, contact := range result.Contacts {
 fmt.Printf("Page %d of %d\\n", result.Pagination.Page, result.Pagination.Pages)`}
         />
 
-        <h3 className="text-2xl font-semibold mb-4 mt-8">Update Contact</h3>
+        <h3 className="text-2xl font-semibold mb-4 mt-8">Update contact</h3>
         <CodeBlock
           language="go"
           fileName="update-contact.go"
@@ -276,7 +276,7 @@ updated, err := client.Contacts().Update(ctx, "CONTACT_ID", metigan.UpdateContac
 })`}
         />
 
-        <h3 className="text-2xl font-semibold mb-4 mt-8">Tags and Subscription</h3>
+        <h3 className="text-2xl font-semibold mb-4 mt-8">Tags and subscription</h3>
         <CodeBlock
           language="go"
           fileName="manage-subscription.go"
@@ -291,9 +291,9 @@ err = client.Contacts().Delete(ctx, "CONTACT_ID")`}
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Audience Management</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Audience management</h2>
 
-        <h3 className="text-2xl font-semibold mb-4">Create Audience</h3>
+        <h3 className="text-2xl font-semibold mb-4">Create audience</h3>
         <CodeBlock
           language="go"
           fileName="create-audience.go"
@@ -303,7 +303,7 @@ err = client.Contacts().Delete(ctx, "CONTACT_ID")`}
 })`}
         />
 
-        <h3 className="text-2xl font-semibold mb-4 mt-8">List Audiences</h3>
+        <h3 className="text-2xl font-semibold mb-4 mt-8">List audiences</h3>
         <CodeBlock
           language="go"
           fileName="list-audiences.go"
@@ -320,7 +320,7 @@ for _, audience := range result.Audiences {
 }`}
         />
 
-        <h3 className="text-2xl font-semibold mb-4 mt-8">Get Audience Statistics</h3>
+        <h3 className="text-2xl font-semibold mb-4 mt-8">Get audience statistics</h3>
         <CodeBlock
           language="go"
           fileName="audience-stats.go"
@@ -336,7 +336,7 @@ fmt.Printf("Unsubscribed: %d\\n", stats.Unsubscribed)`}
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Templates and Forms</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Templates and forms</h2>
         <CodeBlock
           language="go"
           fileName="templates-forms.go"
@@ -386,7 +386,7 @@ http.HandleFunc("/webhooks/metigan", func(w http.ResponseWriter, r *http.Request
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Error Handling</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Error handling</h2>
         <CodeBlock
           language="go"
           fileName="error-handling.go"
@@ -409,7 +409,7 @@ case err != nil:
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Advanced Configuration</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Advanced configuration</h2>
         <CodeBlock
           language="go"
           fileName="advanced-config.go"
@@ -425,7 +425,7 @@ case err != nil:
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">HTTP Server Example</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">HTTP server example</h2>
         <CodeBlock
           language="go"
           fileName="http-server.go"

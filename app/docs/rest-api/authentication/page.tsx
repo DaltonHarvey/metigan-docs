@@ -111,7 +111,7 @@ export default function AuthenticationPage() {
     <div className="space-y-12">
       {/* Header */}
       <div className="space-y-4 pb-6 border-b">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">API Authentication</h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">API authentication</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Learn how to authenticate your requests to the Metigan API using API keys.
         </p>
@@ -119,7 +119,7 @@ export default function AuthenticationPage() {
 
       {/* Getting Your API Key */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Getting Your API Key</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Getting your API key</h2>
         <p className="text-muted-foreground">
           To get your API key:
         </p>
@@ -140,7 +140,7 @@ export default function AuthenticationPage() {
 
       {/* Using the API Key */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Using Your API Key</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Using your API key</h2>
         <p className="text-muted-foreground">
           Include your API key in the <code>x-api-key</code> header 
           with every API request:
@@ -226,7 +226,7 @@ curl_close($ch);`}
 
       {/* API Key Types */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">API Key Types</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">API key types</h2>
         <p className="text-muted-foreground">
           Metigan supports different API key types for different environments:
         </p>
@@ -264,7 +264,7 @@ curl_close($ch);`}
 
       {/* Environment Variables */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Environment Variables</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Environment variables</h2>
         <p className="text-muted-foreground">
           Store your API key in environment variables to keep it secure:
         </p>
@@ -286,13 +286,13 @@ METIGAN_API_KEY=mtg_test_xxxxxxxxxxxxxxxxxxxxxxxxxxxx`}
           </p>
         </Callout>
 
-        <h3 className="text-xl font-semibold mt-6">Platform-specific Configuration</h3>
+        <h3 className="text-xl font-semibold mt-6">Platform-specific configuration</h3>
         <Cells items={platforms} />
       </section>
 
       {/* Authentication Errors */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Authentication Errors</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Authentication errors</h2>
         <p className="text-muted-foreground">
           Common authentication errors and how to resolve them:
         </p>
@@ -302,13 +302,13 @@ METIGAN_API_KEY=mtg_test_xxxxxxxxxxxxxxxxxxxxxxxxxxxx`}
 
       {/* Security Best Practices */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Security Best Practices</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Security best practices</h2>
         <Cells items={practices} />
       </section>
 
       {/* Revoking API Keys */}
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Revoking API Keys</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Revoking API keys</h2>
         <p className="text-muted-foreground">
           If you suspect your API key has been compromised:
         </p>

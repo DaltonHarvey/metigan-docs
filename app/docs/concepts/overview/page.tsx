@@ -5,23 +5,23 @@ import Link from "next/link"
 
 const principles = [
   { title: "RESTful API", text: "Metigan uses a RESTful API design, making it easy to integrate with any programming language or framework. All operations follow standard HTTP methods and status codes." },
-  { title: "Type Safety", text: "Built with TypeScript from the ground up, Metigan provides complete type definitions and type safety out of the box. No additional type packages needed." },
-  { title: "Scalable Infrastructure", text: "Metigan's infrastructure is designed to scale automatically, handling everything from single emails to millions of messages per day." },
-  { title: "Developer Experience", text: "A simple API design with documentation, examples, and tooling to make integration as smooth as possible." },
+  { title: "Type safety", text: "Built with TypeScript from the ground up, Metigan provides complete type definitions and type safety out of the box. No additional type packages needed." },
+  { title: "Scalable infrastructure", text: "Metigan's infrastructure is designed to scale automatically, handling everything from single emails to millions of messages per day." },
+  { title: "Developer experience", text: "A simple API design with documentation, examples, and tooling to make integration as smooth as possible." },
 ]
 
 const components = [
   { title: "Email API", href: "/docs/api/email", link: "View Email API", text: "Send transactional and marketing emails with support for HTML, templates, attachments, and advanced features like tracking and analytics." },
-  { title: "Contact Management", href: "/docs/api/contacts", link: "View Contacts API", text: "Manage contacts, subscribers, and customer data with built-in validation, deduplication, and segmentation capabilities." },
-  { title: "Templates & Forms", href: "/docs/api/templates", link: "View Templates API", text: "Create reusable email templates and build custom forms with drag-and-drop form builder for collecting leads and subscriptions." },
-  { title: "Webhooks & Events", href: "/docs/api/webhooks", link: "View Webhooks API", text: "Receive real-time notifications about email events, form submissions, and other actions through webhooks." },
+  { title: "Contact management", href: "/docs/api/contacts", link: "View Contacts API", text: "Manage contacts, subscribers, and customer data with built-in validation, deduplication, and segmentation capabilities." },
+  { title: "Templates & forms", href: "/docs/api/templates", link: "View Templates API", text: "Create reusable email templates and build custom forms with drag-and-drop form builder for collecting leads and subscriptions." },
+  { title: "Webhooks & events", href: "/docs/api/webhooks", link: "View Webhooks API", text: "Receive real-time notifications about email events, form submissions, and other actions through webhooks." },
 ]
 
 export default function ConceptsOverviewPage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4 pb-6 border-b">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Core Concepts</h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Core concepts</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Understand the core concepts and architecture behind Metigan. This section covers the fundamental 
           principles behind the Metigan email platform.
@@ -29,7 +29,7 @@ export default function ConceptsOverviewPage() {
       </div>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Architecture Overview</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Architecture overview</h2>
         <p className="text-muted-foreground leading-relaxed">
           Metigan is built on a modern, scalable architecture designed to handle high volumes of emails 
           with reliability and performance. The SDK provides a simple interface while handling complex 
@@ -47,7 +47,7 @@ export default function ConceptsOverviewPage() {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Key Components</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Key components</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           Metigan consists of several key components that work together to provide a complete email solution:
         </p>
@@ -56,7 +56,7 @@ export default function ConceptsOverviewPage() {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Basic Usage Pattern</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Basic usage pattern</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           Here's the typical pattern for using Metigan in your application:
         </p>

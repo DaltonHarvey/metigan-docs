@@ -13,7 +13,7 @@ export default function AudiencesApiPage() {
       </div>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Create Audience</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Create audience</h2>
         <CodeBlock
           language="typescript"
           fileName="create-audience.ts"
@@ -35,7 +35,7 @@ console.log('Audience created:', audience.id);`}
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Add Contacts to Audience</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Add contacts to audience</h2>
         <CodeBlock
           language="typescript"
           fileName="add-contacts.ts"

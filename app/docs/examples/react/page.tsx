@@ -5,7 +5,7 @@ export default function ReactExamplesPage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4 pb-6 border-b">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">React Examples</h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">React examples</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           React component examples for integrating Metigan. Note: API calls should typically be made 
           from server-side code or API routes, not directly from React components.
@@ -13,7 +13,7 @@ export default function ReactExamplesPage() {
       </div>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">React Hook for Email Sending</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">React hook for email sending</h2>
         <CodeBlock
           language="typescript"
           fileName="useEmail.ts"

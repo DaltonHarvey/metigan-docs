@@ -3,8 +3,8 @@ import { Callout } from "@/components/callout"
 import { Cells, type CellItem } from "@/components/site/open-list"
 
 const plans: CellItem[] = [
-  { title: "Free Plan", text: <><span className="block font-mono text-[28px] font-medium text-[var(--k-ffffff)]">100</span>emails per day</> },
-  { title: "Pro Plan", text: <><span className="block font-mono text-[28px] font-medium text-[var(--k-ffffff)]">10,000</span>emails per day</> },
+  { title: "Free plan", text: <><span className="block font-mono text-[28px] font-medium text-[var(--k-ffffff)]">100</span>emails per day</> },
+  { title: "Pro plan", text: <><span className="block font-mono text-[28px] font-medium text-[var(--k-ffffff)]">10,000</span>emails per day</> },
   { title: "Enterprise", text: <><span className="block font-mono text-[28px] font-medium text-[var(--k-ffffff)]">Unlimited</span>custom limits</> },
 ]
 
@@ -12,7 +12,7 @@ export default function RateLimitsPage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4 pb-6 border-b">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Rate Limits</h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Rate limits</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Understand Metigan's rate limits and quotas to ensure your application handles them gracefully. 
           Learn about different rate limit tiers and best practices.
@@ -20,7 +20,7 @@ export default function RateLimitsPage() {
       </div>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Rate Limit Overview</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Rate limit overview</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           Metigan uses rate limiting to ensure fair usage and maintain service quality. Rate limits 
           vary based on your plan and are typically measured in requests per minute or per hour.
@@ -30,7 +30,7 @@ export default function RateLimitsPage() {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Rate Limit Headers</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Rate limit headers</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           The API includes rate limit information in response headers:
         </p>
@@ -65,7 +65,7 @@ async function checkRateLimit() {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Handling Rate Limits</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Handling rate limits</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           Implement proper handling for rate limit exceeded errors:
         </p>

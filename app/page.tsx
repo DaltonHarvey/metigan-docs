@@ -53,7 +53,7 @@ function Item({ item, icon = true }: { item: DocItem; icon?: boolean }) {
 }
 
 export default function Home() {
-  const start = section("Getting Started")
+  const start = section("Getting started")
   const guides = section("Guides")
   const sdks = section("Examples")
   const api = section("REST API")

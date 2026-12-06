@@ -5,7 +5,7 @@ export default function ErrorHandlingPage() {
   return (
     <div className="space-y-12">
       <div className="space-y-4 pb-6 border-b">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Error Handling</h1>
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Error handling</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Learn how to handle errors effectively when working with the Metigan API. This guide covers 
           error types, response formats, and best practices for handling errors.
@@ -13,14 +13,14 @@ export default function ErrorHandlingPage() {
       </div>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Error Response Types</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Error response types</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           Metigan API uses consistent error response formats to help you handle errors gracefully:
         </p>
 
         <div className="space-y-6">
           <div>
-            <h3 className="text-xl font-semibold mb-4">API Error Response</h3>
+            <h3 className="text-xl font-semibold mb-4">API error response</h3>
             <CodeBlock
               language="typescript"
               fileName="error-response.ts"
@@ -50,7 +50,7 @@ interface ApiErrorResponse {
           </div>
 
           <div>
-            <h3 className="text-xl font-semibold mb-4">Validation Error Response</h3>
+            <h3 className="text-xl font-semibold mb-4">Validation error response</h3>
             <CodeBlock
               language="typescript"
               fileName="validation-error.ts"
@@ -87,7 +87,7 @@ interface ValidationErrorResponse {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Handling Errors</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Handling errors</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           Here's how to properly handle errors in your application:
         </p>
@@ -182,7 +182,7 @@ function handleException(error: unknown) {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Error Codes Reference</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Error codes reference</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           Common error codes you may encounter:
         </p>
@@ -191,8 +191,8 @@ function handleException(error: unknown) {
           <table className="w-full">
             <thead>
               <tr className="border-b bg-muted">
-                <th className="px-6 py-4 text-left font-semibold">Error Code</th>
-                <th className="px-6 py-4 text-left font-semibold">HTTP Status</th>
+                <th className="px-6 py-4 text-left font-semibold">Error code</th>
+                <th className="px-6 py-4 text-left font-semibold">HTTP status</th>
                 <th className="px-6 py-4 text-left font-semibold">Description</th>
               </tr>
             </thead>
@@ -233,7 +233,7 @@ function handleException(error: unknown) {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Retry Logic</h2>
+        <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Retry logic</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
           For transient errors like rate limits or network issues, implement retry logic with exponential backoff:
         </p>
