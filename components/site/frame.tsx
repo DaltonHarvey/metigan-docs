@@ -3,6 +3,7 @@ import { DocsHeader } from "@/components/docs-header"
 import { FinalCta } from "@/components/site/final-cta"
 import { SiteFooter } from "@/components/site/site-footer"
 import { Crosses } from "@/components/site/crosses"
+import { DocsEnd } from "@/components/site/docs-end"
 
 // The landing's frame, shared by every page: side guides, "+" where lines
 // cross, hatched bands under the header and before the closing CTA, then the
@@ -17,8 +18,14 @@ export function Frame({ sidebar, children }: { sidebar?: boolean; children: Reac
         <div className="site-hb relative flex-none border-t border-[var(--gl)]" aria-hidden>
           <Crosses top="0%" sidebar={sidebar} />
         </div>
-        <FinalCta />
-        <SiteFooter />
+        {sidebar ? (
+          <DocsEnd landing={<><FinalCta /><SiteFooter /></>} />
+        ) : (
+          <>
+            <FinalCta />
+            <SiteFooter />
+          </>
+        )}
       </div>
     </div>
   )
