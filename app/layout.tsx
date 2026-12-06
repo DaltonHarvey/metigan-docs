@@ -1,6 +1,6 @@
 ﻿import type React from "react"
 import type { Metadata, Viewport } from "next"
-import { Inter, JetBrains_Mono } from "next/font/google"
+import { Inter, Inter_Tight, JetBrains_Mono } from "next/font/google"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { SonnerProvider } from "@/components/sonner-provider"
@@ -9,6 +9,12 @@ import { cn } from "@/lib/utils"
 const inter = Inter({ 
   subsets: ["latin"],
   variable: "--font-sans",
+})
+
+const interTight = Inter_Tight({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  variable: "--font-heading",
 })
 
 const jetbrainsMono = JetBrains_Mono({
@@ -97,7 +103,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#000000",
+  themeColor: "#060509",
 }
 
 export default function RootLayout({
@@ -106,7 +112,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={cn(inter.variable, jetbrainsMono.variable)}>
+    <html lang="en" suppressHydrationWarning className={cn(inter.variable, interTight.variable, jetbrainsMono.variable)}>
       <body className={cn("min-h-screen bg-background font-sans antialiased", inter.className)}>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} forcedTheme="dark">
           {children}

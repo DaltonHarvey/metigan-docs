@@ -326,9 +326,9 @@ function CodeTabs() {
       className="relative max-w-4xl mx-auto"
     >
       {/* Glow effect */}
-      <div className="absolute -inset-4 bg-gradient-to-r from-cyan-500/10 via-blue-500/10 to-purple-500/10 rounded-3xl blur-2xl opacity-50" />
+      <div className="absolute -inset-4 bg-gradient-to-r from-violet-500/10 via-purple-500/10 to-purple-500/10 rounded-3xl blur-2xl opacity-50" />
       
-      <div className="relative rounded-xl border border-white/10 bg-black/80 backdrop-blur-xl overflow-hidden">
+      <div className="relative rounded-xl border border-white/10 bg-background/80 backdrop-blur-xl overflow-hidden">
         {/* Header */}
         <div className="flex items-center justify-between px-3 sm:px-4 py-2 sm:py-3 border-b border-white/10 overflow-x-auto">
           <div className="flex items-center gap-1 sm:gap-2 min-w-max">
@@ -402,7 +402,7 @@ function EmailPreview() {
     >
       <div className="relative max-w-xl sm:max-w-2xl mx-auto transform-style-3d">
         {/* Glow */}
-        <div className="absolute -inset-6 sm:-inset-10 bg-gradient-to-br from-cyan-500/20 via-blue-500/20 to-purple-500/20 rounded-3xl blur-3xl opacity-50" />
+        <div className="absolute -inset-6 sm:-inset-10 bg-gradient-to-br from-violet-500/20 via-purple-500/20 to-purple-500/20 rounded-3xl blur-3xl opacity-50" />
         
         {/* Email window */}
         <div className="relative rounded-lg sm:rounded-xl border border-white/10 bg-[#0a0a0a] overflow-hidden shadow-2xl">
@@ -423,7 +423,7 @@ function EmailPreview() {
             <div className="space-y-4 sm:space-y-6">
               {/* Header */}
               <div className="flex items-center gap-3 sm:gap-4">
-                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center text-white font-bold text-sm sm:text-base">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-violet-400 to-purple-500 flex items-center justify-center text-white font-bold text-sm sm:text-base">
                   M
                 </div>
                 <div>
@@ -469,14 +469,14 @@ function DashboardPreview() {
       className="relative max-w-5xl mx-auto"
     >
       {/* Glow */}
-      <div className="absolute -inset-6 sm:-inset-10 bg-gradient-to-br from-cyan-500/10 via-blue-500/10 to-purple-500/10 rounded-3xl blur-3xl" />
+      <div className="absolute -inset-6 sm:-inset-10 bg-gradient-to-br from-violet-500/10 via-purple-500/10 to-purple-500/10 rounded-3xl blur-3xl" />
       
       {/* Dashboard window */}
       <div className="relative rounded-lg sm:rounded-xl border border-white/10 bg-[#0a0a0a] overflow-hidden shadow-2xl">
         {/* Header */}
         <div className="flex items-center justify-between px-3 sm:px-4 md:px-6 py-3 sm:py-4 border-b border-white/10">
           <div className="flex items-center gap-2 sm:gap-3">
-            <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-lg bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center text-white font-bold text-xs sm:text-sm">
+            <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-lg bg-gradient-to-br from-violet-400 to-purple-500 flex items-center justify-center text-white font-bold text-xs sm:text-sm">
               M
             </div>
             <span className="font-medium text-sm sm:text-base">Dashboard</span>
@@ -511,7 +511,7 @@ function DashboardPreview() {
             {[40, 65, 45, 80, 55, 90, 70, 85, 60, 95, 75, 88].map((height, i) => (
               <div
                 key={i}
-                className="flex-1 bg-gradient-to-t from-cyan-500/40 to-blue-500/40 rounded-t"
+                className="flex-1 bg-gradient-to-t from-violet-500/40 to-purple-500/40 rounded-t"
                 style={{ height: `${height}%` }}
               />
             ))}
@@ -536,7 +536,7 @@ function Testimonial() {
     >
       <div className="relative">
         {/* Glow */}
-        <div className="absolute -inset-6 sm:-inset-10 bg-gradient-to-r from-cyan-500/10 via-transparent to-purple-500/10 rounded-full blur-3xl opacity-50" />
+        <div className="absolute -inset-6 sm:-inset-10 bg-gradient-to-r from-violet-500/10 via-transparent to-purple-500/10 rounded-full blur-3xl opacity-50" />
         
         <div className="relative space-y-4 sm:space-y-6">
           <div className="flex justify-center gap-0.5 sm:gap-1">
@@ -552,7 +552,7 @@ function Testimonial() {
           </blockquote>
           
           <div className="flex items-center justify-center gap-3 sm:gap-4">
-            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center text-white font-bold text-sm sm:text-base">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-violet-400 to-purple-500 flex items-center justify-center text-white font-bold text-sm sm:text-base">
               GF
             </div>
             <div className="text-left">
@@ -568,7 +568,7 @@ function Testimonial() {
 
 function Footer() {
   return (
-    <footer className="border-t border-white/5 bg-black">
+    <footer className="border-t border-white/5 bg-background">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12 lg:px-16 py-10 sm:py-12 md:py-16">
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-8">
           {/* Brand */}
@@ -700,9 +700,9 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       
-      <div className="min-h-screen bg-black text-white overflow-x-hidden">
+      <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
         {/* Navigation */}
-        <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/5 bg-black/80 backdrop-blur-xl">
+        <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/5 bg-background/80 backdrop-blur-xl">
           <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12 lg:px-16">
             <div className="flex items-center justify-between h-14 sm:h-16">
               <Link href="/" className="flex items-center gap-1">
@@ -751,9 +751,9 @@ export default function Home() {
         <section className="relative pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-36 md:pb-28 lg:pt-40 lg:pb-32 overflow-hidden">
           {/* Background effects */}
           <div className="absolute inset-0">
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] sm:w-[800px] h-[400px] sm:h-[600px] bg-gradient-radial from-cyan-500/20 via-blue-500/10 to-transparent opacity-50" />
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] sm:w-[800px] h-[400px] sm:h-[600px] bg-gradient-radial from-violet-500/20 via-purple-500/10 to-transparent opacity-50" />
             <div className="absolute top-1/4 left-0 sm:left-1/4 w-48 sm:w-96 h-48 sm:h-96 bg-purple-500/10 rounded-full blur-3xl" />
-            <div className="absolute bottom-0 right-0 sm:right-1/4 w-48 sm:w-96 h-48 sm:h-96 bg-cyan-500/10 rounded-full blur-3xl" />
+            <div className="absolute bottom-0 right-0 sm:right-1/4 w-48 sm:w-96 h-48 sm:h-96 bg-violet-500/10 rounded-full blur-3xl" />
           </div>
           
           {/* Grid */}
@@ -768,7 +768,7 @@ export default function Home() {
                 transition={{ duration: 0.5 }}
                 className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full border border-white/10 bg-white/5 text-xs sm:text-sm"
             >
-                <Sparkles className="w-3 h-3 sm:w-4 sm:h-4 text-cyan-400" />
+                <Sparkles className="w-3 h-3 sm:w-4 sm:h-4 text-violet-300" />
                 <span className="text-muted-foreground">Now with React Email support</span>
                 <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4" />
             </motion.div>
@@ -902,7 +902,7 @@ export default function Home() {
                     transition={{ duration: 0.5, delay: index * 0.1 }}
                     className="flex gap-2.5 sm:gap-3"
                   >
-                    <Check className="w-4 h-4 sm:w-5 sm:h-5 text-cyan-400 shrink-0 mt-0.5" />
+                    <Check className="w-4 h-4 sm:w-5 sm:h-5 text-violet-300 shrink-0 mt-0.5" />
                     <div>
                       <h4 className="font-medium text-xs sm:text-sm">{feature.title}</h4>
                       <p className="text-[10px] sm:text-xs text-muted-foreground mt-0.5 sm:mt-1">{feature.description}</p>
@@ -972,7 +972,7 @@ export default function Home() {
         <Section>
           <div className="relative max-w-3xl mx-auto text-center px-4 sm:px-0">
             {/* Glow */}
-            <div className="absolute -inset-10 sm:-inset-20 bg-gradient-to-r from-cyan-500/20 via-blue-500/20 to-purple-500/20 rounded-full blur-3xl opacity-30" />
+            <div className="absolute -inset-10 sm:-inset-20 bg-gradient-to-r from-violet-500/20 via-purple-500/20 to-purple-500/20 rounded-full blur-3xl opacity-30" />
             
       <motion.div
               initial={{ opacity: 0, y: 30 }}

@@ -8,7 +8,7 @@ export default function DocsLayout({
   children: React.ReactNode
 }) {
   return (
-    <div className="min-h-screen bg-[#000000]">
+    <div className="min-h-screen bg-background">
       <DocsHeader />
       <div className="flex">
         <DocsSidebar />
