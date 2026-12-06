@@ -83,10 +83,9 @@ console.log('Contact updated:', updatedContact);`}
         />
       </section>
 
-      <Callout variant="tip" title="Learn More">
+      <Callout variant="note">
         <p>
-          Check out the <Link href="/docs/guides/contact-management" className="text-primary hover:underline font-medium">Contact Management guide</Link> 
-          for best practices and advanced techniques.
+          Tagging and segmentation examples are in the <Link href="/docs/guides/contact-management">Contact Management guide</Link>.
         </p>
       </Callout>
     </div>

@@ -477,11 +477,9 @@ const result = await metigan.email.sendEmail({
         </Tabs>
       </div>
 
-      <Callout variant="tip" title="Type Safety">
+      <Callout variant="tip">
         <p>
-          Use the <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">isEmailSuccess()</code> type guard 
-          or check for the <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">success</code> property to 
-          narrow the response type safely.
+          Narrow the response type with the <code>isEmailSuccess()</code> type guard, or by checking the <code>success</code> property.
         </p>
       </Callout>
 
@@ -522,13 +520,10 @@ const resultWithTemplate = await metigan.otp.send({
 });`}
         />
         
-        <Callout variant="tip" title="OTP Template Variables">
+        <Callout variant="note">
           <p>
-            When using a custom template, these variables are automatically replaced: 
-            <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono mx-1">{"{{code}}"}</code>,
-            <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono mx-1">{"{{appName}}"}</code>,
-            <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono mx-1">{"{{expiresInMinutes}}"}</code>.
-            See the <Link href="/docs/guides/otp-emails" className="text-primary hover:underline font-medium">OTP Emails guide</Link> for more details.
+            A custom template can use <code>{"{{code}}"}</code>, <code>{"{{appName}}"}</code> and <code>{"{{expiresInMinutes}}"}</code>, which are filled in when the email is sent.
+            See the <Link href="/docs/guides/otp-emails">OTP Emails guide</Link>.
           </p>
         </Callout>
       </section>
@@ -679,10 +674,10 @@ sendWelcomeEmail();`}
                 </tbody>
               </table>
             </div>
-            <Callout variant="tip" title="Variable Configuration">
+            <Callout variant="note">
               <p>
-                Template variables are typically configured when creating the template or can be passed when sending. 
-                Check the <Link href="/docs/api/templates" className="text-primary hover:underline font-medium">Templates API documentation</Link> for more details on managing template variables.
+                Template variables are usually set when you create the template, and can also be passed when sending.
+                See the <Link href="/docs/api/templates">Templates API</Link>.
               </p>
             </Callout>
           </div>

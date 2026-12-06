@@ -248,10 +248,9 @@ module.exports = router;`}
         />
       </section>
 
-      <Callout variant="tip" title="Environment Variables">
+      <Callout variant="tip">
         <p>
-          Use <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">dotenv</code> package 
-          to load environment variables: <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">require('dotenv').config()</code>
+          Load <code>.env</code> with the <code>dotenv</code> package: call <code>require(&apos;dotenv&apos;).config()</code> before creating the client.
         </p>
       </Callout>
     </div>

@@ -1,5 +1,4 @@
 import { CodeBlock } from "@/components/code-block"
-import { Callout } from "@/components/callout"
 
 export const metadata = {
   title: "Email Endpoints | REST API | Metigan",
@@ -207,13 +206,6 @@ export default function EmailEndpointsPage() {
           with built-in rate limiting to prevent abuse.
         </p>
 
-        <Callout variant="info" title="Priority Delivery">
-          <p>
-            OTP emails are processed with higher priority than regular emails to ensure quick delivery 
-            of time-sensitive verification codes.
-          </p>
-        </Callout>
-
         <h3 className="text-xl font-semibold mt-6">Request Body</h3>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
@@ -348,16 +340,6 @@ export default function EmailEndpointsPage() {
           Send time-sensitive transactional emails like password resets, order confirmations, receipts,
           and other critical notifications. These emails are processed with priority delivery.
         </p>
-
-        <Callout variant="tip" title="Use Cases">
-          <ul className="list-disc list-inside space-y-1 mt-2">
-            <li>Password reset emails</li>
-            <li>Order confirmations</li>
-            <li>Payment receipts</li>
-            <li>Shipping notifications</li>
-            <li>Account notifications</li>
-          </ul>
-        </Callout>
 
         <h3 className="text-xl font-semibold mt-6">Request Body</h3>
         <div className="overflow-x-auto">

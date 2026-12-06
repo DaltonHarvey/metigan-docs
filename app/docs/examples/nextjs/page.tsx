@@ -86,10 +86,9 @@ export default async function EmailsPage() {
         />
       </section>
 
-      <Callout variant="tip" title="Environment Variables">
+      <Callout variant="tip">
         <p>
-          Store your API key in <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">.env.local</code> 
-          and access it via <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">process.env.METIGAN_API_KEY</code>
+          Put the key in <code>.env.local</code> and read it with <code>process.env.METIGAN_API_KEY</code>.
         </p>
       </Callout>
     </div>

@@ -1,5 +1,4 @@
 ﻿import { CodeBlock } from "@/components/code-block"
-import { Callout } from "@/components/callout"
 
 export default function TypeScriptExamplesPage() {
   return (
@@ -58,13 +57,6 @@ async function sendEmailTyped(): Promise<EmailSuccessResponse | null> {
 }`}
         />
       </section>
-
-      <Callout variant="tip" title="Type Safety">
-        <p>
-          Use type guards to narrow response types. This gives you full type safety and IntelliSense 
-          support in your IDE.
-        </p>
-      </Callout>
     </div>
   )
 }

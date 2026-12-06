@@ -98,15 +98,15 @@ METIGAN_API_KEY_PRODUCTION=sk_live_your_prod_key_here`}
         </div>
       </section>
 
-      <Callout variant="warning" title="Security Checklist">
-        <ul className="list-disc list-inside space-y-2 ml-4">
-          <li>Never commit API keys to version control</li>
-          <li>Use environment variables for all secrets</li>
-          <li>Rotate API keys regularly</li>
-          <li>Use different keys for different environments</li>
-          <li>Revoke compromised keys immediately</li>
-          <li>Monitor API key usage for anomalies</li>
-          <li>Use the principle of least privilege</li>
+      <Callout variant="warning" title="Key checklist">
+        <ul>
+          <li>Never commit API keys to version control.</li>
+          <li>Keep every secret in environment variables.</li>
+          <li>Rotate keys regularly.</li>
+          <li>Use a different key for each environment.</li>
+          <li>Revoke a compromised key immediately.</li>
+          <li>Watch key usage for anomalies.</li>
+          <li>Give each key only the permissions it needs.</li>
         </ul>
       </Callout>
     </div>

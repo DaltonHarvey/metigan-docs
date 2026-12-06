@@ -1,5 +1,4 @@
 ﻿import { CodeBlock } from "@/components/code-block"
-import { Callout } from "@/components/callout"
 
 export default function ContactManagementGuidePage() {
   return (
@@ -31,13 +30,6 @@ await metigan.audiences.addContacts('audience_123', {
 });`}
         />
       </section>
-
-      <Callout variant="tip" title="Segmentation">
-        <p>
-          Use tags and custom fields to segment your contacts. This makes it easier to send targeted 
-          emails to specific groups based on their interests, behavior, or characteristics.
-        </p>
-      </Callout>
     </div>
   )
 }

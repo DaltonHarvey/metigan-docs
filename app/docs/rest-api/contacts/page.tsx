@@ -413,9 +413,9 @@ export default function ContactsEndpointsPage() {
           Permanently delete a contact.
         </p>
 
-        <Callout variant="warning" title="Irreversible Action">
+        <Callout variant="warning" title="Deletion is permanent">
           <p>
-            This action cannot be undone. Consider changing the contact's status to "unsubscribed" instead.
+            This can&apos;t be undone. To stop emailing a contact without deleting it, set its status to <code>unsubscribed</code>.
           </p>
         </Callout>
 

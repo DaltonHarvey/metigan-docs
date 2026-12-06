@@ -37,10 +37,9 @@ export default function FormsEndpointsPage() {
           for forms that allow public submissions.
         </p>
 
-        <Callout variant="info" title="Public Endpoint">
+        <Callout variant="note" title="No API key needed">
           <p>
-            Form submission is designed to work from client-side code without exposing your API key.
-            The <code className="bg-muted px-1 rounded">formId</code> can be either the form ID or the form slug.
+            Form submission works from client-side code without your API key. <code>formId</code> can be the form ID or its slug.
           </p>
         </Callout>
 

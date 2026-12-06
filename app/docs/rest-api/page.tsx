@@ -43,13 +43,11 @@ export default function RestApiPage() {
           language="bash"
           code={`https://api.metigan.io`}
         />
-        <Callout variant="info" title="Regional Endpoints">
-          <p>
-            For improved latency, you can use regional endpoints:
-          </p>
-          <ul className="list-disc list-inside mt-2 space-y-1">
-            <li><code className="text-sm bg-muted px-1.5 py-0.5 rounded">https://us.api.metigan.io</code> - US East</li>
-            <li><code className="text-sm bg-muted px-1.5 py-0.5 rounded">https://eu.api.metigan.io</code> - Europe</li>
+        <Callout variant="note" title="Regional endpoints">
+          <p>For lower latency, use a regional endpoint:</p>
+          <ul>
+            <li><code>https://us.api.metigan.io</code>: US East</li>
+            <li><code>https://eu.api.metigan.io</code>: Europe</li>
           </ul>
         </Callout>
       </section>
@@ -68,9 +66,9 @@ export default function RestApiPage() {
   -H "Content-Type: application/json" \\
   -d '{"from": "sender@example.com", "recipients": ["user@example.com"], "subject": "Hello", "content": "<p>Hello World</p>"}'`}
         />
-        <Callout variant="warning" title="Keep Your API Key Secret">
+        <Callout variant="warning" title="Keep the key on the server">
           <p>
-            Never expose your API key in client-side code. Use environment variables and server-side requests.
+            Never put your API key in client-side code. Read it from an environment variable and send requests from your server.
           </p>
         </Callout>
       </section>
@@ -235,14 +233,11 @@ export default function RestApiPage() {
             </tbody>
           </table>
         </div>
-        <Callout variant="info" title="Rate Limit Headers">
-          <p>
-            Check these headers in responses:
-          </p>
-          <ul className="list-disc list-inside mt-2 space-y-1 text-sm">
-            <li><code className="bg-muted px-1 rounded">X-RateLimit-Limit</code> - Max requests allowed</li>
-            <li><code className="bg-muted px-1 rounded">X-RateLimit-Remaining</code> - Requests remaining</li>
-            <li><code className="bg-muted px-1 rounded">X-RateLimit-Reset</code> - Unix timestamp when limit resets</li>
+        <Callout variant="note" title="Rate limit headers">
+          <ul>
+            <li><code>X-RateLimit-Limit</code>: requests allowed</li>
+            <li><code>X-RateLimit-Remaining</code>: requests left</li>
+            <li><code>X-RateLimit-Reset</code>: Unix timestamp when the limit resets</li>
           </ul>
         </Callout>
       </section>
@@ -304,16 +299,15 @@ export default function RestApiPage() {
   }'`}
         />
 
-        <Callout variant="info" title="Transactional or marketing">
+        <Callout variant="note" title="Transactional or marketing">
           <p>
-            Set <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">&quot;type&quot;: &quot;transactional&quot;</code> for
-            receipts, resets and notifications, or <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">&quot;marketing&quot;</code> for
-            newsletters and campaigns. Without it, one recipient is transactional and several are marketing.
+            Set <code>&quot;type&quot;: &quot;transactional&quot;</code> for receipts, resets and notifications, or
+            {" "}<code>&quot;marketing&quot;</code> for newsletters and campaigns. Without it, one recipient is transactional and several are marketing.
           </p>
-          <p className="mt-2">
+          <p>
             Transactional mail is delivered first and without an unsubscribe link, so it accepts at most 5 recipients per request
-            (more returns <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">400</code>). Each account&apos;s first 500
-            transactional emails a day skip the sending-IP warm-up; beyond that they are paced like marketing.
+            (more returns <code>400</code>). Each account&apos;s first 500 transactional emails a day skip the sending-IP warm-up;
+            after that they are paced like marketing.
           </p>
         </Callout>
 

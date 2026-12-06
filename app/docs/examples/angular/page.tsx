@@ -448,18 +448,16 @@ export class UserComponent {
         />
       </section>
 
-      <Callout variant="tip" title="RxJS Observables">
+      <Callout variant="note" title="Methods return Observables">
         <p>
-          All Metigan service methods return RxJS Observables. Always subscribe to handle responses 
-          and errors. Don't forget to unsubscribe in <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">ngOnDestroy</code> 
-          or use the <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">async</code> pipe in templates.
+          Every Metigan service method returns an RxJS Observable. Subscribe to get the response and errors, and
+          unsubscribe in <code>ngOnDestroy</code> or use the <code>async</code> pipe in templates.
         </p>
       </Callout>
 
-      <Callout variant="warning" title="API Key Security">
+      <Callout variant="warning" title="Keep the key out of source code">
         <p>
-          Store your API key in environment variables or a configuration service. Never hardcode API keys 
-          in your source code. Use Angular's environment files for different environments.
+          Never hardcode the API key. Read it from Angular&apos;s environment files or a configuration service, with a separate value per environment.
         </p>
       </Callout>
     </div>

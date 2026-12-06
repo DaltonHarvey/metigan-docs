@@ -387,9 +387,9 @@ export class EmailController {
         />
       </section>
 
-      <Callout variant="tip" title="Environment Variables">
+      <Callout variant="tip">
         <p>
-          Use environment variables to store your API key securely. Create a <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">.env</code> file with <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">METIGAN_API_KEY=your_api_key</code>
+          Put the key in a <code>.env</code> file as <code>METIGAN_API_KEY=your_api_key</code>.
         </p>
       </Callout>
     </div>

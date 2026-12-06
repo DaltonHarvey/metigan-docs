@@ -40,10 +40,9 @@ export default function AuthenticationPage() {
           <li>Copy and securely store your API key</li>
         </ol>
 
-        <Callout variant="warning" title="Keep Your API Key Secret">
+        <Callout variant="warning" title="The key has full account access">
           <p>
-            Your API key grants full access to your Metigan account. Never share it publicly, 
-            commit it to version control, or expose it in client-side code.
+            Don&apos;t share it, commit it to version control, or put it in client-side code.
           </p>
         </Callout>
       </section>
@@ -165,10 +164,9 @@ curl_close($ch);`}
           </table>
         </div>
 
-        <Callout variant="tip" title="Development Tip">
+        <Callout variant="tip">
           <p>
-            Use <code className="bg-muted px-1 rounded">mtg_test_</code> keys during development 
-            to avoid sending real emails and consuming your email quota.
+            Use <code>mtg_test_</code> keys in development. They don&apos;t send real email or count against your quota.
           </p>
         </Callout>
       </section>
@@ -191,10 +189,9 @@ METIGAN_API_KEY=mtg_live_xxxxxxxxxxxxxxxxxxxxxxxxxxxx
 METIGAN_API_KEY=mtg_test_xxxxxxxxxxxxxxxxxxxxxxxxxxxx`}
         />
 
-        <Callout variant="warning" title="Never Commit .env Files">
+        <Callout variant="warning">
           <p>
-            Add <code className="bg-muted px-1 rounded">.env</code> to your <code className="bg-muted px-1 rounded">.gitignore</code> file 
-            to prevent accidentally committing sensitive credentials.
+            Add <code>.env</code> to <code>.gitignore</code> so the key never reaches version control.
           </p>
         </Callout>
 
@@ -319,10 +316,9 @@ METIGAN_API_KEY=mtg_test_xxxxxxxxxxxxxxxxxxxxxxxxxxxx`}
           <li>Update your application with the new key</li>
         </ol>
 
-        <Callout variant="info" title="Immediate Effect">
+        <Callout variant="note">
           <p>
-            Revoking an API key takes effect immediately. All requests using that key will 
-            start returning 401 errors.
+            Revocation is immediate: requests that use the revoked key start returning <code>401</code>.
           </p>
         </Callout>
       </section>

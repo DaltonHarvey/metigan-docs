@@ -27,9 +27,9 @@ export default function QuickStartPage() {
           <p className="text-muted-foreground leading-relaxed">
             First, you'll need an API key. You can create one in your <Link href="https://app.metigan.io/api-keys" target="_blank" className="text-primary hover:underline font-medium">Metigan Dashboard</Link> under Settings → API Keys.
           </p>
-          <Callout variant="warning" title="Security Best Practice">
+          <Callout variant="warning">
             <p>
-              Never commit your API key to version control. Always use environment variables to store your API keys securely.
+              Never commit your API key to version control. Load it from an environment variable.
             </p>
           </Callout>
         </div>
@@ -163,10 +163,10 @@ sendWelcomeEmail();`}
 
 sendEmailWithTemplate();`}
               />
-              <Callout variant="tip" title="Template Variables">
+              <Callout variant="note">
                 <p>
-                  Templates can contain variables like <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">{"{{name}}"}</code> or <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">{"{{email}}"}</code>. 
-                  These will be automatically replaced when sending. See the <Link href="/docs/api/email" className="text-primary hover:underline font-medium">Email API documentation</Link> for more details on templates.
+                  Templates can contain variables such as <code>{"{{name}}"}</code> or <code>{"{{email}}"}</code>, which are replaced when the email is sent.
+                  See the <Link href="/docs/api/email">Email API documentation</Link>.
                 </p>
               </Callout>
             </TabsContent>

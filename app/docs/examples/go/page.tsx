@@ -69,10 +69,10 @@ func main() {
     fmt.Printf("Emails remaining: %d\\n", result.EmailsRemaining)
 }`}
         />
-        <Callout variant="info" title="Context on every call">
+        <Callout variant="note" title="Context and concurrency">
           <p>
-            Every method takes a <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">context.Context</code> as
-            its first argument, for cancellation and deadlines. The client is safe for concurrent use: create it once and share it.
+            Every method takes a <code>context.Context</code> as its first argument, for cancellation and deadlines.
+            The client is safe for concurrent use, so create it once and share it.
           </p>
         </Callout>
       </section>
@@ -197,11 +197,11 @@ if err != nil {
 fmt.Println(status.Status, status.DeliveredAt, status.OpenCount, status.BounceReason)`}
         />
 
-        <Callout variant="tip" title="Safe retries">
+        <Callout variant="tip" title="Retries don't send twice">
           <p>
             The SDK retries network errors and 5xx responses, and attaches an idempotency key to every send so a retry
-            never delivers twice. Set <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">IdempotencyKey</code> yourself
-            (for example an order ID) to make your own application&apos;s retries safe too.
+            never delivers twice. Set <code>IdempotencyKey</code> yourself (an order ID, for example) to make your
+            application&apos;s own retries safe too.
           </p>
         </Callout>
       </section>
@@ -478,9 +478,9 @@ func main() {
         />
       </section>
 
-      <Callout variant="tip" title="Environment Variables">
+      <Callout variant="tip">
         <p>
-          Use environment variables to store your API key securely. Set <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">METIGAN_API_KEY</code> before running your application.
+          Set <code>METIGAN_API_KEY</code> in the environment before you run the app, instead of putting the key in code.
         </p>
       </Callout>
     </div>

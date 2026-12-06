@@ -63,10 +63,9 @@ export function useEmail(): UseEmailReturn {
         />
       </section>
 
-      <Callout variant="warning" title="Security">
+      <Callout variant="warning" title="Keep the key on the server">
         <p>
-          Never use API keys in client-side React code. Always make API calls through server-side 
-          API routes or server components to keep your API keys secure.
+          Never use your API key in client-side React code. Call the API from API routes or server components instead.
         </p>
       </Callout>
     </div>

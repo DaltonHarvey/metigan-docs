@@ -477,9 +477,9 @@ def send_email(request):
         />
       </section>
 
-      <Callout variant="tip" title="Environment Variables">
+      <Callout variant="tip">
         <p>
-          Use environment variables to store your API key securely. Set <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">METIGAN_API_KEY</code> before running your application.
+          Set <code>METIGAN_API_KEY</code> in the environment before you run the app, instead of putting the key in code.
         </p>
       </Callout>
     </div>

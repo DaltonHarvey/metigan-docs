@@ -51,10 +51,9 @@ await metigan.audiences.addContactsByEmail('audience_123', {
         />
       </section>
 
-      <Callout variant="tip" title="Audience Segmentation">
+      <Callout variant="note">
         <p>
-          Use audiences to segment your contacts for targeted campaigns. Audiences can be created 
-          based on tags, custom fields, or specific contact criteria.
+          Audiences can be built from tags, custom fields, or other contact criteria.
         </p>
       </Callout>
     </div>

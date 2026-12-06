@@ -59,11 +59,10 @@ if (!process.env.METIGAN_API_KEY) {
           />
         </section>
 
-        <Callout variant="warning" title="Never Commit API Keys">
+        <Callout variant="warning">
           <p>
-            Always use environment variables for your API keys. Never commit them to version control. 
-            Use services like <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">dotenv</code> for local development 
-            and environment variables for production.
+            Keep API keys in environment variables and out of version control. Use <code>dotenv</code> in local development
+            and your host&apos;s environment variables in production.
           </p>
         </Callout>
 
@@ -148,11 +147,10 @@ console.log('Metigan client initialized successfully');`}
           </div>
         </section>
 
-        <Callout variant="tip" title="Best Practice: Principle of Least Privilege">
+        <Callout variant="tip" title="One key per environment">
           <p>
-            Use the principle of least privilege. Create separate API keys for different environments 
-            (development, staging, production) and use the minimum permissions required for each use case. 
-            This limits the impact if a key is compromised.
+            Create separate keys for development, staging and production, each with only the permissions it needs.
+            A leaked key then exposes as little as possible.
           </p>
         </Callout>
 

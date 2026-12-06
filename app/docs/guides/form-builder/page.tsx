@@ -34,10 +34,9 @@ console.log('Embed code:', form.embedCode);`}
         />
       </section>
 
-      <Callout variant="tip" title="Auto-Sync">
+      <Callout variant="tip" title="Send submissions to an audience">
         <p>
-          Configure forms to automatically add submissions to specific audiences. This streamlines 
-          your lead collection and contact management workflow.
+          A form can add every submission to an audience automatically. Set this per form.
         </p>
       </Callout>
     </div>

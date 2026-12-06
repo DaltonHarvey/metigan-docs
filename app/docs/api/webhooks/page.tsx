@@ -245,10 +245,9 @@ console.log('Signature Key:', webhook.signatureKey);`}
 
       <section className="space-y-6">
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Verify Webhook Signature</h2>
-        <Callout variant="warning" title="Important: Use Raw Body">
+        <Callout variant="warning" title="Verify against the raw body">
           <p>
-            You must use the raw request body (as a string) to verify the signature. 
-            Using a parsed JSON object will cause verification to fail.
+            Pass the raw request body, as a string, to the signature check. A parsed JSON object will fail verification.
           </p>
         </Callout>
 
@@ -455,14 +454,14 @@ http_response_code(200);`}
         />
       </section>
 
-      <Callout variant="warning" title="Security Best Practices">
-        <ul className="list-disc list-inside space-y-2 mt-2">
-          <li>Always verify webhook signatures before processing events</li>
-          <li>Use HTTPS endpoints only for receiving webhooks</li>
-          <li>Implement timestamp tolerance to prevent replay attacks</li>
-          <li>Store your signature key securely (environment variables)</li>
-          <li>Respond quickly (within 30 seconds) to avoid timeouts</li>
-          <li>Return 2xx status codes for successful processing</li>
+      <Callout variant="warning" title="Webhook checklist">
+        <ul>
+          <li>Verify the signature before processing any event.</li>
+          <li>Receive webhooks on HTTPS endpoints only.</li>
+          <li>Reject old timestamps to block replay attacks.</li>
+          <li>Keep the signature key in an environment variable.</li>
+          <li>Respond within 30 seconds to avoid timeouts.</li>
+          <li>Return a 2xx status once the event is processed.</li>
         </ul>
       </Callout>
 

@@ -421,13 +421,13 @@ sendBrandedOtp('user@example.com');`}
           </div>
         </div>
 
-        <Callout variant="tip" title="Template Best Practices">
-          <ul className="text-sm space-y-1">
-            <li>• Make the OTP code large and easy to read (42px+ font size)</li>
-            <li>• Use letter-spacing for better digit separation</li>
-            <li>• Include expiration time prominently</li>
-            <li>• Add security disclaimers</li>
-            <li>• Test on mobile devices - most OTPs are read on phones</li>
+        <Callout variant="tip" title="Designing the OTP email">
+          <ul>
+            <li>Set the code in a large font, 42px or more.</li>
+            <li>Add letter-spacing so the digits are easy to tell apart.</li>
+            <li>Show the expiry time near the code.</li>
+            <li>Include a short security notice.</li>
+            <li>Test on a phone. Most codes are read there.</li>
           </ul>
         </Callout>
       </section>
@@ -560,10 +560,9 @@ sendBrandedOtp('user@example.com');`}
           </table>
         </div>
 
-        <Callout variant="warning" title="Rate Limit Exceeded">
+        <Callout variant="warning" title="429 Too Many Requests">
           <p>
-            If you exceed the rate limit, you'll receive a <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">429 Too Many Requests</code> response. 
-            Implement exponential backoff and show users a "wait before requesting new code" message.
+            Requests over the limit return <code>429 Too Many Requests</code>. Retry with exponential backoff, and tell the user to wait before requesting a new code.
           </p>
         </Callout>
       </section>
@@ -711,10 +710,10 @@ app.post('/api/auth/verify-otp', async (req, res) => {
         />
       </section>
 
-      <Callout variant="tip" title="Next Steps">
+      <Callout variant="note">
         <p>
-          Learn more about <Link href="/docs/guides/sending-emails" className="text-primary hover:underline font-medium">Transactional Emails</Link> 
-          {" "}or explore the <Link href="/docs/api/templates" className="text-primary hover:underline font-medium">Templates API</Link> for creating custom email designs.
+          For other transactional email, see <Link href="/docs/guides/sending-emails">Transactional Emails</Link>.
+          To design your own templates, see the <Link href="/docs/api/templates">Templates API</Link>.
         </p>
       </Callout>
     </div>

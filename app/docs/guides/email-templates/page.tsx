@@ -76,10 +76,9 @@ export default function EmailTemplatesGuidePage() {
         />
       </section>
 
-      <Callout variant="tip" title="Responsive Design">
+      <Callout variant="tip">
         <p>
-          Always test your templates on different devices and email clients. Use media queries and 
-          inline styles for maximum compatibility.
+          Test templates in several email clients and on mobile. Inline your CSS and use media queries for small screens.
         </p>
       </Callout>
     </div>

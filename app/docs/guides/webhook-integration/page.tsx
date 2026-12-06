@@ -115,10 +115,9 @@ app.listen(3000, () => console.log('Webhook server running on port 3000'));`}
         />
       </section>
 
-      <Callout variant="info" title="Signature Verification">
+      <Callout variant="note" title="Signature format">
         <p>
-          The signature uses HMAC-SHA256 with the format <code className="bg-muted px-1 rounded">t=timestamp,v1=signature</code>. 
-          The signed payload is <code className="bg-muted px-1 rounded">timestamp.payload</code> (timestamp dot raw JSON body).
+          Signatures use HMAC-SHA256 and look like <code>t=timestamp,v1=signature</code>. The signed string is <code>timestamp.payload</code>: the timestamp, a dot, then the raw JSON body.
         </p>
       </Callout>
 
@@ -229,14 +228,11 @@ switch (event.event) {
         </div>
       </section>
 
-      <Callout variant="warning" title="Security">
+      <Callout variant="warning">
         <p>
-          Always verify webhook signatures to ensure requests are authentic. Never process webhook 
-          payloads without verification. See the{" "}
-          <Link href="/docs/api/webhooks" className="text-primary hover:underline font-medium">
-            Webhooks API documentation
-          </Link>{" "}
-          for complete code examples.
+          Reject any request whose signature doesn&apos;t verify. The{" "}
+          <Link href="/docs/api/webhooks">Webhooks API reference</Link>{" "}
+          has verification code.
         </p>
       </Callout>
 

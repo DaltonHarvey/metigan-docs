@@ -59,10 +59,10 @@ console.log('Submissions:', submissions.items);`}
         />
       </section>
 
-      <Callout variant="tip" title="Form Builder">
+      <Callout variant="tip">
         <p>
-          Use the visual form builder in your Metigan dashboard to create forms without code, 
-          or use the API for programmatic form creation. See the <Link href="/docs/guides/form-builder" className="text-primary hover:underline font-medium">Form Builder guide</Link> for more details.
+          You can build forms without code in the dashboard&apos;s form builder, or create them through this API.
+          See the <Link href="/docs/guides/form-builder">Form Builder guide</Link>.
         </p>
       </Callout>
     </div>

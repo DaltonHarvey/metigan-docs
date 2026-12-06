@@ -1,6 +1,5 @@
 ﻿import { CodeBlock } from "@/components/code-block"
 import { Steps } from "@/components/site/open-list"
-import { Callout } from "@/components/callout"
 
 const requirements: { title: string; text: React.ReactNode }[] = [
   {
@@ -51,7 +50,7 @@ export default function InstallationPage() {
         <section>
           <h2 className="text-3xl font-bold tracking-tight mb-4 scroll-mt-20">Package Managers</h2>
           <p className="text-muted-foreground mb-6 leading-relaxed">
-            Choose your preferred package manager and install the Metigan SDK:
+            The current version is <code>2.2.1</code>. Choose your preferred package manager and install the Metigan SDK:
           </p>
           <CodeBlock
             language="bash"
@@ -66,13 +65,6 @@ pnpm add metigan`}
           />
         </section>
 
-        <Callout variant="note" title="Current Version">
-          <p>
-            The current stable version is <code>2.2.1</code>.
-            Make sure you're using the latest version for the best experience and latest features.
-          </p>
-        </Callout>
-
         <section>
           <h2 className="text-3xl font-bold tracking-tight mb-4 scroll-mt-20">Requirements</h2>
           <p className="text-muted-foreground mb-4 leading-relaxed">
@@ -84,6 +76,7 @@ pnpm add metigan`}
         <section>
           <h2 className="text-3xl font-bold tracking-tight mb-4 scroll-mt-20">Verifying Installation</h2>
           <p className="text-muted-foreground mb-6 leading-relaxed">
+            Type definitions ship with the package, so you don&apos;t need an <code>@types</code> package.
             After installation, verify that the package is installed correctly:
           </p>
           <CodeBlock
@@ -102,14 +95,6 @@ const metigan = new Metigan({
 console.log('Metigan SDK installed successfully!');`}
           />
         </section>
-
-        <Callout variant="tip" title="TypeScript Support">
-          <p>
-            The Metigan SDK is written in TypeScript and includes complete type definitions out of the box. 
-            No additional <code>@types</code> package is needed. 
-            You'll get full autocomplete and type checking in your IDE.
-          </p>
-        </Callout>
       </div>
     </div>
   )

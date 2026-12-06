@@ -1,59 +1,42 @@
 import * as React from "react"
-import { cva, type VariantProps } from "class-variance-authority"
-import { AlertCircle, CheckCircle2, Info, AlertTriangle, Lightbulb } from "lucide-react"
 import { cn } from "@/lib/utils"
 
-const calloutVariants = cva(
-  "not-prose relative my-6 rounded-r-[12px] border-0 border-l-2 py-4 pl-5 pr-5 [&>svg~*]:pl-7 [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-5 [&>svg]:top-[18px]",
-  {
-    variants: {
-      variant: {
-        default: "border-[var(--gl)] bg-[var(--k-a2552552550025)] text-[var(--k-b9b5c6)] [&>svg]:text-[var(--k-8d899c)]",
-        note: "border-[var(--k-8b5cf6)] bg-[var(--k-a159103255007)] text-[var(--k-c9c5d6)] [&>svg]:text-[var(--k-b9a4ff)]",
-        info: "border-[var(--k-8b5cf6)] bg-[var(--k-a159103255007)] text-[var(--k-c9c5d6)] [&>svg]:text-[var(--k-b9a4ff)]",
-        warning: "border-[var(--k-fcd34d)] bg-[var(--k-a25221177006)] text-[var(--k-c9c5d6)] [&>svg]:text-[var(--k-fcd34d)]",
-        error: "border-[var(--k-f87171)] bg-[var(--k-a248113113007)] text-[var(--k-c9c5d6)] [&>svg]:text-[var(--k-fca5a5)]",
-        success: "border-[var(--k-34d399)] bg-[var(--k-a52211153007)] text-[var(--k-c9c5d6)] [&>svg]:text-[var(--k-7ee6be)]",
-        tip: "border-[var(--k-8b5cf6)] bg-[var(--k-a159103255007)] text-[var(--k-c9c5d6)] [&>svg]:text-[var(--k-b9a4ff)]",
-      },
-    },
-    defaultVariants: {
-      variant: "default",
-    },
-  }
-)
+// A side note in the landing's language: no tinted box, no icon. Thin lines
+// above and below, a small mono label in the variant's colour on the left,
+// the note on the right. A title, when there is one, opens the note.
+type Variant = "default" | "note" | "info" | "warning" | "error" | "success" | "tip"
 
-const iconMap = {
-  default: Info,
-  note: Info,
-  info: Info,
-  warning: AlertTriangle,
-  error: AlertCircle,
-  success: CheckCircle2,
-  tip: Lightbulb,
+const labels: Record<Variant, { text: string; color: string }> = {
+  default: { text: "Note", color: "text-[var(--k-8d899c)]" },
+  note: { text: "Note", color: "text-[var(--k-b9a4ff)]" },
+  info: { text: "Note", color: "text-[var(--k-b9a4ff)]" },
+  tip: { text: "Tip", color: "text-[var(--k-b9a4ff)]" },
+  success: { text: "Done", color: "text-[var(--k-7ee6be)]" },
+  warning: { text: "Careful", color: "text-[var(--k-warn)]" },
+  error: { text: "Error", color: "text-[var(--k-fca5a5)]" },
 }
 
-export interface CalloutProps
-  extends React.HTMLAttributes<HTMLDivElement>,
-    VariantProps<typeof calloutVariants> {
+export interface CalloutProps extends React.HTMLAttributes<HTMLDivElement> {
+  variant?: Variant | null
   title?: string
 }
 
 export function Callout({ className, variant = "default", title, children, ...props }: CalloutProps) {
-  const Icon = iconMap[variant || "default"]
+  const label = labels[variant || "default"]
 
   return (
-    <div className={cn(calloutVariants({ variant }), className)} {...props}>
-      <Icon className="h-4 w-4" />
-      {title && (
-        <div className="mb-1 text-[14.5px] font-medium leading-snug tracking-[-0.01em] text-[var(--k-ffffff)]">
-          {title}
-        </div>
+    <aside
+      className={cn(
+        "not-prose my-6 grid gap-x-6 gap-y-1.5 border-y border-[var(--gl)] py-5 sm:grid-cols-[72px_1fr]",
+        className
       )}
-      <div className="text-[14px] font-light leading-[1.7] [&_p]:mt-2 [&_code]:rounded-md [&_code]:bg-[var(--k-a255255255006)] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:text-[13px]">
+      {...props}
+    >
+      <span className={cn("pt-[3px] font-mono text-[12px] leading-[1.6]", label.color)}>{label.text}</span>
+      <div className="min-w-0 text-[15px] font-light leading-[1.7] text-[var(--k-a6a1b5)] [&_a]:font-medium [&_a]:text-[var(--k-d2c0ff)] hover:[&_a]:underline [&_code]:rounded-md [&_code]:bg-[var(--k-a255255255006)] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[13px] [&_li]:mt-1 [&_p+p]:mt-2 [&_strong]:font-medium [&_strong]:text-[var(--k-ffffff)] [&_ul]:mt-2 [&_ul]:list-disc [&_ul]:pl-5">
+        {title && <p className="mb-1 font-medium text-[var(--k-ffffff)]">{title}</p>}
         {children}
       </div>
-    </div>
+    </aside>
   )
 }
-

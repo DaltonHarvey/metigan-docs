@@ -126,10 +126,9 @@ async function sendEmailWithRateLimitHandling() {
         />
       </section>
 
-      <Callout variant="tip" title="Best Practice">
+      <Callout variant="tip">
         <p>
-          Monitor rate limit headers and implement exponential backoff for retries. Consider using 
-          a queue system for high-volume applications to avoid hitting rate limits.
+          Watch the rate limit headers and retry with exponential backoff. At high volume, send through a queue so you stay under the limit.
         </p>
       </Callout>
     </div>

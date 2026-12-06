@@ -324,10 +324,9 @@ export default function TemplatesEndpointsPage() {
   }'`}
         />
 
-        <Callout variant="info" title="Subject Override">
+        <Callout variant="note">
           <p>
-            If you provide a <code className="bg-muted px-1 rounded">subject</code> in the request, 
-            it will override the template's default subject. The subject can also contain variables.
+            A <code>subject</code> in the request overrides the template&apos;s default subject, and can contain variables too.
           </p>
         </Callout>
       </section>

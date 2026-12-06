@@ -420,14 +420,12 @@ try {
         />
       </section>
 
-      <Callout variant="tip" title="Response Format">
-        <p>
-          The API returns all fields in <strong>camelCase</strong> format. Always use camelCase when accessing response data:
-        </p>
-        <ul className="list-disc list-inside mt-2 space-y-1">
-          <li><code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">emailsRemaining</code> (not <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">emails_remaining</code>)</li>
-          <li><code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">recipientCount</code> (not <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">recipient_count</code>)</li>
-          <li><code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">successfulEmails</code> (not <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">successful_emails</code>)</li>
+      <Callout variant="note" title="Response fields are camelCase">
+        <p>Read response fields in camelCase:</p>
+        <ul>
+          <li><code>emailsRemaining</code>, not <code>emails_remaining</code></li>
+          <li><code>recipientCount</code>, not <code>recipient_count</code></li>
+          <li><code>successfulEmails</code>, not <code>successful_emails</code></li>
         </ul>
       </Callout>
     </div>

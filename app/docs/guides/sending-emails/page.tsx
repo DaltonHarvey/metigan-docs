@@ -86,10 +86,9 @@ const result = await metigan.email.sendEmail({
         </div>
       </section>
 
-      <Callout variant="tip" title="Next Steps">
+      <Callout variant="note">
         <p>
-          Check out the <Link href="/docs/api/email" className="text-primary hover:underline font-medium">Email API reference</Link> 
-          for complete documentation of all available options and parameters.
+          Every option and parameter is listed in the <Link href="/docs/api/email">Email API reference</Link>.
         </p>
       </Callout>
     </div>

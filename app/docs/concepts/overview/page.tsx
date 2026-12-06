@@ -100,10 +100,10 @@ async function sendEmail() {
         />
       </section>
 
-      <Callout variant="tip" title="Next Steps">
+      <Callout variant="note">
         <p>
-          Now that you understand the core concepts, check out the <Link href="/docs/concepts/error-handling" className="text-primary hover:underline font-medium">Error Handling guide</Link> 
-          and <Link href="/docs/concepts/rate-limits" className="text-primary hover:underline font-medium">Rate Limits documentation</Link> to learn about handling errors and managing quotas.
+          Next, read <Link href="/docs/concepts/error-handling">Error Handling</Link> and{" "}
+          <Link href="/docs/concepts/rate-limits">Rate Limits</Link>.
         </p>
       </Callout>
     </div>

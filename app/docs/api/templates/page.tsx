@@ -75,10 +75,9 @@ const result = await metigan.email.sendEmail({
         />
       </section>
 
-      <Callout variant="tip" title="Template Variables">
+      <Callout variant="note">
         <p>
-          Templates support variables using <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">{"{{variableName}}"}</code> syntax. 
-          These variables are replaced when sending emails. See the <Link href="/docs/api/email" className="text-primary hover:underline font-medium">Email API</Link> for details.
+          Write variables as <code>{"{{variableName}}"}</code>. They are replaced when the email is sent; see the <Link href="/docs/api/email">Email API</Link>.
         </p>
       </Callout>
     </div>

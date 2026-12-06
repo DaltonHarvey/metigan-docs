@@ -581,11 +581,9 @@ sendWelcomeEmail({
           </div>
         </div>
 
-        <Callout variant="tip" title="Template Variables">
+        <Callout variant="note">
           <p>
-            Use <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">{"{{variableName}}"}</code> syntax in your templates. 
-            All variables passed in the <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">variables</code> object 
-            will be automatically replaced when sending.
+            Write variables as <code>{"{{variableName}}"}</code>. Each key in the <code>variables</code> object replaces the matching placeholder when the email is sent.
           </p>
         </Callout>
       </section>
@@ -690,10 +688,9 @@ app.post('/webhooks/metigan', (req, res) => {
 });`}
         />
 
-        <Callout variant="tip" title="Learn More">
+        <Callout variant="note">
           <p>
-            See the <Link href="/docs/guides/webhook-integration" className="text-primary hover:underline font-medium">Webhook Integration Guide</Link> 
-            {" "}for complete setup instructions and event types.
+            Setup steps and the full list of event types are in the <Link href="/docs/guides/webhook-integration">Webhook Integration guide</Link>.
           </p>
         </Callout>
       </section>

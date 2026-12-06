@@ -285,10 +285,9 @@ function handleException(error: unknown) {
         />
       </section>
 
-      <Callout variant="warning" title="Important">
+      <Callout variant="warning">
         <p>
-          Always validate and sanitize user input before sending API requests. Never expose API keys 
-          in client-side code. Use environment variables to store your API keys securely.
+          Validate and sanitize user input before it goes into an API request. Keep API keys in environment variables, never in client-side code.
         </p>
       </Callout>
     </div>
