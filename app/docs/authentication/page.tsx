@@ -74,7 +74,7 @@ if (!process.env.METIGAN_API_KEY) {
           
           <div className="space-y-4">
             <div>
-              <p className="text-sm font-medium mb-2 text-muted-foreground">Create a <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">.env</code> file:</p>
+              <p className="text-sm font-medium mb-2 text-muted-foreground">Create a <code>.env</code> file:</p>
               <CodeBlock
                 language="bash"
                 fileName=".env"
@@ -126,7 +126,7 @@ console.log('Metigan client initialized successfully');`}
                     Full access to all API endpoints and resources
                   </td>
                   <td className="px-6 py-4">
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-500/10  dark:">
+                    <span className="text-sm text-emerald-400">
                       All Features
                     </span>
                   </td>
@@ -137,7 +137,7 @@ console.log('Metigan client initialized successfully');`}
                     Can only send emails, cannot manage contacts or audiences
                   </td>
                   <td className="px-6 py-4">
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-500/10  dark:">
+                    <span className="text-sm text-blue-400">
                       Email Only
                     </span>
                   </td>

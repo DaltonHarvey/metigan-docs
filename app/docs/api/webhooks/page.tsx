@@ -129,7 +129,7 @@ console.log('Signature Key:', webhook.signatureKey);`}
               <tr className="border-b transition-colors">
                 <td className="px-6 py-4 font-mono text-sm">X-Webhook-Signature</td>
                 <td className="px-6 py-4 text-sm text-muted-foreground">
-                  HMAC-SHA256 signature in format: <code className="bg-muted px-1 rounded">t=timestamp,v1=signature</code>
+                  HMAC-SHA256 signature in format: <code>t=timestamp,v1=signature</code>
                 </td>
               </tr>
               <tr className="border-b transition-colors">

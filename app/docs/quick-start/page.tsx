@@ -1,7 +1,7 @@
 ﻿import { CodeBlock } from "@/components/code-block"
 import { Callout } from "@/components/callout"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { ArrowRight } from "lucide-react"
+import { Cells } from "@/components/site/open-list"
 import Link from "next/link"
 
 export default function QuickStartPage() {
@@ -17,13 +17,11 @@ export default function QuickStartPage() {
 
       {/* Step 1 */}
       <section className="space-y-6">
-        <div className="flex items-center gap-4">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold text-lg">
-            1
-          </div>
+        <div className="flex items-baseline gap-4">
+          <span className="w-6 shrink-0 font-mono text-[13px] text-[var(--k-b9a4ff)]">01</span>
           <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Get Your API Key</h2>
         </div>
-        <div className="ml-14 space-y-4">
+        <div className="space-y-4">
           <p className="text-muted-foreground leading-relaxed">
             First, you'll need an API key. You can create one in your <Link href="https://app.metigan.io/api-keys" target="_blank" className="text-primary hover:underline font-medium">Metigan Dashboard</Link> under Settings → API Keys.
           </p>
@@ -37,13 +35,11 @@ export default function QuickStartPage() {
 
       {/* Step 2 */}
       <section className="space-y-6">
-        <div className="flex items-center gap-4">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold text-lg">
-            2
-          </div>
+        <div className="flex items-baseline gap-4">
+          <span className="w-6 shrink-0 font-mono text-[13px] text-[var(--k-b9a4ff)]">02</span>
           <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Install the SDK</h2>
         </div>
-        <div className="ml-14 space-y-4">
+        <div className="space-y-4">
           <p className="text-muted-foreground leading-relaxed">
             Install the Metigan SDK using your preferred package manager:
           </p>
@@ -64,13 +60,11 @@ pnpm add metigan`}
 
       {/* Step 3 */}
       <section className="space-y-6">
-        <div className="flex items-center gap-4">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold text-lg">
-            3
-          </div>
+        <div className="flex items-baseline gap-4">
+          <span className="w-6 shrink-0 font-mono text-[13px] text-[var(--k-b9a4ff)]">03</span>
           <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Initialize the Client</h2>
         </div>
-        <div className="ml-14 space-y-4">
+        <div className="space-y-4">
           <p className="text-muted-foreground leading-relaxed">
             Create a new Metigan client instance with your API key:
           </p>
@@ -89,14 +83,12 @@ const metigan = new Metigan({
 
       {/* Step 4 */}
       <section className="space-y-6">
-        <div className="flex items-center gap-4">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold text-lg">
-            4
-          </div>
+        <div className="flex items-baseline gap-4">
+          <span className="w-6 shrink-0 font-mono text-[13px] text-[var(--k-b9a4ff)]">04</span>
           <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Send Your First Email</h2>
         </div>
         
-        <div className="ml-14 space-y-6">
+        <div className="space-y-6">
           <p className="text-muted-foreground leading-relaxed">
             Now you're ready to send your first email! Choose between a simple email or using a template:
           </p>
@@ -238,42 +230,27 @@ sendEmail();`}
       </section>
 
       {/* Next Steps */}
-      <section className="rounded-xl border bg-muted p-8 space-y-6">
+      <section className="space-y-6">
         <div>
           <h2 className="text-3xl font-bold tracking-tight mb-2">What's Next?</h2>
           <p className="text-muted-foreground leading-relaxed">
             Continue learning with these recommended resources
           </p>
         </div>
-        <div className="grid gap-6 md:grid-cols-2">
-          <Link href="/docs/api/email" className="group">
-            <div className="rounded-lg border p-6 h-full">
-              <div className="flex items-center justify-between mb-3">
-                <h3 className="font-semibold text-lg">
-                  Email API Reference
-                </h3>
-                <ArrowRight className="h-5 w-5 text-muted-foreground" />
-              </div>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                Learn about all available email methods, parameters, and response types. Complete reference documentation.
-              </p>
-            </div>
-          </Link>
-
-          <Link href="/docs/guides/sending-emails" className="group">
-            <div className="rounded-lg border p-6 h-full">
-              <div className="flex items-center justify-between mb-3">
-                <h3 className="font-semibold text-lg">
-                  Sending Emails Guide
-                </h3>
-                <ArrowRight className="h-5 w-5 text-muted-foreground" />
-              </div>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                Best practices, advanced techniques, and real-world examples for sending emails effectively.
-              </p>
-            </div>
-          </Link>
-        </div>
+        <Cells
+          items={[
+            {
+              title: "Email API Reference",
+              href: "/docs/api/email",
+              text: "Learn about all available email methods, parameters, and response types. Complete reference documentation.",
+            },
+            {
+              title: "Sending Emails Guide",
+              href: "/docs/guides/sending-emails",
+              text: "Best practices, advanced techniques, and real-world examples for sending emails effectively.",
+            },
+          ]}
+        />
       </section>
     </div>
   )

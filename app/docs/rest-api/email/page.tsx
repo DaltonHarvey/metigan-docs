@@ -10,14 +10,6 @@ export default function EmailEndpointsPage() {
     <div className="space-y-12">
       {/* Header */}
       <div className="space-y-4 pb-6 border-b">
-        <div className="flex items-center gap-2">
-          <span className="px-2 py-1 text-xs font-medium bg-emerald-500/10 text-emerald-500 rounded-full">
-            REST API
-          </span>
-          <span className="px-2 py-1 text-xs font-medium bg-blue-500/10 text-blue-500 rounded-full">
-            Email
-          </span>
-        </div>
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Email Endpoints</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Send emails, verification codes (OTP), and transactional messages via the REST API.
@@ -27,8 +19,8 @@ export default function EmailEndpointsPage() {
       {/* Send Email */}
       <section className="space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 text-sm font-mono font-bold bg-emerald-500/10 text-emerald-500 rounded">POST</span>
-          <code className="text-lg font-mono">/api/email/send</code>
+          <span className="font-mono text-sm font-semibold text-emerald-400">POST</span>
+          <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/email/send</span>
         </div>
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Send Email</h2>
         <p className="text-muted-foreground">
@@ -197,8 +189,8 @@ export default function EmailEndpointsPage() {
       {/* Send OTP */}
       <section className="space-y-6 pt-8 border-t">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 text-sm font-mono font-bold bg-emerald-500/10 text-emerald-500 rounded">POST</span>
-          <code className="text-lg font-mono">/api/otp/send</code>
+          <span className="font-mono text-sm font-semibold text-emerald-400">POST</span>
+          <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/otp/send</span>
         </div>
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Send OTP</h2>
         <p className="text-muted-foreground">
@@ -332,8 +324,8 @@ export default function EmailEndpointsPage() {
       {/* Send Transactional */}
       <section className="space-y-6 pt-8 border-t">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 text-sm font-mono font-bold bg-emerald-500/10 text-emerald-500 rounded">POST</span>
-          <code className="text-lg font-mono">/api/transactional/send</code>
+          <span className="font-mono text-sm font-semibold text-emerald-400">POST</span>
+          <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/transactional/send</span>
         </div>
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Send Transactional Email</h2>
         <p className="text-muted-foreground">

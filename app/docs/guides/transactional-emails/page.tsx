@@ -2,6 +2,75 @@ import { CodeBlock } from "@/components/code-block"
 import { Callout } from "@/components/callout"
 import Link from "next/link"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Cells, type CellItem } from "@/components/site/open-list"
+
+const traits: CellItem[] = [
+  { title: "Triggered", text: "Sent automatically based on user actions like signing up, making a purchase, or resetting a password." },
+  { title: "Personalized", text: "Contain information specific to the recipient like their name, order details, or account information." },
+  { title: "Time-Sensitive", text: "Expected immediately after the action. Delivery speed is critical for user experience." },
+]
+
+const bullets = (items: string[]) => (
+  <ul className="space-y-2">
+    {items.map((item) => (
+      <li key={item}>• {item}</li>
+    ))}
+  </ul>
+)
+
+const practices: CellItem[] = [
+  {
+    title: "Email Design",
+    children: bullets([
+      "Keep emails simple and focused",
+      "Use inline CSS for compatibility",
+      "Test on multiple email clients",
+      "Mobile-first design (600px max-width)",
+      "Clear call-to-action buttons",
+      "Include plain text fallback",
+    ]),
+  },
+  {
+    title: "Delivery",
+    children: bullets([
+      "Send immediately after trigger event",
+      "Use verified sender domains",
+      "Implement retry logic for failures",
+      "Monitor delivery rates",
+      "Use tracking IDs for debugging",
+      "Set up webhooks for status updates",
+    ]),
+  },
+  {
+    title: "Security",
+    children: bullets([
+      "Never include passwords in emails",
+      "Use short expiry for sensitive links",
+      "Generate secure random tokens",
+      "Validate email addresses",
+      "Implement rate limiting",
+      "Log sending events (not content)",
+    ]),
+  },
+  {
+    title: "Tracking",
+    children: bullets([
+      "Use tracking IDs for each email",
+      "Set up webhooks for open/click events",
+      "Monitor bounce and complaint rates",
+      "A/B test subject lines",
+      "Track conversion rates",
+      "Analyze engagement metrics",
+    ]),
+  },
+]
+
+const related: CellItem[] = [
+  { title: "OTP Emails", href: "/docs/guides/otp-emails", text: "Send verification codes with built-in rate limiting" },
+  { title: "Email Templates", href: "/docs/guides/email-templates", text: "Create reusable templates with variables" },
+  { title: "Email API Reference", href: "/docs/api/email", text: "Complete API documentation" },
+  { title: "Webhook Integration", href: "/docs/guides/webhook-integration", text: "Track delivery, opens, and clicks" },
+]
 
 export default function TransactionalEmailsGuidePage() {
   return (
@@ -21,26 +90,7 @@ export default function TransactionalEmailsGuidePage() {
           Transactional emails are triggered by user actions and contain information specific to that user. 
           Unlike marketing emails (broadcasts), they are:
         </p>
-        <div className="grid gap-4 md:grid-cols-3 mt-6">
-          <div className="p-6 rounded-lg border bg-muted/30">
-            <h3 className="text-lg font-semibold mb-2">Triggered</h3>
-            <p className="text-sm text-muted-foreground">
-              Sent automatically based on user actions like signing up, making a purchase, or resetting a password.
-            </p>
-          </div>
-          <div className="p-6 rounded-lg border bg-muted/30">
-            <h3 className="text-lg font-semibold mb-2">Personalized</h3>
-            <p className="text-sm text-muted-foreground">
-              Contain information specific to the recipient like their name, order details, or account information.
-            </p>
-          </div>
-          <div className="p-6 rounded-lg border bg-muted/30">
-            <h3 className="text-lg font-semibold mb-2">Time-Sensitive</h3>
-            <p className="text-sm text-muted-foreground">
-              Expected immediately after the action. Delivery speed is critical for user experience.
-            </p>
-          </div>
-        </div>
+        <Cells items={traits} cols={3} />
       </section>
 
       {/* Common Types */}
@@ -592,55 +642,7 @@ sendWelcomeEmail({
       <section className="space-y-6">
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Best Practices</h2>
         
-        <div className="grid gap-6 md:grid-cols-2">
-          <div className="p-6 rounded-lg border bg-muted/30 space-y-4">
-            <h3 className="text-lg font-semibold">Email Design</h3>
-            <ul className="text-sm text-muted-foreground space-y-2">
-              <li>• Keep emails simple and focused</li>
-              <li>• Use inline CSS for compatibility</li>
-              <li>• Test on multiple email clients</li>
-              <li>• Mobile-first design (600px max-width)</li>
-              <li>• Clear call-to-action buttons</li>
-              <li>• Include plain text fallback</li>
-            </ul>
-          </div>
-          
-          <div className="p-6 rounded-lg border bg-muted/30 space-y-4">
-            <h3 className="text-lg font-semibold">Delivery</h3>
-            <ul className="text-sm text-muted-foreground space-y-2">
-              <li>• Send immediately after trigger event</li>
-              <li>• Use verified sender domains</li>
-              <li>• Implement retry logic for failures</li>
-              <li>• Monitor delivery rates</li>
-              <li>• Use tracking IDs for debugging</li>
-              <li>• Set up webhooks for status updates</li>
-            </ul>
-          </div>
-          
-          <div className="p-6 rounded-lg border bg-muted/30 space-y-4">
-            <h3 className="text-lg font-semibold">Security</h3>
-            <ul className="text-sm text-muted-foreground space-y-2">
-              <li>• Never include passwords in emails</li>
-              <li>• Use short expiry for sensitive links</li>
-              <li>• Generate secure random tokens</li>
-              <li>• Validate email addresses</li>
-              <li>• Implement rate limiting</li>
-              <li>• Log sending events (not content)</li>
-            </ul>
-          </div>
-          
-          <div className="p-6 rounded-lg border bg-muted/30 space-y-4">
-            <h3 className="text-lg font-semibold">Tracking</h3>
-            <ul className="text-sm text-muted-foreground space-y-2">
-              <li>• Use tracking IDs for each email</li>
-              <li>• Set up webhooks for open/click events</li>
-              <li>• Monitor bounce and complaint rates</li>
-              <li>• A/B test subject lines</li>
-              <li>• Track conversion rates</li>
-              <li>• Analyze engagement metrics</li>
-            </ul>
-          </div>
-        </div>
+        <Cells items={practices} />
       </section>
 
       {/* Webhooks */}
@@ -698,24 +700,7 @@ app.post('/webhooks/metigan', (req, res) => {
       {/* Related Guides */}
       <section className="space-y-6">
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Related Guides</h2>
-        <div className="grid gap-4 md:grid-cols-2">
-          <Link href="/docs/guides/otp-emails" className="block p-6 rounded-lg border transition-colors">
-            <h3 className="font-semibold mb-2">OTP Emails →</h3>
-            <p className="text-sm text-muted-foreground">Send verification codes with built-in rate limiting</p>
-          </Link>
-          <Link href="/docs/guides/email-templates" className="block p-6 rounded-lg border transition-colors">
-            <h3 className="font-semibold mb-2">Email Templates →</h3>
-            <p className="text-sm text-muted-foreground">Create reusable templates with variables</p>
-          </Link>
-          <Link href="/docs/api/email" className="block p-6 rounded-lg border transition-colors">
-            <h3 className="font-semibold mb-2">Email API Reference →</h3>
-            <p className="text-sm text-muted-foreground">Complete API documentation</p>
-          </Link>
-          <Link href="/docs/guides/webhook-integration" className="block p-6 rounded-lg border transition-colors">
-            <h3 className="font-semibold mb-2">Webhook Integration →</h3>
-            <p className="text-sm text-muted-foreground">Track delivery, opens, and clicks</p>
-          </Link>
-        </div>
+        <Cells items={related} />
       </section>
     </div>
   )

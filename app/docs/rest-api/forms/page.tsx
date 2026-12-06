@@ -11,14 +11,6 @@ export default function FormsEndpointsPage() {
     <div className="space-y-12">
       {/* Header */}
       <div className="space-y-4 pb-6 border-b">
-        <div className="flex items-center gap-2">
-          <span className="px-2 py-1 text-xs font-medium bg-emerald-500/10 text-emerald-500 rounded-full">
-            REST API
-          </span>
-          <span className="px-2 py-1 text-xs font-medium bg-cyan-500/10 text-cyan-500 rounded-full">
-            Forms
-          </span>
-        </div>
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Forms Endpoints</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Submit form data and manage form configurations via the REST API.
@@ -28,8 +20,8 @@ export default function FormsEndpointsPage() {
       {/* Submit Form */}
       <section className="space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 text-sm font-mono font-bold bg-emerald-500/10 text-emerald-500 rounded">POST</span>
-          <code className="text-lg font-mono">/api/forms/:formId/submit</code>
+          <span className="font-mono text-sm font-semibold text-emerald-400">POST</span>
+          <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/forms/:formId/submit</span>
         </div>
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Submit Form</h2>
         <p className="text-muted-foreground">
@@ -116,8 +108,8 @@ if (result.success) {
       {/* List Forms */}
       <section className="space-y-6 pt-8 border-t">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 text-sm font-mono font-bold bg-blue-500/10 text-blue-500 rounded">GET</span>
-          <code className="text-lg font-mono">/api/forms</code>
+          <span className="font-mono text-sm font-semibold text-blue-400">GET</span>
+          <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/forms</span>
         </div>
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">List Forms</h2>
         <p className="text-muted-foreground">
@@ -197,8 +189,8 @@ if (result.success) {
       {/* Get Form */}
       <section className="space-y-6 pt-8 border-t">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 text-sm font-mono font-bold bg-blue-500/10 text-blue-500 rounded">GET</span>
-          <code className="text-lg font-mono">/api/forms/:id</code>
+          <span className="font-mono text-sm font-semibold text-blue-400">GET</span>
+          <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/forms/:id</span>
         </div>
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Get Form</h2>
         <p className="text-muted-foreground">
@@ -270,8 +262,8 @@ if (result.success) {
       {/* Get Public Form */}
       <section className="space-y-6 pt-8 border-t">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 text-sm font-mono font-bold bg-blue-500/10 text-blue-500 rounded">GET</span>
-          <code className="text-lg font-mono">/api/forms/public/:slug</code>
+          <span className="font-mono text-sm font-semibold text-blue-400">GET</span>
+          <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/forms/public/:slug</span>
         </div>
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Get Public Form</h2>
         <p className="text-muted-foreground">
@@ -332,8 +324,8 @@ if (result.success) {
       {/* Get Form Submissions */}
       <section className="space-y-6 pt-8 border-t">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 text-sm font-mono font-bold bg-blue-500/10 text-blue-500 rounded">GET</span>
-          <code className="text-lg font-mono">/api/forms/:id/submissions</code>
+          <span className="font-mono text-sm font-semibold text-blue-400">GET</span>
+          <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/forms/:id/submissions</span>
         </div>
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Get Form Submissions</h2>
         <p className="text-muted-foreground">

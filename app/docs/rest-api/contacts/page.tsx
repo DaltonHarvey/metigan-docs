@@ -11,14 +11,6 @@ export default function ContactsEndpointsPage() {
     <div className="space-y-12">
       {/* Header */}
       <div className="space-y-4 pb-6 border-b">
-        <div className="flex items-center gap-2">
-          <span className="px-2 py-1 text-xs font-medium bg-emerald-500/10 text-emerald-500 rounded-full">
-            REST API
-          </span>
-          <span className="px-2 py-1 text-xs font-medium bg-purple-500/10 text-purple-500 rounded-full">
-            Contacts
-          </span>
-        </div>
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Contacts Endpoints</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Create, update, delete, and manage contacts in your audiences.
@@ -28,8 +20,8 @@ export default function ContactsEndpointsPage() {
       {/* Create Contact */}
       <section className="space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 text-sm font-mono font-bold bg-emerald-500/10 text-emerald-500 rounded">POST</span>
-          <code className="text-lg font-mono">/api/contacts</code>
+          <span className="font-mono text-sm font-semibold text-emerald-400">POST</span>
+          <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/contacts</span>
         </div>
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Create Contact</h2>
         <p className="text-muted-foreground">
@@ -151,8 +143,8 @@ export default function ContactsEndpointsPage() {
       {/* List Contacts */}
       <section className="space-y-6 pt-8 border-t">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 text-sm font-mono font-bold bg-blue-500/10 text-blue-500 rounded">GET</span>
-          <code className="text-lg font-mono">/api/contacts</code>
+          <span className="font-mono text-sm font-semibold text-blue-400">GET</span>
+          <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/contacts</span>
         </div>
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">List Contacts</h2>
         <p className="text-muted-foreground">
@@ -243,8 +235,8 @@ export default function ContactsEndpointsPage() {
       {/* Get Contact */}
       <section className="space-y-6 pt-8 border-t">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 text-sm font-mono font-bold bg-blue-500/10 text-blue-500 rounded">GET</span>
-          <code className="text-lg font-mono">/api/contacts/:id</code>
+          <span className="font-mono text-sm font-semibold text-blue-400">GET</span>
+          <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/contacts/:id</span>
         </div>
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Get Contact</h2>
         <p className="text-muted-foreground">
@@ -288,8 +280,8 @@ export default function ContactsEndpointsPage() {
       {/* Get Contact by Email */}
       <section className="space-y-6 pt-8 border-t">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 text-sm font-mono font-bold bg-blue-500/10 text-blue-500 rounded">GET</span>
-          <code className="text-lg font-mono">/api/contacts/email/:email</code>
+          <span className="font-mono text-sm font-semibold text-blue-400">GET</span>
+          <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/contacts/email/:email</span>
         </div>
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Get Contact by Email</h2>
         <p className="text-muted-foreground">
@@ -308,8 +300,8 @@ export default function ContactsEndpointsPage() {
       {/* Update Contact */}
       <section className="space-y-6 pt-8 border-t">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 text-sm font-mono font-bold bg-yellow-500/10 text-yellow-500 rounded">PATCH</span>
-          <code className="text-lg font-mono">/api/contacts/:id</code>
+          <span className="font-mono text-sm font-semibold text-amber-400">PATCH</span>
+          <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/contacts/:id</span>
         </div>
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Update Contact</h2>
         <p className="text-muted-foreground">
@@ -405,8 +397,8 @@ export default function ContactsEndpointsPage() {
       {/* Delete Contact */}
       <section className="space-y-6 pt-8 border-t">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 text-sm font-mono font-bold bg-red-500/10 text-red-500 rounded">DELETE</span>
-          <code className="text-lg font-mono">/api/contacts/:id</code>
+          <span className="font-mono text-sm font-semibold text-red-400">DELETE</span>
+          <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/contacts/:id</span>
         </div>
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Delete Contact</h2>
         <p className="text-muted-foreground">
@@ -441,8 +433,8 @@ export default function ContactsEndpointsPage() {
       {/* Bulk Import */}
       <section className="space-y-6 pt-8 border-t">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 text-sm font-mono font-bold bg-emerald-500/10 text-emerald-500 rounded">POST</span>
-          <code className="text-lg font-mono">/api/contacts/bulk</code>
+          <span className="font-mono text-sm font-semibold text-emerald-400">POST</span>
+          <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/contacts/bulk</span>
         </div>
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Bulk Import Contacts</h2>
         <p className="text-muted-foreground">
@@ -536,11 +528,11 @@ export default function ContactsEndpointsPage() {
             </thead>
             <tbody>
               <tr className="border-b">
-                <td className="py-3 px-4"><code className="text-emerald-500">subscribed</code></td>
+                <td className="py-3 px-4"><code className="text-emerald-400">subscribed</code></td>
                 <td className="py-3 px-4 text-muted-foreground">Active subscriber, can receive emails</td>
               </tr>
               <tr className="border-b">
-                <td className="py-3 px-4"><code className="text-yellow-500">pending</code></td>
+                <td className="py-3 px-4"><code className="text-amber-400">pending</code></td>
                 <td className="py-3 px-4 text-muted-foreground">Awaiting confirmation (double opt-in)</td>
               </tr>
               <tr className="border-b">
@@ -548,11 +540,11 @@ export default function ContactsEndpointsPage() {
                 <td className="py-3 px-4 text-muted-foreground">Opted out, will not receive emails</td>
               </tr>
               <tr className="border-b">
-                <td className="py-3 px-4"><code className="text-red-500">bounced</code></td>
+                <td className="py-3 px-4"><code className="text-red-400">bounced</code></td>
                 <td className="py-3 px-4 text-muted-foreground">Email bounced, delivery failed</td>
               </tr>
               <tr className="border-b">
-                <td className="py-3 px-4"><code className="text-red-500">complained</code></td>
+                <td className="py-3 px-4"><code className="text-red-400">complained</code></td>
                 <td className="py-3 px-4 text-muted-foreground">Marked email as spam</td>
               </tr>
             </tbody>

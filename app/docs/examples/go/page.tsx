@@ -20,8 +20,8 @@ export default function GoExamplesPage() {
           code={`go get github.com/metigan/go@latest`}
         />
         <p className="text-muted-foreground">
-          Requires Go 1.21+. The module is <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">github.com/metigan/go</code> and
-          the package name is <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">metigan</code>. No dependencies outside the standard library.
+          Requires Go 1.21+. The module is <code>github.com/metigan/go</code> and
+          the package name is <code>metigan</code>. No dependencies outside the standard library.
         </p>
       </section>
 

@@ -1,6 +1,5 @@
 ﻿import { CodeBlock } from "@/components/code-block"
 import { Callout } from "@/components/callout"
-import Link from "next/link"
 
 export default function ErrorHandlingPage() {
   return (

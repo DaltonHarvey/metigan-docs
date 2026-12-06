@@ -1,7 +1,8 @@
 import { CodeBlock } from "@/components/code-block"
 import { Callout } from "@/components/callout"
 import Link from "next/link"
-import { ArrowRight, Mail, Users, Target, LayoutTemplate, FormInput, Key, Zap, ShieldCheck, type LucideIcon } from "lucide-react"
+import { Cells, type CellItem } from "@/components/site/open-list"
+import { ArrowRight, Mail, Users, Target, LayoutTemplate, FormInput, Zap, ShieldCheck, type LucideIcon } from "lucide-react"
 
 const endpoints: { icon: LucideIcon; title: string; text: string; href: string; routes: [string, string][] }[] = [
   { icon: Mail, title: "Email", text: "Send emails, OTP codes, and transactional messages", href: "/docs/rest-api/email", routes: [["POST", "/email/send"], ["POST", "/otp/send"]] },
@@ -9,6 +10,16 @@ const endpoints: { icon: LucideIcon; title: string; text: string; href: string; 
   { icon: Target, title: "Audiences", text: "Organize contacts into segmented audiences", href: "/docs/rest-api/audiences", routes: [["POST", "/audiences"], ["GET", "/audiences"]] },
   { icon: LayoutTemplate, title: "Templates", text: "Create and manage reusable email templates", href: "/docs/rest-api/templates", routes: [["POST", "/templates"], ["GET", "/templates"]] },
   { icon: FormInput, title: "Forms", text: "Submit form data and manage form configurations", href: "/docs/rest-api/forms", routes: [["POST", "/forms/submit"], ["GET", "/forms"]] },
+]
+
+const sdks: CellItem[] = [
+  { title: "Node.js", text: <code>npm install metigan</code> },
+  { title: "Python", text: <code>pip install metigan</code> },
+  { title: "PHP", text: <code>composer require metigan/metigan-php</code> },
+  { title: "Go", text: <code>go get github.com/metigan/go</code> },
+  { title: "Java", text: <code>com.metigan:metigan-java</code> },
+  { title: "Angular", text: <code>npm install @metigan/angular</code> },
+  { title: "NestJS", text: <code>npm install @metigan/nestjs</code> },
 ]
 
 export const metadata = {
@@ -21,11 +32,6 @@ export default function RestApiPage() {
     <div className="space-y-12">
       {/* Header */}
       <div className="space-y-4 pb-6 border-b">
-        <div className="flex items-center gap-2">
-          <span className="px-2 py-1 text-xs font-medium bg-emerald-500/10 text-emerald-500 rounded-full">
-            REST API
-          </span>
-        </div>
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight">REST API Reference</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Complete REST API documentation for integrating Metigan directly via HTTP requests.
@@ -56,7 +62,7 @@ export default function RestApiPage() {
       <section className="space-y-6">
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Authentication</h2>
         <p className="text-muted-foreground">
-          Authenticate requests using your API key in the <code className="text-sm bg-muted px-1.5 py-0.5 rounded">x-api-key</code> header:
+          Authenticate requests using your API key in the <code>x-api-key</code> header:
         </p>
         <CodeBlock
           language="bash"
@@ -76,25 +82,24 @@ export default function RestApiPage() {
       {/* Request Format */}
       <section className="space-y-6">
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Request Format</h2>
-        <div className="space-y-4">
-          <div className="grid gap-4 md:grid-cols-2">
-            <div className="p-4 border rounded-lg">
-              <h3 className="font-semibold mb-2">Headers</h3>
-              <ul className="text-sm text-muted-foreground space-y-1">
-                <li><code className="bg-muted px-1 rounded">x-api-key</code> - Your API key (required)</li>
-                <li><code className="bg-muted px-1 rounded">Content-Type</code> - application/json</li>
-                <li><code className="bg-muted px-1 rounded">Accept</code> - application/json</li>
-              </ul>
-            </div>
-            <div className="p-4 border rounded-lg">
-              <h3 className="font-semibold mb-2">Body Format</h3>
-              <p className="text-sm text-muted-foreground">
-                All request bodies should be JSON encoded. Use <code className="bg-muted px-1 rounded">camelCase</code> for 
-                field names.
-              </p>
-            </div>
-          </div>
-        </div>
+        <Cells
+          items={[
+            {
+              title: "Headers",
+              children: (
+                <ul className="space-y-1">
+                  <li><code>x-api-key</code> - Your API key (required)</li>
+                  <li><code>Content-Type</code> - application/json</li>
+                  <li><code>Accept</code> - application/json</li>
+                </ul>
+              ),
+            },
+            {
+              title: "Body Format",
+              text: <>All request bodies should be JSON encoded. Use <code>camelCase</code> for field names.</>,
+            },
+          ]}
+        />
       </section>
 
       {/* Response Format */}
@@ -145,47 +150,47 @@ export default function RestApiPage() {
             </thead>
             <tbody>
               <tr className="border-b">
-                <td className="py-3 px-4"><code className="text-emerald-500">200</code></td>
+                <td className="py-3 px-4"><code className="text-emerald-400">200</code></td>
                 <td className="py-3 px-4">OK</td>
                 <td className="py-3 px-4 text-muted-foreground">Request successful</td>
               </tr>
               <tr className="border-b">
-                <td className="py-3 px-4"><code className="text-emerald-500">201</code></td>
+                <td className="py-3 px-4"><code className="text-emerald-400">201</code></td>
                 <td className="py-3 px-4">Created</td>
                 <td className="py-3 px-4 text-muted-foreground">Resource created successfully</td>
               </tr>
               <tr className="border-b">
-                <td className="py-3 px-4"><code className="text-yellow-500">400</code></td>
+                <td className="py-3 px-4"><code className="text-amber-400">400</code></td>
                 <td className="py-3 px-4">Bad Request</td>
                 <td className="py-3 px-4 text-muted-foreground">Invalid request body or parameters</td>
               </tr>
               <tr className="border-b">
-                <td className="py-3 px-4"><code className="text-yellow-500">401</code></td>
+                <td className="py-3 px-4"><code className="text-amber-400">401</code></td>
                 <td className="py-3 px-4">Unauthorized</td>
                 <td className="py-3 px-4 text-muted-foreground">Missing or invalid API key</td>
               </tr>
               <tr className="border-b">
-                <td className="py-3 px-4"><code className="text-yellow-500">403</code></td>
+                <td className="py-3 px-4"><code className="text-amber-400">403</code></td>
                 <td className="py-3 px-4">Forbidden</td>
                 <td className="py-3 px-4 text-muted-foreground">Insufficient permissions</td>
               </tr>
               <tr className="border-b">
-                <td className="py-3 px-4"><code className="text-yellow-500">404</code></td>
+                <td className="py-3 px-4"><code className="text-amber-400">404</code></td>
                 <td className="py-3 px-4">Not Found</td>
                 <td className="py-3 px-4 text-muted-foreground">Resource not found</td>
               </tr>
               <tr className="border-b">
-                <td className="py-3 px-4"><code className="text-yellow-500">422</code></td>
+                <td className="py-3 px-4"><code className="text-amber-400">422</code></td>
                 <td className="py-3 px-4">Unprocessable Entity</td>
                 <td className="py-3 px-4 text-muted-foreground">Validation error</td>
               </tr>
               <tr className="border-b">
-                <td className="py-3 px-4"><code className="text-orange-500">429</code></td>
+                <td className="py-3 px-4"><code className="text-amber-400">429</code></td>
                 <td className="py-3 px-4">Too Many Requests</td>
                 <td className="py-3 px-4 text-muted-foreground">Rate limit exceeded</td>
               </tr>
               <tr className="border-b">
-                <td className="py-3 px-4"><code className="text-red-500">500</code></td>
+                <td className="py-3 px-4"><code className="text-red-400">500</code></td>
                 <td className="py-3 px-4">Internal Error</td>
                 <td className="py-3 px-4 text-muted-foreground">Server error - please retry</td>
               </tr>
@@ -375,47 +380,26 @@ export default function RestApiPage() {
         <p className="text-muted-foreground">
           While you can use the REST API directly, we recommend using our official SDKs for the best developer experience:
         </p>
-        <div className="grid gap-3 md:grid-cols-3">
-          {[
-            { name: 'Node.js', pkg: 'npm install metigan' },
-            { name: 'Python', pkg: 'pip install metigan' },
-            { name: 'PHP', pkg: 'composer require metigan/metigan-php' },
-            { name: 'Go', pkg: 'go get github.com/metigan/go' },
-            { name: 'Java', pkg: 'com.metigan:metigan-java' },
-            { name: 'Angular', pkg: 'npm install @metigan/angular' },
-            { name: 'NestJS', pkg: 'npm install @metigan/nestjs' },
-          ].map((sdk) => (
-            <div key={sdk.name} className="p-4 border rounded-lg">
-              <h4 className="font-semibold mb-1">{sdk.name}</h4>
-              <code className="text-xs text-muted-foreground">{sdk.pkg}</code>
-            </div>
-          ))}
-        </div>
+        <Cells items={sdks} cols={3} />
       </section>
 
       {/* Support */}
       <section className="space-y-6 pb-8">
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Need Help?</h2>
-        <div className="grid gap-4 md:grid-cols-2">
-          <div className="p-6 border rounded-lg">
-            <h3 className="font-semibold mb-2">Documentation</h3>
-            <p className="text-sm text-muted-foreground">
-              Read the guides and examples.
-            </p>
-            <Link href="/docs" className="text-sm text-primary hover:underline mt-2 inline-block">
-              Browse Docs →
-            </Link>
-          </div>
-          <div className="p-6 border rounded-lg">
-            <h3 className="font-semibold mb-2">Support</h3>
-            <p className="text-sm text-muted-foreground">
-              Contact our support team for assistance.
-            </p>
-            <a href="mailto:support@metigan.io" className="text-sm text-primary hover:underline mt-2 inline-block">
-              support@metigan.io →
-            </a>
-          </div>
-        </div>
+        <Cells
+          items={[
+            { title: "Documentation", text: "Read the guides and examples.", href: "/docs" },
+            {
+              title: "Support",
+              text: "Contact our support team for assistance.",
+              children: (
+                <a href="mailto:support@metigan.io" className="text-[var(--k-d2c0ff)] hover:underline">
+                  support@metigan.io →
+                </a>
+              ),
+            },
+          ]}
+        />
       </section>
     </div>
   )

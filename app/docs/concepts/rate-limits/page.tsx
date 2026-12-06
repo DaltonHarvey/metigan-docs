@@ -1,5 +1,12 @@
 ﻿import { CodeBlock } from "@/components/code-block"
 import { Callout } from "@/components/callout"
+import { Cells, type CellItem } from "@/components/site/open-list"
+
+const plans: CellItem[] = [
+  { title: "Free Plan", text: <><span className="block font-mono text-[28px] font-medium text-[var(--k-ffffff)]">100</span>emails per day</> },
+  { title: "Pro Plan", text: <><span className="block font-mono text-[28px] font-medium text-[var(--k-ffffff)]">10,000</span>emails per day</> },
+  { title: "Enterprise", text: <><span className="block font-mono text-[28px] font-medium text-[var(--k-ffffff)]">Unlimited</span>custom limits</> },
+]
 
 export default function RateLimitsPage() {
   return (
@@ -19,25 +26,7 @@ export default function RateLimitsPage() {
           vary based on your plan and are typically measured in requests per minute or per hour.
         </p>
 
-        <div className="grid gap-6 md:grid-cols-3 mt-8">
-          <div className="p-6 rounded-lg border bg-muted">
-            <h3 className="text-xl font-semibold mb-2">Free Plan</h3>
-            <p className="text-3xl font-bold  dark: mb-2">100</p>
-            <p className="text-sm text-muted-foreground">emails per day</p>
-          </div>
-
-          <div className="p-6 rounded-lg border bg-muted">
-            <h3 className="text-xl font-semibold mb-2">Pro Plan</h3>
-            <p className="text-3xl font-bold  dark: mb-2">10,000</p>
-            <p className="text-sm text-muted-foreground">emails per day</p>
-          </div>
-
-          <div className="p-6 rounded-lg border bg-muted">
-            <h3 className="text-xl font-semibold mb-2">Enterprise</h3>
-            <p className="text-3xl font-bold  dark: mb-2">Unlimited</p>
-            <p className="text-sm text-muted-foreground">custom limits</p>
-          </div>
-        </div>
+        <Cells items={plans} cols={3} />
       </section>
 
       <section className="space-y-6">

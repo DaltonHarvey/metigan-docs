@@ -10,14 +10,6 @@ export default function AudiencesEndpointsPage() {
     <div className="space-y-12">
       {/* Header */}
       <div className="space-y-4 pb-6 border-b">
-        <div className="flex items-center gap-2">
-          <span className="px-2 py-1 text-xs font-medium bg-emerald-500/10 text-emerald-500 rounded-full">
-            REST API
-          </span>
-          <span className="px-2 py-1 text-xs font-medium bg-orange-500/10 text-orange-500 rounded-full">
-            Audiences
-          </span>
-        </div>
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Audiences Endpoints</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Create and manage audiences to organize your contacts into segmented lists.
@@ -27,8 +19,8 @@ export default function AudiencesEndpointsPage() {
       {/* Create Audience */}
       <section className="space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 text-sm font-mono font-bold bg-emerald-500/10 text-emerald-500 rounded">POST</span>
-          <code className="text-lg font-mono">/api/audiences</code>
+          <span className="font-mono text-sm font-semibold text-emerald-400">POST</span>
+          <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/audiences</span>
         </div>
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Create Audience</h2>
         <p className="text-muted-foreground">
@@ -97,8 +89,8 @@ export default function AudiencesEndpointsPage() {
       {/* List Audiences */}
       <section className="space-y-6 pt-8 border-t">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 text-sm font-mono font-bold bg-blue-500/10 text-blue-500 rounded">GET</span>
-          <code className="text-lg font-mono">/api/audiences</code>
+          <span className="font-mono text-sm font-semibold text-blue-400">GET</span>
+          <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/audiences</span>
         </div>
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">List Audiences</h2>
         <p className="text-muted-foreground">
@@ -173,8 +165,8 @@ export default function AudiencesEndpointsPage() {
       {/* Get Audience */}
       <section className="space-y-6 pt-8 border-t">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 text-sm font-mono font-bold bg-blue-500/10 text-blue-500 rounded">GET</span>
-          <code className="text-lg font-mono">/api/audiences/:id</code>
+          <span className="font-mono text-sm font-semibold text-blue-400">GET</span>
+          <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/audiences/:id</span>
         </div>
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Get Audience</h2>
         <p className="text-muted-foreground">
@@ -210,8 +202,8 @@ export default function AudiencesEndpointsPage() {
       {/* Get Audience Stats */}
       <section className="space-y-6 pt-8 border-t">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 text-sm font-mono font-bold bg-blue-500/10 text-blue-500 rounded">GET</span>
-          <code className="text-lg font-mono">/api/audiences/:id/stats</code>
+          <span className="font-mono text-sm font-semibold text-blue-400">GET</span>
+          <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/audiences/:id/stats</span>
         </div>
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Get Audience Statistics</h2>
         <p className="text-muted-foreground">
@@ -248,8 +240,8 @@ export default function AudiencesEndpointsPage() {
       {/* Update Audience */}
       <section className="space-y-6 pt-8 border-t">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 text-sm font-mono font-bold bg-yellow-500/10 text-yellow-500 rounded">PATCH</span>
-          <code className="text-lg font-mono">/api/audiences/:id</code>
+          <span className="font-mono text-sm font-semibold text-amber-400">PATCH</span>
+          <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/audiences/:id</span>
         </div>
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Update Audience</h2>
         <p className="text-muted-foreground">
@@ -289,8 +281,8 @@ export default function AudiencesEndpointsPage() {
       {/* Delete Audience */}
       <section className="space-y-6 pt-8 border-t">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 text-sm font-mono font-bold bg-red-500/10 text-red-500 rounded">DELETE</span>
-          <code className="text-lg font-mono">/api/audiences/:id</code>
+          <span className="font-mono text-sm font-semibold text-red-400">DELETE</span>
+          <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/audiences/:id</span>
         </div>
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Delete Audience</h2>
         <p className="text-muted-foreground">

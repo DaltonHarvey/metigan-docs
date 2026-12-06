@@ -1,5 +1,12 @@
 ﻿import { CodeBlock } from "@/components/code-block"
 import { Callout } from "@/components/callout"
+import { Cells } from "@/components/site/open-list"
+
+const features = [
+  { title: "Encrypted Connections", text: "All API requests are made over HTTPS using TLS 1.2 or higher. Data is encrypted in transit to prevent interception and tampering." },
+  { title: "API Key Security", text: "API keys are hashed and stored securely. Keys can be rotated, revoked, and scoped to specific permissions. Never expose API keys in client-side code." },
+  { title: "Input Validation", text: "All inputs are validated and sanitized to prevent injection attacks, XSS, and other security vulnerabilities. Invalid inputs are rejected with clear error messages." },
+]
 
 export default function SecurityPage() {
   return (
@@ -18,31 +25,7 @@ export default function SecurityPage() {
           Metigan implements multiple layers of security to protect your data and API access:
         </p>
 
-        <div className="space-y-4">
-          <div className="p-6 rounded-lg border bg-muted">
-            <h3 className="text-xl font-semibold mb-3">Encrypted Connections</h3>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              All API requests are made over HTTPS using TLS 1.2 or higher. Data is encrypted in transit 
-              to prevent interception and tampering.
-            </p>
-          </div>
-
-          <div className="p-6 rounded-lg border bg-muted">
-            <h3 className="text-xl font-semibold mb-3">API Key Security</h3>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              API keys are hashed and stored securely. Keys can be rotated, revoked, and scoped to 
-              specific permissions. Never expose API keys in client-side code.
-            </p>
-          </div>
-
-          <div className="p-6 rounded-lg border bg-muted">
-            <h3 className="text-xl font-semibold mb-3">Input Validation</h3>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              All inputs are validated and sanitized to prevent injection attacks, XSS, and other 
-              security vulnerabilities. Invalid inputs are rejected with clear error messages.
-            </p>
-          </div>
-        </div>
+        <Cells items={features} cols={3} />
       </section>
 
       <section className="space-y-6">

@@ -18,7 +18,7 @@ export default function EmailApiPage() {
       <section className="space-y-6">
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Overview</h2>
         <p className="text-muted-foreground leading-relaxed">
-          The Email API allows you to send emails through Metigan's infrastructure. All emails are sent using the <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">metigan.email.sendEmail()</code> method, 
+          The Email API allows you to send emails through Metigan's infrastructure. All emails are sent using the <code>metigan.email.sendEmail()</code> method, 
           which provides a simple, consistent interface for all your email sending needs.
         </p>
       </section>
@@ -86,7 +86,7 @@ sendEmail();`}
                 <td className="px-4 py-3 text-sm font-mono">string</td>
                 <td className="px-4 py-3 text-sm">Yes</td>
                 <td className="px-4 py-3 text-sm text-muted-foreground">
-                  Sender email address. Can be formatted as <code className="px-1 py-0.5 rounded bg-muted">"Name &lt;email@example.com&gt;"</code> or just <code className="px-1 py-0.5 rounded bg-muted">"email@example.com"</code>
+                  Sender email address. Can be formatted as <code>"Name &lt;email@example.com&gt;"</code> or just <code>"email@example.com"</code>
                 </td>
               </tr>
               <tr className="border-b">
@@ -110,7 +110,7 @@ sendEmail();`}
                 <td className="px-4 py-3 text-sm font-mono">string</td>
                 <td className="px-4 py-3 text-sm">Yes*</td>
                 <td className="px-4 py-3 text-sm text-muted-foreground">
-                  HTML email content. Required if <code className="px-1 py-0.5 rounded bg-muted">templateId</code> is not provided
+                  HTML email content. Required if <code>templateId</code> is not provided
                 </td>
               </tr>
               <tr className="border-b">
@@ -239,7 +239,7 @@ console.log('Template ID:', template.id);
               <div>
                 <h3 className="text-lg font-semibold mb-2">Step 2: Send Email Using Template</h3>
                 <p className="text-sm text-muted-foreground mb-4">
-                  Use the <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">templateId</code> to send emails. 
+                  Use the <code>templateId</code> to send emails. 
                   The template's subject and content will be used, and variables will be replaced.
                 </p>
                 <CodeBlock
@@ -421,7 +421,7 @@ const result = await metigan.email.sendEmail({
       <div className="space-y-4">
         <h2 className="text-2xl font-bold tracking-tight">Response Format</h2>
         <p className="text-muted-foreground">
-          The <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">sendEmail</code> method returns an <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">EmailApiResponse</code> which can be one of three types:
+          The <code>sendEmail</code> method returns an <code>EmailApiResponse</code> which can be one of three types:
         </p>
 
         <Tabs defaultValue="success" className="w-full">
@@ -487,7 +487,7 @@ const result = await metigan.email.sendEmail({
       <section className="space-y-6 mt-12">
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">OTP Emails</h2>
         <p className="text-muted-foreground leading-relaxed">
-          Send One-Time Password (OTP) verification emails using the dedicated <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">POST /api/otp</code> endpoint. 
+          Send One-Time Password (OTP) verification emails using the dedicated <code>POST /api/otp</code> endpoint. 
           OTP emails have priority delivery and built-in rate limiting.
         </p>
         
@@ -540,7 +540,7 @@ const resultWithTemplate = await metigan.otp.send({
           <div>
             <h3 className="text-xl font-semibold mb-4">Creating Templates</h3>
             <p className="text-muted-foreground mb-4">
-              Create templates using the Templates API or in your dashboard. Templates support variables using double curly braces: <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">{"{{variableName}}"}</code>
+              Create templates using the Templates API or in your dashboard. Templates support variables using double curly braces: <code>{"{{variableName}}"}</code>
             </p>
             <CodeBlock
               language="typescript"
@@ -638,7 +638,7 @@ sendWelcomeEmail();`}
           <div>
             <h3 className="text-xl font-semibold mb-4">Template Variables</h3>
             <p className="text-muted-foreground mb-4">
-              Templates support variables using the <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">{"{{variableName}}"}</code> syntax. 
+              Templates support variables using the <code>{"{{variableName}}"}</code> syntax. 
               Common variables include:
             </p>
             <div className="overflow-hidden rounded-lg border mb-4">

@@ -59,12 +59,19 @@ export function Cells({ items, cols = 2, className }: { items: CellItem[]; cols?
       className={cn(
         "not-prose my-6 grid gap-px border-y border-[var(--gl)] bg-[var(--gl)]",
         cols === 3 ? "sm:grid-cols-2 lg:grid-cols-3" : "md:grid-cols-2",
-        "[&>*:last-child:nth-child(odd)]:md:col-span-2",
         className
       )}
     >
-      {items.map((item) => {
+      {items.map((item, i) => {
         const Icon = item.icon
+        // the last cell stretches over what is left of its row, so no empty
+        // grey cell shows at the end of the grid
+        const last = i === items.length - 1
+        const span = !last
+          ? ""
+          : cols === 3
+            ? cn(items.length % 2 === 1 && "sm:col-span-2", items.length % 3 === 1 ? "lg:col-span-3" : items.length % 3 === 2 ? "lg:col-span-2" : "lg:col-span-1")
+            : items.length % 2 === 1 ? "md:col-span-2" : ""
         const body = (
           <>
             {Icon && (
@@ -85,11 +92,11 @@ export function Cells({ items, cols = 2, className }: { items: CellItem[]; cols?
           </>
         )
         return item.href ? (
-          <Link key={item.title} href={item.href} className="group flex flex-col bg-background px-6 py-7 transition-colors hover:bg-[var(--k-a255255255004)]">
+          <Link key={item.title} href={item.href} className={cn("group flex flex-col bg-background px-6 py-7 transition-colors hover:bg-[var(--k-a255255255004)]", span)}>
             {body}
           </Link>
         ) : (
-          <div key={item.title} className="flex flex-col bg-background px-6 py-7">
+          <div key={item.title} className={cn("flex flex-col bg-background px-6 py-7", span)}>
             {body}
           </div>
         )

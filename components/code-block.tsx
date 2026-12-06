@@ -139,7 +139,7 @@ export function CodeBlock({ code, language, className, showLineNumbers = true, f
       {/* Cabeçalho do bloco de código */}
       <div className="flex items-center justify-between gap-3 border-b border-[var(--k-a255255255006)] px-3 py-2.5">
         <div className="flex items-center space-x-2">
-          {fileName && (
+          {fileName && fileName !== displayLanguage && (
             <span className="mr-1 flex items-center pl-1 font-mono text-[12px] text-[var(--k-8d899c)]">
               <svg className="w-3.5 h-3.5 mr-1" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path

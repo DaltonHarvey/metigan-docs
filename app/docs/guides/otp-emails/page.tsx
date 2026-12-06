@@ -2,6 +2,42 @@ import { CodeBlock } from "@/components/code-block"
 import { Callout } from "@/components/callout"
 import Link from "next/link"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Cells, type CellItem } from "@/components/site/open-list"
+
+const bullets = (items: string[]) => (
+  <ul className="space-y-2">
+    {items.map((item) => (
+      <li key={item}>• {item}</li>
+    ))}
+  </ul>
+)
+
+const securityPractices: CellItem[] = [
+  {
+    title: "Do",
+    tone: "success",
+    children: bullets([
+      "Use 6-8 digit numeric codes",
+      "Set short expiration (5-10 minutes)",
+      "Store codes hashed in your database",
+      "Invalidate code after successful verification",
+      "Use idempotency keys for retries",
+      "Log verification attempts",
+    ]),
+  },
+  {
+    title: "Don't",
+    tone: "error",
+    children: bullets([
+      "Never return the OTP code in API responses",
+      "Don't use predictable codes",
+      "Avoid very long expiration times",
+      "Don't allow unlimited verification attempts",
+      "Never log actual OTP codes",
+      "Don't reuse the same code",
+    ]),
+  },
+]
 
 export default function OtpEmailsGuidePage() {
   return (
@@ -19,7 +55,7 @@ export default function OtpEmailsGuidePage() {
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Overview</h2>
         <p className="text-muted-foreground leading-relaxed">
           OTP emails are critical for user authentication, account verification, and password recovery. 
-          Metigan provides a dedicated <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">POST /api/otp</code> endpoint 
+          Metigan provides a dedicated <code>POST /api/otp</code> endpoint 
           optimized for OTP delivery with:
         </p>
         <ul className="list-disc list-inside space-y-2 text-muted-foreground ml-4">
@@ -64,7 +100,7 @@ console.log(result);
       <section className="space-y-6">
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">OTP Without Template (Default)</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
-          When you don't specify a <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">templateId</code>, 
+          When you don't specify a <code>templateId</code>, 
           Metigan uses a clean, professional default template that displays your OTP code prominently.
         </p>
 
@@ -249,19 +285,23 @@ sendVerificationCode("user@example.com");`}
           </TabsContent>
         </Tabs>
 
-        <div className="mt-6 p-4 rounded-lg border bg-muted/30">
-          <h4 className="font-semibold mb-2">Default Template Preview</h4>
-          <p className="text-sm text-muted-foreground mb-4">
-            The default OTP template displays:
-          </p>
-          <ul className="text-sm text-muted-foreground space-y-1 ml-4 list-disc list-inside">
-            <li>Title: "Seu código de verificação" (Your verification code)</li>
-            <li>App name context message</li>
-            <li>Large, spaced OTP code for easy reading</li>
-            <li>Expiration notice (if provided)</li>
-            <li>Security disclaimer</li>
-          </ul>
-        </div>
+        <Cells
+          items={[
+            {
+              title: "Default Template Preview",
+              text: "The default OTP template displays:",
+              children: (
+                <ul className="ml-4 list-disc list-inside space-y-1">
+                  <li>Title: "Seu código de verificação" (Your verification code)</li>
+                  <li>App name context message</li>
+                  <li>Large, spaced OTP code for easy reading</li>
+                  <li>Expiration notice (if provided)</li>
+                  <li>Security disclaimer</li>
+                </ul>
+              ),
+            },
+          ]}
+        />
       </section>
 
       {/* With Template */}
@@ -436,7 +476,7 @@ sendBrandedOtp('user@example.com');`}
       <section className="space-y-6">
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">API Reference</h2>
         <p className="text-muted-foreground mb-4">
-          <code className="px-1.5 py-0.5 rounded bg-muted text-sm font-mono">POST /api/otp</code> - Send an OTP email
+          <code>POST /api/otp</code> - Send an OTP email
         </p>
         
         <div className="overflow-hidden rounded-lg border">
@@ -455,7 +495,7 @@ sendBrandedOtp('user@example.com');`}
                 <td className="px-4 py-3 text-sm font-mono">string</td>
                 <td className="px-4 py-3 text-sm">Yes</td>
                 <td className="px-4 py-3 text-sm text-muted-foreground">
-                  Recipient email address (also accepts <code className="px-1 py-0.5 rounded bg-muted">email</code>)
+                  Recipient email address (also accepts <code>email</code>)
                 </td>
               </tr>
               <tr className="border-b">
@@ -571,31 +611,7 @@ sendBrandedOtp('user@example.com');`}
       <section className="space-y-6">
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Security Best Practices</h2>
         
-        <div className="grid gap-4 md:grid-cols-2">
-          <div className="p-6 rounded-lg border bg-muted/30">
-            <h3 className="text-lg font-semibold mb-3">Do</h3>
-            <ul className="text-sm text-muted-foreground space-y-2">
-              <li>• Use 6-8 digit numeric codes</li>
-              <li>• Set short expiration (5-10 minutes)</li>
-              <li>• Store codes hashed in your database</li>
-              <li>• Invalidate code after successful verification</li>
-              <li>• Use idempotency keys for retries</li>
-              <li>• Log verification attempts</li>
-            </ul>
-          </div>
-          
-          <div className="p-6 rounded-lg border bg-muted/30">
-            <h3 className="text-lg font-semibold mb-3">Don't</h3>
-            <ul className="text-sm text-muted-foreground space-y-2">
-              <li>• Never return the OTP code in API responses</li>
-              <li>• Don't use predictable codes</li>
-              <li>• Avoid very long expiration times</li>
-              <li>• Don't allow unlimited verification attempts</li>
-              <li>• Never log actual OTP codes</li>
-              <li>• Don't reuse the same code</li>
-            </ul>
-          </div>
-        </div>
+        <Cells items={securityPractices} />
       </section>
 
       {/* Complete Example */}

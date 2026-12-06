@@ -11,14 +11,6 @@ export default function TemplatesEndpointsPage() {
     <div className="space-y-12">
       {/* Header */}
       <div className="space-y-4 pb-6 border-b">
-        <div className="flex items-center gap-2">
-          <span className="px-2 py-1 text-xs font-medium bg-emerald-500/10 text-emerald-500 rounded-full">
-            REST API
-          </span>
-          <span className="px-2 py-1 text-xs font-medium bg-pink-500/10 text-pink-500 rounded-full">
-            Templates
-          </span>
-        </div>
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Templates Endpoints</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
           Create, manage, and use reusable email templates with dynamic variables.
@@ -28,8 +20,8 @@ export default function TemplatesEndpointsPage() {
       {/* List Templates */}
       <section className="space-y-6">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 text-sm font-mono font-bold bg-blue-500/10 text-blue-500 rounded">GET</span>
-          <code className="text-lg font-mono">/api/templates</code>
+          <span className="font-mono text-sm font-semibold text-blue-400">GET</span>
+          <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/templates</span>
         </div>
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">List Templates</h2>
         <p className="text-muted-foreground">
@@ -109,8 +101,8 @@ export default function TemplatesEndpointsPage() {
       {/* Get Template */}
       <section className="space-y-6 pt-8 border-t">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 text-sm font-mono font-bold bg-blue-500/10 text-blue-500 rounded">GET</span>
-          <code className="text-lg font-mono">/api/templates/:id</code>
+          <span className="font-mono text-sm font-semibold text-blue-400">GET</span>
+          <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/templates/:id</span>
         </div>
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Get Template</h2>
         <p className="text-muted-foreground">
@@ -182,8 +174,8 @@ export default function TemplatesEndpointsPage() {
       {/* Render Template */}
       <section className="space-y-6 pt-8 border-t">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 text-sm font-mono font-bold bg-emerald-500/10 text-emerald-500 rounded">POST</span>
-          <code className="text-lg font-mono">/api/templates/:id/render</code>
+          <span className="font-mono text-sm font-semibold text-emerald-400">POST</span>
+          <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/templates/:id/render</span>
         </div>
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Render Template</h2>
         <p className="text-muted-foreground">
@@ -301,8 +293,8 @@ export default function TemplatesEndpointsPage() {
       <section className="space-y-6 pt-8 border-t">
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Using Templates with Email</h2>
         <p className="text-muted-foreground">
-          To send an email using a template, pass the <code className="bg-muted px-1 rounded">templateId</code> and 
-          <code className="bg-muted px-1 rounded">variables</code> to the email send endpoint:
+          To send an email using a template, pass the <code>templateId</code> and 
+          <code>variables</code> to the email send endpoint:
         </p>
 
         <CodeBlock
@@ -334,8 +326,8 @@ export default function TemplatesEndpointsPage() {
       {/* Delete Template */}
       <section className="space-y-6 pt-8 border-t">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 text-sm font-mono font-bold bg-red-500/10 text-red-500 rounded">DELETE</span>
-          <code className="text-lg font-mono">/api/templates/:id</code>
+          <span className="font-mono text-sm font-semibold text-red-400">DELETE</span>
+          <span className="font-mono text-lg text-[var(--k-a6a1b5)]">/api/templates/:id</span>
         </div>
         <h2 className="text-3xl font-bold tracking-tight scroll-mt-20">Delete Template</h2>
         <p className="text-muted-foreground">
